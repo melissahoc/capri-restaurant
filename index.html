@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capri & Amarenas — Ristorante · Glacier · Tizi Ouzou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--terra:#a0522d;--cream:#f5efe6;--muted:#9a8f7e;--glace:#b8e0f7;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);overflow-x:hidden}
+
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;background:transparent}
+.navbar.scrolled{background:rgba(10,8,5,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,.12)}
+.nav-logo{text-align:center;text-decoration:none}
+.nav-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:500;color:var(--or);letter-spacing:.12em;display:block}
+.nav-logo-sub{font-size:.58rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;display:block;margin-top:-2px}
+.nav-links{display:flex;list-style:none;gap:36px;align-items:center}
+.nav-links a{text-decoration:none;color:rgba(245,239,230,.7);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--or)}
+.nav-cta{background:var(--or)!important;color:var(--noir)!important;padding:10px 24px;border-radius:1px;font-weight:600!important;letter-spacing:.15em!important}
+.nav-cta:hover{background:var(--or-light)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{display:block;width:26px;height:1px;background:var(--cream);transition:all .3s}
+.nav-links.open{display:flex!important;flex-direction:column;position:fixed;inset:0;background:var(--noir);justify-content:center;align-items:center;gap:32px;z-index:999}
+.nav-links.open a{font-size:1.1rem}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1800&auto=format&fit=crop') center/cover no-repeat;transform:scale(1.06);transition:transform 10s ease}
+.hero:hover .hero-bg{transform:scale(1.02)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,8,5,.72) 0%,rgba(10,8,5,.4) 50%,rgba(10,8,5,.8) 100%)}
+.hero-content{position:relative;z-index:1;text-align:center;padding:0 20px;max-width:800px}
+.hero-eyebrow{font-size:.65rem;letter-spacing:.45em;text-transform:uppercase;color:var(--or);margin-bottom:28px;display:flex;align-items:center;justify-content:center;gap:16px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:48px;height:1px;background:var(--or);opacity:.5}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4.5rem,11vw,10rem);font-weight:300;line-height:.88;letter-spacing:.04em;margin-bottom:4px}
+.hero-title em{font-style:italic;color:var(--or)}
+.hero-amarenas{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,2.5vw,2rem);font-weight:300;font-style:italic;color:rgba(184,224,247,.7);letter-spacing:.18em;margin-bottom:20px}
+.hero-sub{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:52px}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:var(--noir);text-decoration:none;padding:16px 40px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:all .3s;border-radius:1px}
+.btn-primary:hover{background:var(--or-light);transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,.25)}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(245,239,230,.3);color:var(--cream);text-decoration:none;padding:16px 40px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;transition:all .3s;border-radius:1px}
+.btn-outline:hover{border-color:var(--or);color:var(--or);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase}
+.scroll-line{width:1px;height:52px;background:linear-gradient(to bottom,var(--or),transparent);animation:scrollDown 2.2s infinite}
+@keyframes scrollDown{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* MARQUEE */
+.marquee-band{background:var(--or);overflow:hidden;padding:14px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 30s linear infinite}
+.marquee-item{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--noir);font-weight:600;padding:0 36px}
+.marquee-item i{margin-right:14px;font-size:.6rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION BASE */
+section{padding:110px 60px}
+.section-eyebrow{font-size:.62rem;letter-spacing:.45em;text-transform:uppercase;color:var(--or);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.section-eyebrow::before{content:'';width:30px;height:1px;background:var(--or);opacity:.5}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.6rem);font-weight:300;line-height:1.1;margin-bottom:20px}
+.section-title em{font-style:italic;color:var(--or)}
+
+/* ABOUT */
+.about{background:var(--noir2)}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.about-imgs{position:relative;height:540px}
+.about-img1{position:absolute;top:0;left:0;width:67%;height:76%;object-fit:cover}
+.about-img2{position:absolute;bottom:0;right:0;width:52%;height:58%;object-fit:cover;border:5px solid var(--noir2)}
+.about-img-accent{position:absolute;bottom:60px;left:0;width:36%;height:28%;object-fit:cover;border:3px solid var(--noir2)}
+.about-gold-line{width:50px;height:1px;background:var(--or);margin:28px 0}
+.about-text{color:rgba(245,239,230,.6);font-size:.9rem;line-height:2;margin-bottom:24px}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.about-tag{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(201,168,76,.2);color:var(--muted);padding:7px 16px}
+.about-stats{display:flex;gap:44px;padding-top:36px;border-top:1px solid rgba(201,168,76,.1)}
+.stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--or);font-weight:300;line-height:1}
+.stat span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* MENU PREVIEW */
+.menu-preview{background:var(--noir)}
+.menu-preview-inner{max-width:1200px;margin:0 auto}
+.menu-preview-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px}
+.menu-preview-header a{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or);text-decoration:none;border-bottom:1px solid rgba(201,168,76,.35);padding-bottom:4px;transition:all .3s}
+.menu-preview-header a:hover{border-color:var(--or);padding-bottom:6px}
+.menu-tabs{display:flex;gap:0;margin-bottom:48px;border-bottom:1px solid rgba(201,168,76,.12);overflow-x:auto}
+.menu-tab{padding:12px 26px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .3s;white-space:nowrap}
+.menu-tab.active{color:var(--or);border-bottom-color:var(--or)}
+.menu-panel{display:none;grid-template-columns:1fr 1fr;gap:0}
+.menu-panel.active{display:grid}
+.menu-entry{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(201,168,76,.07);transition:all .3s}
+.menu-entry:hover{padding-left:8px;border-bottom-color:rgba(201,168,76,.18)}
+.entry-name{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:400;margin-bottom:5px;display:flex;align-items:center;gap:10px}
+.badge-sig{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(201,168,76,.1);color:var(--or);padding:3px 8px;border:1px solid rgba(201,168,76,.2);font-family:'Jost',sans-serif}
+.badge-glace{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(184,224,247,.08);color:var(--glace);padding:3px 8px;border:1px solid rgba(184,224,247,.2);font-family:'Jost',sans-serif}
+.entry-desc{font-size:.76rem;color:var(--muted);max-width:280px;line-height:1.6}
+.entry-price{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--or);margin-left:20px;white-space:nowrap}
+
+/* GALLERY */
+.gallery{background:var(--noir2);padding:110px 0}
+.gallery-header{text-align:center;padding:0 60px;margin-bottom:60px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:260px 260px;gap:3px}
+.gallery-item{overflow:hidden;position:relative;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,filter .4s}
+.gallery-item:hover img{transform:scale(1.08);filter:brightness(.85)}
+.gallery-item:nth-child(1){grid-column:1/3;grid-row:1/2}
+.gallery-item:nth-child(4){grid-column:4/5;grid-row:1/3}
+.gallery-item:nth-child(6){grid-column:1/2;grid-row:2/3}
+.gallery-item:nth-child(7){grid-column:2/4;grid-row:2/3}
+.gallery-overlay{position:absolute;inset:0;background:rgba(10,8,5,.5);opacity:0;transition:opacity .4s;display:flex;align-items:center;justify-content:center}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay i{color:var(--or);font-size:1.5rem}
+
+/* GLACIER SECTION */
+.glacier{background:linear-gradient(160deg,#060d14 0%,#0a0805 60%,#060d14 100%);position:relative;overflow:hidden}
+.glacier::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(184,224,247,.04) 0%,transparent 70%);pointer-events:none}
+.glacier-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.glacier-visual{position:relative;height:500px}
+.glacier-img-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.glacier-badge{position:absolute;bottom:30px;right:-20px;width:120px;height:120px;border-radius:50%;background:var(--noir2);border:1px solid rgba(184,224,247,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.glacier-badge strong{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--glace);font-weight:300;line-height:1}
+.glacier-badge span{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(184,224,247,.5);margin-top:4px}
+.glacier-eyebrow{color:var(--glace)!important}
+.glacier-eyebrow::before{background:var(--glace)!important}
+.glacier-title{color:var(--cream)}
+.glacier-title em{color:var(--glace)!important}
+.glacier-text{color:rgba(245,239,230,.55);font-size:.9rem;line-height:2;margin-bottom:36px}
+.glacier-flavors{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.flavor-chip{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;padding:8px 18px;border:1px solid rgba(184,224,247,.15);color:rgba(184,224,247,.6);border-radius:20px;transition:all .3s;cursor:default}
+.flavor-chip:hover{border-color:rgba(184,224,247,.4);color:var(--glace);background:rgba(184,224,247,.05)}
+.btn-glace{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(184,224,247,.3);color:var(--glace);text-decoration:none;padding:14px 36px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;transition:all .3s}
+.btn-glace:hover{background:rgba(184,224,247,.06);border-color:var(--glace)}
+
+/* EVENTS */
+.events{background:var(--noir)}
+.events-inner{max-width:1200px;margin:0 auto}
+.events-header{text-align:center;margin-bottom:64px}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.event-card{position:relative;overflow:hidden;border-radius:1px}
+.event-img{width:100%;height:320px;object-fit:cover;transition:transform .7s;display:block}
+.event-card:hover .event-img{transform:scale(1.06)}
+.event-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,5,.9) 0%,rgba(10,8,5,.4) 50%,transparent 100%);transition:background .4s}
+.event-card:hover .event-overlay{background:linear-gradient(to top,rgba(10,8,5,.95) 0%,rgba(10,8,5,.6) 60%,rgba(10,8,5,.1) 100%)}
+.event-content{position:absolute;bottom:0;left:0;right:0;padding:36px 32px}
+.event-tag{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
+.event-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:10px;line-height:1.2}
+.event-desc{font-size:.78rem;color:rgba(245,239,230,.6);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .4s}
+.event-card:hover .event-desc{max-height:80px}
+.event-link{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);text-decoration:none;margin-top:14px;display:inline-block;opacity:0;transition:opacity .3s}
+.event-card:hover .event-link{opacity:1}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--noir2);text-align:center}
+.testimonials-inner{max-width:900px;margin:0 auto}
+.testi-eyebrow{justify-content:center}
+.testi-slider{position:relative;min-height:220px;margin:48px 0}
+.testi-slide{position:absolute;top:0;left:0;right:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.testi-slide.active{opacity:1;pointer-events:auto;position:relative}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:300;font-style:italic;line-height:1.6;color:var(--cream);margin-bottom:28px}
+.testi-quote::before{content:'«';color:var(--or);margin-right:8px;font-style:normal}
+.testi-quote::after{content:'»';color:var(--or);margin-left:8px;font-style:normal}
+.testi-stars{color:var(--or);font-size:.75rem;letter-spacing:4px;margin-bottom:12px}
+.testi-author{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.testi-dots{display:flex;justify-content:center;gap:10px;margin-top:36px}
+.testi-dot{width:5px;height:5px;border-radius:50%;background:rgba(201,168,76,.25);cursor:pointer;transition:all .3s}
+.testi-dot.active{background:var(--or);width:20px;border-radius:3px}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,var(--terra) 0%,#7a3a1a 100%);text-align:center;padding:90px 60px;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;top:-60px;left:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cta-band::after{content:'';position:absolute;bottom:-80px;right:-40px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.03)}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:#fff;margin-bottom:16px;position:relative;z-index:1}
+.cta-sub{color:rgba(255,255,255,.65);font-size:.82rem;margin-bottom:40px;position:relative;z-index:1;letter-spacing:.08em}
+.cta-btns{display:flex;gap:16px;justify-content:center;position:relative;z-index:1;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--terra);text-decoration:none;padding:16px 40px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;display:inline-flex;align-items:center;gap:10px;transition:all .3s}
+.btn-white:hover{background:var(--cream);transform:translateY(-2px)}
+.btn-terra-outline{border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;padding:16px 40px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;transition:all .3s}
+.btn-terra-outline:hover{background:rgba(255,255,255,.1)}
+
+/* INFOS */
+.infos{background:var(--noir)}
+.infos-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.infos-map{width:100%;height:380px;background:var(--noir2);border:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.infos-map img{width:100%;height:100%;object-fit:cover;opacity:.4}
+.infos-map-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.map-pin{width:52px;height:52px;border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center;color:var(--noir);font-size:1.1rem}
+.map-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+.info-blocks{display:flex;flex-direction:column;gap:32px}
+.info-block{display:flex;gap:20px;align-items:flex-start;padding-bottom:32px;border-bottom:1px solid rgba(201,168,76,.08)}
+.info-block:last-child{border-bottom:none;padding-bottom:0}
+.info-icon{width:44px;height:44px;border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;color:var(--or);font-size:.85rem;flex-shrink:0}
+.info-label{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.info-val{color:var(--cream);font-size:.88rem;line-height:1.65}
+.info-val a{color:var(--cream);text-decoration:none}
+.info-val a:hover{color:var(--or)}
+
+/* FOOTER */
+footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(201,168,76,.08)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--or);font-weight:300;letter-spacing:.1em;margin-bottom:4px}
+.footer-brand-sub{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.footer-brand-desc{font-size:.82rem;color:rgba(245,239,230,.45);line-height:1.8;max-width:280px;margin-bottom:24px}
+.footer-social{display:flex;gap:12px}
+.social-btn{width:38px;height:38px;border:1px solid rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;text-decoration:none;transition:all .3s}
+.social-btn:hover{border-color:var(--or);color:var(--or)}
+.footer-col h4{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin-bottom:22px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col ul li a{text-decoration:none;color:rgba(245,239,230,.5);font-size:.8rem;transition:color .3s}
+.footer-col ul li a:hover{color:var(--cream)}
+.footer-col p{color:rgba(245,239,230,.5);font-size:.8rem;line-height:1.9}
+.footer-bottom{border-top:1px solid rgba(201,168,76,.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-copy{font-size:.7rem;color:var(--muted)}
+.footer-made{font-size:.65rem;color:rgba(154,143,126,.5)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .navbar{padding:0 24px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:72px 24px}
+  .about-inner,.glacier-inner,.infos-inner{grid-template-columns:1fr;gap:48px}
+  .about-imgs{height:380px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .gallery-item:nth-child(1),.gallery-item:nth-child(4),.gallery-item:nth-child(6),.gallery-item:nth-child(7){grid-column:auto;grid-row:auto}
+  .events-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <ul class="nav-links" id="navLinksLeft">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="commande.html">Commander</a></li>
+  </ul>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-name">CAPRI</span>
+    <span class="nav-logo-sub">&amp; Amarenas</span>
+  </a>
+  <ul class="nav-links" id="navLinksRight">
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Tizi Ouzou · Algérie · Depuis 2012</div>
+    <h1 class="hero-title">CAPRI</h1>
+    <div class="hero-amarenas">&amp; Amarenas</div>
+    <p class="hero-sub">Ristorante · Glacier Artisanal · Viandes Maturées</p>
+    <div class="hero-btns">
+      <a href="reservation.html" class="btn-primary"><i class="fa-regular fa-calendar"></i> Réserver une table</a>
+      <a href="menu.html" class="btn-outline"><i class="fa-solid fa-utensils"></i> Découvrir le menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span class="scroll-line"></span><span>Défiler</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><i class="fa-solid fa-pizza-slice"></i> Pizzas Artisanales</span>
+    <span class="marquee-item"><i class="fa-solid fa-wheat-awn"></i> Pâtes Fraîches</span>
+    <span class="marquee-item"><i class="fa-solid fa-ice-cream"></i> Glacier Amarenas</span>
+    <span class="marquee-item"><i class="fa-solid fa-drumstick-bite"></i> Viandes Maturées</span>
+    <span class="marquee-item"><i class="fa-solid fa-star"></i> Spécialités Maison</span>
+    <span class="marquee-item"><i class="fa-solid fa-wine-glass"></i> Ambiance Unique</span>
+    <span class="marquee-item"><i class="fa-solid fa-pizza-slice"></i> Pizzas Artisanales</span>
+    <span class="marquee-item"><i class="fa-solid fa-wheat-awn"></i> Pâtes Fraîches</span>
+    <span class="marquee-item"><i class="fa-solid fa-ice-cream"></i> Glacier Amarenas</span>
+    <span class="marquee-item"><i class="fa-solid fa-drumstick-bite"></i> Viandes Maturées</span>
+    <span class="marquee-item"><i class="fa-solid fa-star"></i> Spécialités Maison</span>
+    <span class="marquee-item"><i class="fa-solid fa-wine-glass"></i> Ambiance Unique</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <div class="about-imgs reveal">
+      <img class="about-img1" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&auto=format&fit=crop" alt="Capri intérieur">
+      <img class="about-img2" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop" alt="Pizza Capri">
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1567206563114-c179706e876a?w=400&auto=format&fit=crop" alt="Viande maturée">
+    </div>
+    <div class="reveal">
+      <div class="section-eyebrow">Notre histoire</div>
+      <h2 class="section-title">Une adresse <em>unique</em><br>à Tizi Ouzou</h2>
+      <div class="about-gold-line"></div>
+      <p class="about-text">Depuis 2012, Capri & Amarenas incarne une vision audacieuse : marier la gastronomie italienne authentique à l'art du glacier artisanal, dans une ambiance chaleureuse au cœur de Tizi Ouzou.</p>
+      <p class="about-text">Nos pâtes sont pétries chaque matin, nos viandes sélectionnées et maturées avec soin, et nos glaces Amarenas préparées à partir d'ingrédients naturels — une expérience culinaire complète, du plat principal au dessert glacé.</p>
+      <div class="about-tags">
+        <span class="about-tag">Cuisine italienne</span>
+        <span class="about-tag">Viandes maturées</span>
+        <span class="about-tag">Glacier artisanal</span>
+        <span class="about-tag">Fondant au chocolat</span>
+        <span class="about-tag">Spécialités fusion</span>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><strong>12</strong><span>Années d'excellence</span></div>
+        <div class="stat"><strong>80+</strong><span>Recettes au menu</span></div>
+        <div class="stat"><strong>4.9</strong><span>Note clients</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU PREVIEW -->
+<section class="menu-preview">
+  <div class="menu-preview-inner">
+    <div class="menu-preview-header reveal">
+      <div>
+        <div class="section-eyebrow">Notre carte</div>
+        <h2 class="section-title">Ce que nous <em>préparons</em></h2>
+      </div>
+      <a href="menu.html">Voir le menu complet <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="menu-tabs reveal">
+      <div class="menu-tab active" onclick="showTab('pizzas',this)">Pizzas</div>
+      <div class="menu-tab" onclick="showTab('pates',this)">Pâtes</div>
+      <div class="menu-tab" onclick="showTab('viandes',this)">Viandes</div>
+      <div class="menu-tab" onclick="showTab('glacier',this)">Glacier</div>
+    </div>
+
+    <div class="menu-panel active" id="tab-pizzas">
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Capri <span class="badge-sig">Signature</span></div><div class="entry-desc">Mozzarella di bufala, jambon cru, roquette, copeaux de parmesan</div></div><div class="entry-price">1 650 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Amarenas</div><div class="entry-desc">Tomate cerise, burrata, basilic frais, huile d'olive truffe</div></div><div class="entry-price">1 800 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Quattro Formaggi</div><div class="entry-desc">Mozzarella, gorgonzola, pecorino, parmesan, miel de thym</div></div><div class="entry-price">1 550 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Diavola</div><div class="entry-desc">Salami épicé, piment calabrais, mozzarella fumée</div></div><div class="entry-price">1 450 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Bianca</div><div class="entry-desc">Crème fraîche, champignons, lardons, gruyère gratinée</div></div><div class="entry-price">1 400 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Napolitaine</div><div class="entry-desc">Tomate San Marzano, anchois, câpres, olives noires</div></div><div class="entry-price">1 350 DA</div></div>
+    </div>
+
+    <div class="menu-panel" id="tab-pates">
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Tagliatelle al Tartufo <span class="badge-sig">Chef</span></div><div class="entry-desc">Crème de truffe noire, parmesan 24 mois, copeaux de truffe</div></div><div class="entry-price">2 100 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Penne all'Arrabbiata</div><div class="entry-desc">Tomate fraîche, ail confit, piment rouge, basilic</div></div><div class="entry-price">1 100 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Spaghetti Carbonara</div><div class="entry-desc">Recette romaine : guanciale, jaune d'œuf, pecorino</div></div><div class="entry-price">1 350 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Risotto ai Funghi</div><div class="entry-desc">Champignons porcini séchés, parmesan, beurre noisette</div></div><div class="entry-price">1 500 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Lasagne Bolognese</div><div class="entry-desc">Farce maison mijotée 4h, béchamel artisanale</div></div><div class="entry-price">1 400 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Gnocchi Sorrentina</div><div class="entry-desc">Tomate fraîche, burrata, basilic, huile d'olive DOP</div></div><div class="entry-price">1 300 DA</div></div>
+    </div>
+
+    <div class="menu-panel" id="tab-viandes">
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Côte de Bœuf Maturée <span class="badge-sig">45 jours</span></div><div class="entry-desc">Maturée à sec 45 jours, fleur de sel, sauce au poivre vert</div></div><div class="entry-price">3 800 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Entrecôte Capri</div><div class="entry-desc">Maturée 30 jours, beurre maître d'hôtel, frites maison</div></div><div class="entry-price">2 600 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Faux-Filet Grillé</div><div class="entry-desc">Maturée 21 jours, chimichurri maison, légumes rôtis</div></div><div class="entry-price">2 400 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Filet Mignon</div><div class="entry-desc">Médaillon de filet, sauce gorgonzola, purée de céleri</div></div><div class="entry-price">2 900 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Tagliata de Bœuf</div><div class="entry-desc">Tranche de bœuf maturé, roquette, parmesan, citron</div></div><div class="entry-price">2 200 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Burger Capri</div><div class="entry-desc">Bœuf maturé haché, burrata, tomate confite, brioche</div></div><div class="entry-price">1 800 DA</div></div>
+    </div>
+
+    <div class="menu-panel" id="tab-glacier">
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Coupe Amarenas <span class="badge-glace">Signature</span></div><div class="entry-desc">Glace vanille, cerises amarena, chantilly, coulis cerise</div></div><div class="entry-price">680 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Fondant Choco Capri</div><div class="entry-desc">Fondant coulant 72%, boule vanille Tahiti, éclats pralin</div></div><div class="entry-price">750 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Sorbet Citron Sicile</div><div class="entry-desc">Sorbet citron de Sicile, zestes confits, feuille de menthe</div></div><div class="entry-price">450 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Affogato al Caffè</div><div class="entry-desc">Espresso serré versé sur boule de glace vanille artisanale</div></div><div class="entry-price">520 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Coupe Pistache</div><div class="entry-desc">Glace pistache de Bronte, granola au miel, crème fraîche</div></div><div class="entry-price">580 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Sundae Caramel Beurre Salé</div><div class="entry-desc">Vanille, caramel maison, éclats de noix, chantilly</div></div><div class="entry-price">620 DA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-eyebrow" style="justify-content:center">Galerie</div>
+    <h2 class="section-title">L'<em>art</em> dans l'assiette</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&auto=format&fit=crop" alt="Pizza"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop" alt="Restaurant"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop" alt="Pâtes"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop" alt="Viande"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&auto=format&fit=crop" alt="Glaces"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&auto=format&fit=crop" alt="Dessert"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&auto=format&fit=crop" alt="Ambiance"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+  </div>
+</section>
+
+<!-- GLACIER -->
+<section class="glacier">
+  <div class="glacier-inner" style="max-width:1200px;margin:0 auto">
+    <div class="glacier-visual reveal">
+      <img class="glacier-img-main" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&auto=format&fit=crop" alt="Glacier Amarenas">
+      <div class="glacier-badge">
+        <strong>100%</strong>
+        <span>Artisanal</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-eyebrow glacier-eyebrow" style="color:var(--glace)"><span style="width:30px;height:1px;background:var(--glace);opacity:.5;display:block"></span>Notre glacier</div>
+      <h2 class="section-title"><em style="color:var(--glace)">Amarenas</em><br>Glaces artisanales</h2>
+      <div class="about-gold-line" style="background:var(--glace);opacity:.3"></div>
+      <p class="glacier-text">Amarenas — du nom de la cerise italienne confite — est notre glacier artisanal niché au cœur de Capri. Chaque parfum est préparé à la main, avec des fruits frais de saison, des chocolats sélectionnés et des recettes transmises avec passion.</p>
+      <div class="glacier-flavors">
+        <span class="flavor-chip">Vanille Tahiti</span>
+        <span class="flavor-chip">Pistache de Bronte</span>
+        <span class="flavor-chip">Cerise Amarena</span>
+        <span class="flavor-chip">Citron de Sicile</span>
+        <span class="flavor-chip">Chocolat 72%</span>
+        <span class="flavor-chip">Caramel beurre salé</span>
+        <span class="flavor-chip">Fraise des bois</span>
+        <span class="flavor-chip">Nougat</span>
+      </div>
+      <a href="menu.html#glacier" class="btn-glace"><i class="fa-solid fa-ice-cream"></i> Voir les glaces</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events">
+  <div class="events-inner">
+    <div class="events-header reveal">
+      <div class="section-eyebrow" style="justify-content:center">Occasions spéciales</div>
+      <h2 class="section-title">Vivez des <em>moments</em> inoubliables</h2>
+    </div>
+    <div class="events-grid">
+      <div class="event-card reveal">
+        <img class="event-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&auto=format&fit=crop" alt="Anniversaires">
+        <div class="event-overlay"></div>
+        <div class="event-content">
+          <div class="event-tag">Célébrations</div>
+          <div class="event-title">Anniversaires & Fêtes</div>
+          <div class="event-desc">Menu personnalisé, gâteau glacé Amarenas, décoration sur mesure pour rendre votre anniversaire magique.</div>
+          <a href="reservation.html" class="event-link">Organiser →</a>
+        </div>
+      </div>
+      <div class="event-card reveal">
+        <img class="event-img" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700&auto=format&fit=crop" alt="Affaires">
+        <div class="event-overlay"></div>
+        <div class="event-content">
+          <div class="event-tag">Business</div>
+          <div class="event-title">Repas d'Affaires</div>
+          <div class="event-desc">Cadre élégant et discret, menu affaires avec viandes maturées et accord mets-vins, service attentionné.</div>
+          <a href="reservation.html" class="event-link">Réserver →</a>
+        </div>
+      </div>
+      <div class="event-card reveal">
+        <img class="event-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&auto=format&fit=crop" alt="Mariage">
+        <div class="event-overlay"></div>
+        <div class="event-content">
+          <div class="event-tag">Événements</div>
+          <div class="event-title">Mariages & Fiançailles</div>
+          <div class="event-desc">Une salle privatisée, un buffet de glaces Amarenas, une soirée gravée dans les mémoires.</div>
+          <a href="reservation.html" class="event-link">Nous contacter →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-eyebrow testi-eyebrow reveal">Avis clients</div>
+    <h2 class="section-title reveal">Ce que disent <em>nos clients</em></h2>
+    <div class="testi-slider">
+      <div class="testi-slide active">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">La côte de bœuf maturée est simplement la meilleure viande que j'ai mangée en Algérie. Et la coupe Amarenas en dessert... inoubliable. Capri c'est une autre dimension.</p>
+        <div class="testi-author">Sofiane B. — Tizi Ouzou</div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">On a réservé pour notre anniversaire de mariage, le service était impeccable. Les pâtes fraîches au tartufo et les glaces Amarenas... un vrai moment de bonheur.</p>
+        <div class="testi-author">Nadia & Karim M. — Alger</div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">L'adresse incontournable de Tizi Ouzou. La pizza Capri est authentique comme en Italie, et le fondant au chocolat avec boule de glace — une signature parfaite.</p>
+        <div class="testi-author">Amina K. — Tizi Ouzou</div>
+      </div>
+    </div>
+    <div class="testi-dots">
+      <div class="testi-dot active" onclick="goSlide(0)"></div>
+      <div class="testi-dot" onclick="goSlide(1)"></div>
+      <div class="testi-dot" onclick="goSlide(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2 class="cta-title">Prêt pour une expérience <em>exceptionnelle</em> ?</h2>
+  <p class="cta-sub">Réservez votre table dès maintenant ou commandez en ligne</p>
+  <div class="cta-btns">
+    <a href="reservation.html" class="btn-white"><i class="fa-regular fa-calendar"></i> Réserver une table</a>
+    <a href="commande.html" class="btn-terra-outline"><i class="fa-solid fa-bag-shopping"></i> Commander en ligne</a>
+  </div>
+</div>
+
+<!-- INFOS -->
+<section class="infos">
+  <div class="infos-inner">
+    <div class="infos-map reveal">
+      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&auto=format&fit=crop" alt="Tizi Ouzou">
+      <div class="infos-map-overlay">
+        <div class="map-pin"><i class="fa-solid fa-location-dot"></i></div>
+        <span class="map-label">Tizi Ouzou, Algérie</span>
+      </div>
+    </div>
+    <div class="info-blocks reveal">
+      <div class="section-eyebrow">Nous trouver</div>
+      <h2 class="section-title" style="margin-bottom:36px">Venir chez <em>Capri</em></h2>
+      <div class="info-block">
+        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div><div class="info-label">Adresse</div><div class="info-val">Route Nationale, Tizi Ouzou<br>Algérie</div></div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+        <div><div class="info-label">Téléphone</div><div class="info-val"><a href="tel:+213556000000">+213 (0) 556 000 000</a></div></div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+        <div><div class="info-label">Horaires</div><div class="info-val">Lun – Ven : 11h00 – 23h00<br>Sam – Dim : 10h00 – 00h00</div></div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon"><i class="fa-brands fa-instagram"></i></div>
+        <div><div class="info-label">Instagram</div><div class="info-val"><a href="#">@capri_restaurant_t.o</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">CAPRI</div>
+        <div class="footer-brand-sub">&amp; Amarenas — Tizi Ouzou</div>
+        <p class="footer-brand-desc">Ristorante, glacier artisanal et viandes maturées. Une expérience gastronomique unique au cœur de la Kabylie depuis 2012.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="commande.html">Commander</a></li>
+          <li><a href="reservation.html">Réserver</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Spécialités</h4>
+        <ul>
+          <li><a href="menu.html">Pizzas artisanales</a></li>
+          <li><a href="menu.html">Pâtes fraîches</a></li>
+          <li><a href="menu.html">Viandes maturées</a></li>
+          <li><a href="menu.html">Glacier Amarenas</a></li>
+          <li><a href="menu.html">Desserts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horaires</h4>
+        <p>Lundi – Vendredi<br>11h00 – 23h00<br><br>Samedi – Dimanche<br>10h00 – 00h00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Capri & Amarenas — Tous droits réservés</span>
+      <span class="footer-made">Tizi Ouzou, Algérie</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});
+
+// Hamburger
+function toggleNav(){
+  const left=document.getElementById('navLinksLeft');
+  const right=document.getElementById('navLinksRight');
+  left.classList.toggle('open');
+  right.style.display='none';
+}
+
+// Menu tabs
+function showTab(id,el){
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+// Testimonials
+let cur=0;
+const slides=document.querySelectorAll('.testi-slide');
+const dots=document.querySelectorAll('.testi-dot');
+function goSlide(n){
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur=n;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+}
+setInterval(()=>goSlide((cur+1)%slides.length),5000);
+
+// Reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Parallax hero
+window.addEventListener('scroll',()=>{
+  const bg=document.getElementById('heroBg');
+  if(bg)bg.style.transform=`scale(1.06) translateY(${window.scrollY*0.3}px)`;
+});
+</script>
+</body>
+</html>

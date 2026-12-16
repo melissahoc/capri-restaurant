@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu — Capri & Amarenas · Tizi Ouzou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#9a8f7e;--glace:#b8e0f7;--terra:#a0522d}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);overflow-x:hidden}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,8,5,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,.12)}
+.nav-logo{text-align:center;text-decoration:none}
+.nav-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:500;color:var(--or);letter-spacing:.12em;display:block}
+.nav-logo-sub{font-size:.58rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;display:block;margin-top:-2px}
+.nav-links{display:flex;list-style:none;gap:36px;align-items:center}
+.nav-links a{text-decoration:none;color:rgba(245,239,230,.7);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--or)}
+.nav-cta{background:var(--or)!important;color:var(--noir)!important;padding:10px 24px;border-radius:1px;font-weight:600!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{display:block;width:26px;height:1px;background:var(--cream)}
+.nav-links.open{display:flex!important;flex-direction:column;position:fixed;inset:0;background:var(--noir);justify-content:center;align-items:center;gap:32px;z-index:999}
+
+/* PAGE HERO */
+.page-hero{padding-top:80px;min-height:380px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&auto=format&fit=crop') center/cover;opacity:.18}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,8,5,.6),rgba(10,8,5,.5) 60%,var(--noir))}
+.page-hero-content{position:relative;z-index:1;padding:80px 20px}
+.eyebrow{font-size:.62rem;letter-spacing:.45em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+.page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:300;line-height:1}
+.page-hero h1 em{font-style:italic;color:var(--or)}
+.page-hero p{color:var(--muted);font-size:.8rem;margin-top:16px;letter-spacing:.12em}
+
+/* STICKY CATEGORY NAV */
+.cat-nav{position:sticky;top:80px;z-index:100;background:rgba(10,8,5,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.1);overflow-x:auto}
+.cat-nav-inner{display:flex;max-width:1000px;margin:0 auto;gap:0}
+.cat-nav-item{padding:16px 28px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .3s;text-decoration:none;display:block}
+.cat-nav-item:hover,.cat-nav-item.active{color:var(--or);border-bottom-color:var(--or)}
+.cat-nav-item i{margin-right:8px;font-size:.7rem}
+
+/* MENU CONTENT */
+.menu-section{padding:80px 60px 120px}
+.menu-inner{max-width:1000px;margin:0 auto}
+.menu-category{margin-bottom:80px;scroll-margin-top:160px}
+.cat-header{display:flex;align-items:center;gap:24px;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid rgba(201,168,76,.12)}
+.cat-icon{width:52px;height:52px;border:1px solid rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;color:var(--or);font-size:1rem;flex-shrink:0}
+.cat-icon-glace{border-color:rgba(184,224,247,.2);color:var(--glace)}
+.cat-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300}
+.cat-title em{font-style:italic;color:var(--or)}
+.cat-title-glace em{color:var(--glace)!important}
+.cat-line{flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,.18),transparent)}
+.cat-line-glace{background:linear-gradient(to right,rgba(184,224,247,.15),transparent)!important}
+.cat-desc{font-size:.8rem;color:var(--muted);letter-spacing:.08em;font-style:italic;margin-top:4px}
+
+/* MENU ITEMS */
+.menu-items{display:flex;flex-direction:column;gap:0}
+.menu-entry{display:grid;grid-template-columns:1fr auto;align-items:start;padding:22px 0;border-bottom:1px solid rgba(201,168,76,.07);transition:all .3s;cursor:default}
+.menu-entry:hover{padding-left:10px;border-bottom-color:rgba(201,168,76,.2)}
+.menu-entry:last-child{border-bottom:none}
+.entry-name{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:400;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge-sig{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(201,168,76,.1);color:var(--or);padding:3px 9px;border:1px solid rgba(201,168,76,.2);font-family:'Jost',sans-serif;font-weight:500}
+.badge-glace{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(184,224,247,.07);color:var(--glace);padding:3px 9px;border:1px solid rgba(184,224,247,.18);font-family:'Jost',sans-serif}
+.badge-new{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(160,82,45,.15);color:#d4846a;padding:3px 9px;border:1px solid rgba(160,82,45,.2);font-family:'Jost',sans-serif}
+.entry-desc{font-size:.78rem;color:var(--muted);line-height:1.7;max-width:560px}
+.entry-allergens{font-size:.65rem;color:rgba(154,143,126,.55);margin-top:5px}
+.entry-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--or);margin-left:30px;white-space:nowrap;padding-top:3px}
+.entry-price-glace{color:var(--glace)!important}
+
+/* GLACIER SECTION BG */
+.glacier-section{background:linear-gradient(160deg,rgba(6,13,20,.8) 0%,transparent 100%);border:1px solid rgba(184,224,247,.06);padding:48px 44px;margin-bottom:80px;scroll-margin-top:160px}
+
+/* ORDER CTA */
+.order-cta{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.12);padding:48px;text-align:center;margin-top:32px}
+.order-cta h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;margin-bottom:10px}
+.order-cta p{color:var(--muted);font-size:.82rem;margin-bottom:28px}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:var(--noir);text-decoration:none;padding:16px 40px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:all .3s}
+.btn-primary:hover{background:var(--or-light);transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,168,76,.3);color:var(--or);text-decoration:none;padding:16px 32px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;transition:all .3s;margin-left:14px}
+.btn-outline:hover{border-color:var(--or);background:rgba(201,168,76,.05)}
+
+/* FOOTER */
+footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(201,168,76,.08)}
+.footer-inner-sm{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--or);font-weight:300;letter-spacing:.1em}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap}
+.footer-links a{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--cream)}
+.footer-copy{font-size:.68rem;color:rgba(154,143,126,.5);width:100%;text-align:center;padding-top:24px;border-top:1px solid rgba(201,168,76,.06);margin-top:24px}
+
+@media(max-width:900px){
+  .navbar{padding:0 24px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .menu-section{padding:60px 24px 80px}
+  .glacier-section{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <ul class="nav-links" id="navLinksLeft">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="commande.html">Commander</a></li>
+  </ul>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-name">CAPRI</span>
+    <span class="nav-logo-sub">&amp; Amarenas</span>
+  </a>
+  <ul class="nav-links" id="navLinksRight">
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="eyebrow">Capri & Amarenas</div>
+    <h1>Notre <em>Menu</em></h1>
+    <p>Pizzas · Pâtes · Viandes maturées · Glacier artisanal</p>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<div class="cat-nav">
+  <div class="cat-nav-inner">
+    <a class="cat-nav-item active" href="#antipasti"><i class="fa-solid fa-leaf"></i>Antipasti</a>
+    <a class="cat-nav-item" href="#pizzas"><i class="fa-solid fa-pizza-slice"></i>Pizzas</a>
+    <a class="cat-nav-item" href="#pates"><i class="fa-solid fa-wheat-awn"></i>Pâtes & Risottos</a>
+    <a class="cat-nav-item" href="#viandes"><i class="fa-solid fa-drumstick-bite"></i>Viandes Maturées</a>
+    <a class="cat-nav-item" href="#desserts"><i class="fa-solid fa-cake-candles"></i>Desserts</a>
+    <a class="cat-nav-item" href="#glacier"><i class="fa-solid fa-ice-cream"></i>Glacier Amarenas</a>
+  </div>
+</div>
+
+<section class="menu-section">
+  <div class="menu-inner">
+
+    <!-- ANTIPASTI -->
+    <div class="menu-category" id="antipasti">
+      <div class="cat-header">
+        <div class="cat-icon"><i class="fa-solid fa-leaf"></i></div>
+        <div>
+          <h2 class="cat-title"><em>Antipasti</em></h2>
+          <div class="cat-desc">Pour bien commencer</div>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Bruschetta al Pomodoro <span class="badge-sig">Maison</span></div>
+            <div class="entry-desc">Pain grillé à l'huile d'olive, tomates cerises confites, basilic frais, fleur de sel</div>
+          </div>
+          <div class="entry-price">480 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Burrata & Tomates Anciennes</div>
+            <div class="entry-desc">Burrata crémeuse, tomates multicolores, pesto de basilic, huile d'olive DOP</div>
+          </div>
+          <div class="entry-price">850 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Carpaccio de Bœuf Maturé <span class="badge-sig">Chef</span></div>
+            <div class="entry-desc">Fines tranches de bœuf maturé 21 jours, copeaux de parmesan, câpres, roquette, citron</div>
+          </div>
+          <div class="entry-price">1 100 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Antipasto della Casa</div>
+            <div class="entry-desc">Sélection de charcuteries italiennes, olives marinées, artichauts grillés, pickles maison</div>
+          </div>
+          <div class="entry-price">1 200 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Supplì al Telefono</div>
+            <div class="entry-desc">Croquettes de risotto romaines, cœur de mozzarella fondu, sauce tomate épicée</div>
+            <div class="entry-allergens">Contient : gluten, lactose, œufs</div>
+          </div>
+          <div class="entry-price">620 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Soupe de Tomate & Basilic</div>
+            <div class="entry-desc">Velouté de tomate San Marzano, crème fraîche, huile de basilic, croûtons maison</div>
+          </div>
+          <div class="entry-price">520 DA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIZZAS -->
+    <div class="menu-category" id="pizzas">
+      <div class="cat-header">
+        <div class="cat-icon"><i class="fa-solid fa-pizza-slice"></i></div>
+        <div>
+          <h2 class="cat-title"><em>Pizzas</em> Artisanales</h2>
+          <div class="cat-desc">Pâte à fermentation lente 48h, cuite au four à pierre</div>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Pizza Capri <span class="badge-sig">Signature</span></div>
+            <div class="entry-desc">Mozzarella di bufala, jambon cru San Daniele, roquette fraîche, copeaux de parmesan 24 mois, huile d'olive truffe</div>
+          </div>
+          <div class="entry-price">1 650 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Pizza Amarenas</div>
+            <div class="entry-desc">Tomates cerises rôties, burrata entière, basilic frais, huile d'olive DOP, fleur de sel</div>
+          </div>
+          <div class="entry-price">1 800 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Quattro Formaggi</div>
+            <div class="entry-desc">Mozzarella fior di latte, gorgonzola dolce, pecorino romano, parmesan, miel de thym</div>
+          </div>
+          <div class="entry-price">1 550 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Diavola</div>
+            <div class="entry-desc">Salami épicé, piment calabrais, mozzarella fumée, olives noires, origan sicilien</div>
+          </div>
+          <div class="entry-price">1 450 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Pizza Bianca ai Funghi</div>
+            <div class="entry-desc">Sans tomate, crème fraîche, champignons porcini, mozzarella, lardons, gruyère gratinée</div>
+          </div>
+          <div class="entry-price">1 400 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Napolitaine</div>
+            <div class="entry-desc">Tomate San Marzano DOP, anchois de Sicile, câpres de Pantelleria, olives noires, origan</div>
+          </div>
+          <div class="entry-price">1 350 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Margherita Extra</div>
+            <div class="entry-desc">Tomate fraîche mixée, mozzarella di bufala DOP, feuilles de basilic, huile d'olive vierge extra</div>
+          </div>
+          <div class="entry-price">1 200 DA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATES -->
+    <div class="menu-category" id="pates">
+      <div class="cat-header">
+        <div class="cat-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+        <div>
+          <h2 class="cat-title"><em>Pâtes</em> & Risottos</h2>
+          <div class="cat-desc">Pâtes fraîches pétries chaque matin</div>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Tagliatelle al Tartufo Nero <span class="badge-sig">Chef</span></div>
+            <div class="entry-desc">Tagliatelles fraîches maison, crème de truffe noire du Périgord, parmesan 24 mois, copeaux de truffe</div>
+          </div>
+          <div class="entry-price">2 100 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Spaghetti Carbonara Romaine</div>
+            <div class="entry-desc">Recette traditionnelle romaine : guanciale, jaune d'œuf bio, pecorino romano DOP, poivre noir</div>
+          </div>
+          <div class="entry-price">1 350 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Penne all'Arrabbiata</div>
+            <div class="entry-desc">Tomates fraîches concassées, ail confit, piment rouge calabrais, basilic, huile d'olive DOP</div>
+          </div>
+          <div class="entry-price">1 100 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Risotto ai Funghi Porcini</div>
+            <div class="entry-desc">Riz Carnaroli, champignons porcini séchés & frais, parmesan, beurre noisette, persil</div>
+          </div>
+          <div class="entry-price">1 500 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Lasagne Bolognese Maison</div>
+            <div class="entry-desc">Farce de bœuf & veau mijotée 4h, béchamel artisanale, mozzarella, parmesan gratinée</div>
+          </div>
+          <div class="entry-price">1 400 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Gnocchi alla Sorrentina</div>
+            <div class="entry-desc">Gnocchi de pommes de terre maison, tomate fraîche, burrata, basilic, huile d'olive DOP</div>
+          </div>
+          <div class="entry-price">1 300 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Fettuccine al Salmone</div>
+            <div class="entry-desc">Fettuccines fraîches, saumon fumé, crème légère, câpres, zeste de citron, aneth</div>
+          </div>
+          <div class="entry-price">1 600 DA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIANDES MATURÉES -->
+    <div class="menu-category" id="viandes">
+      <div class="cat-header">
+        <div class="cat-icon"><i class="fa-solid fa-drumstick-bite"></i></div>
+        <div>
+          <h2 class="cat-title"><em>Viandes</em> Maturées</h2>
+          <div class="cat-desc">Maturées à sec en cave froide, sélection artisanale</div>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Côte de Bœuf Maturée <span class="badge-sig">45 jours</span></div>
+            <div class="entry-desc">Pièce maîtresse de 800g à partager, maturée 45 jours à sec, fleur de sel de Guérande, sauce au poivre vert, frites maison — pour 2 personnes</div>
+          </div>
+          <div class="entry-price">3 800 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Entrecôte Capri <span class="badge-sig">30 jours</span></div>
+            <div class="entry-desc">Entrecôte de 350g maturée 30 jours, beurre maître d'hôtel aux herbes, frites maison, salade verte</div>
+          </div>
+          <div class="entry-price">2 600 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Faux-Filet Grillé <span class="badge-sig">21 jours</span></div>
+            <div class="entry-desc">Faux-filet de 280g maturé 21 jours, chimichurri maison, légumes de saison rôtis à l'huile d'olive</div>
+          </div>
+          <div class="entry-price">2 400 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Filet Mignon au Gorgonzola</div>
+            <div class="entry-desc">Médaillon de filet de 220g, sauce gorgonzola fondu, purée de céleri-rave, chips de parmesan</div>
+          </div>
+          <div class="entry-price">2 900 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Tagliata di Manzo <span class="badge-sig">Chef</span></div>
+            <div class="entry-desc">Tranche de bœuf maturé 28 jours tranchée fine, roquette, copeaux de parmesan, réduction balsamique, citron</div>
+          </div>
+          <div class="entry-price">2 200 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Burger Capri Maturé <span class="badge-new">Nouveau</span></div>
+            <div class="entry-desc">Steak haché de bœuf maturé 150g, burrata, tomates cerises confites, oignons caramélisés, brioche artisanale, frites maison</div>
+          </div>
+          <div class="entry-price">1 800 DA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-category" id="desserts">
+      <div class="cat-header">
+        <div class="cat-icon"><i class="fa-solid fa-cake-candles"></i></div>
+        <div>
+          <h2 class="cat-title"><em>Desserts</em></h2>
+          <div class="cat-desc">Une fin parfaite</div>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Fondant Choco Capri <span class="badge-sig">Signature</span></div>
+            <div class="entry-desc">Fondant coulant au chocolat noir 72%, boule de glace vanille Tahiti maison, éclats de pralin</div>
+          </div>
+          <div class="entry-price">750 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Tiramisu Classique</div>
+            <div class="entry-desc">Recette traditionnelle : savoiardi, mascarpone, café serré, cacao amer Valrhona</div>
+          </div>
+          <div class="entry-price">650 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Panna Cotta & Coulis Fruits Rouges</div>
+            <div class="entry-desc">Panna cotta à la vanille Bourbon, coulis de framboises & fraises fraîches</div>
+          </div>
+          <div class="entry-price">580 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Cheesecake New-Yorkais</div>
+            <div class="entry-desc">Base biscuitée, crème de mascarpone & philadelphia, compotée de mangue passion</div>
+          </div>
+          <div class="entry-price">680 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Tarte au Citron Meringuée</div>
+            <div class="entry-desc">Crème citron de Sicile, meringue italienne dorée à la flamme, pâte sucrée maison</div>
+          </div>
+          <div class="entry-price">620 DA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLACIER AMARENAS -->
+    <div class="glacier-section menu-category" id="glacier">
+      <div class="cat-header">
+        <div class="cat-icon cat-icon-glace"><i class="fa-solid fa-ice-cream"></i></div>
+        <div>
+          <h2 class="cat-title cat-title-glace">Glacier <em>Amarenas</em></h2>
+          <div class="cat-desc" style="color:rgba(184,224,247,.5)">Glaces 100% artisanales, préparées chaque jour avec des ingrédients naturels</div>
+        </div>
+        <div class="cat-line cat-line-glace"></div>
+      </div>
+
+      <div style="font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(184,224,247,.5);margin-bottom:20px">— Coupes & Desserts Glacés —</div>
+      <div class="menu-items">
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Coupe Amarenas <span class="badge-glace">Signature</span></div>
+            <div class="entry-desc">Glace vanille Tahiti, cerises amarena confites, chantilly maison, coulis de cerise, éclats d'amandes</div>
+          </div>
+          <div class="entry-price entry-price-glace">680 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Coupe Pistache di Bronte</div>
+            <div class="entry-desc">Glace pistache DOP, granola au miel artisanal, crème fraîche, éclats de pistaches torréfiées</div>
+          </div>
+          <div class="entry-price entry-price-glace">720 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Affogato al Caffè <span class="badge-glace">Classique</span></div>
+            <div class="entry-desc">Double espresso serré versé devant vous sur boule de glace vanille artisanale, amaretti</div>
+          </div>
+          <div class="entry-price entry-price-glace">520 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Sundae Caramel Beurre Salé</div>
+            <div class="entry-desc">Glace vanille, caramel beurre salé maison, éclats de noix, chantilly, sauce chocolat</div>
+          </div>
+          <div class="entry-price entry-price-glace">620 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Coupe Chocolat Intense</div>
+            <div class="entry-desc">Glace chocolat Valrhona 72%, brownie maison, sauce chocolat chaud, chantilly</div>
+          </div>
+          <div class="entry-price entry-price-glace">650 DA</div>
+        </div>
+      </div>
+
+      <div style="font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(184,224,247,.5);margin:36px 0 20px">— Sorbets & Boules à la Carte —</div>
+      <div class="menu-items">
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Sorbet Citron de Sicile <span class="badge-glace">Vegan</span></div>
+            <div class="entry-desc">Sorbet intense aux citrons de Sicile, zestes confits maison, feuille de menthe fraîche</div>
+          </div>
+          <div class="entry-price entry-price-glace">380 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Sorbet Fraise des Bois</div>
+            <div class="entry-desc">Fraises gariguette & fraises des bois, sans ajout de colorant ni arôme artificiel</div>
+          </div>
+          <div class="entry-price entry-price-glace">380 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div>
+            <div class="entry-name">Boules à la carte</div>
+            <div class="entry-desc">Vanille Tahiti · Chocolat 72% · Pistache · Nougat · Caramel · Fraise · Citron · Noix de coco</div>
+          </div>
+          <div class="entry-price entry-price-glace">220 DA / boule</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER CTA -->
+    <div class="order-cta">
+      <h3>Envie de commander ?</h3>
+      <p>Passez votre commande en ligne pour la livraison ou le retrait sur place</p>
+      <a href="commande.html" class="btn-primary"><i class="fa-solid fa-bag-shopping"></i> Commander en ligne</a>
+      <a href="reservation.html" class="btn-outline"><i class="fa-regular fa-calendar"></i> Réserver une table</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner-sm">
+    <div class="footer-logo">CAPRI <span style="font-size:.9rem;color:var(--muted);font-weight:300">&amp; Amarenas</span></div>
+    <div class="footer-links">
+      <a href="index.html">Accueil</a>
+      <a href="menu.html">Menu</a>
+      <a href="commande.html">Commander</a>
+      <a href="reservation.html">Réserver</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2024 Capri & Amarenas — Tizi Ouzou, Algérie</div>
+</footer>
+
+<script>
+function toggleNav(){
+  document.querySelectorAll('.nav-links').forEach(l=>l.classList.toggle('open'));
+}
+
+// Active cat-nav on scroll
+const sections=[...document.querySelectorAll('.menu-category[id]')];
+const navItems=[...document.querySelectorAll('.cat-nav-item')];
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{
+    if(window.scrollY+200>=s.offsetTop)cur=s.id;
+  });
+  navItems.forEach(n=>{
+    n.classList.toggle('active',n.getAttribute('href')==='#'+cur);
+  });
+});
+</script>
+</body>
+</html>
