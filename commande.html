@@ -438,62 +438,106 @@ function placeOrder(){
 function showError(id,msg){const el=document.getElementById(id);el.style.borderColor='rgba(255,80,80,.5)';const e=document.createElement('span');e.className='field-error';e.textContent=msg;el.parentNode.appendChild(e);}
 function clearErrors(){document.querySelectorAll('.field-error').forEach(e=>e.remove());document.querySelectorAll('#customerForm input').forEach(i=>i.style.borderColor='');}
 (function initItemImages(){
-  const P={
-    pizza:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=144&h=144&fit=crop',
-    pasta:'img/tagliatelle.jpg',
-    grill:'img/plat-grillades.jpg',
-    icecream:'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=144&h=144&fit=crop',
-    salmon:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=144&h=144&fit=crop',
-    shrimp:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=144&h=144&fit=crop',
-    avocado:'https://images.unsplash.com/photo-1551248429-40975aa4de74?w=144&h=144&fit=crop',
-    cheese:'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=144&h=144&fit=crop',
-    chicken:'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=144&h=144&fit=crop',
-    lamb:'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=144&h=144&fit=crop',
-    beef:'https://images.unsplash.com/photo-1544025162-d76538b2a681?w=144&h=144&fit=crop',
-    salad:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=144&h=144&fit=crop',
-    crepe:'https://images.unsplash.com/photo-1519676867240-f03562e64548?w=144&h=144&fit=crop',
-    tiramisu:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=144&h=144&fit=crop',
-    choco:'https://images.unsplash.com/photo-1511381939415-e44eaf3b8604?w=144&h=144&fit=crop',
-    cream:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=144&h=144&fit=crop',
-    tarte:'https://images.unsplash.com/photo-1621955511432-4e37c2f44ffe?w=144&h=144&fit=crop',
-    coffee:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=144&h=144&fit=crop',
-    juice:'https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=144&h=144&fit=crop',
-    cocktail:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=144&h=144&fit=crop',
-    water:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=144&h=144&fit=crop',
-    soda:'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=144&h=144&fit=crop',
-    dessert:'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=144&h=144&fit=crop'
+  const u=id=>'https://images.unsplash.com/'+id+'?w=144&h=144&fit=crop&auto=format';
+  const pools={
+    'entrees':[
+      u('photo-1512621776951-a57141f2eefd'),  // salade riz thon
+      u('photo-1486297678162-eb2a19b0a32d'),  // camembert chaud
+      u('photo-1562967914-608f82629710'),       // croquettes poulet
+      u('photo-1540420773420-3366772f4999'),  // salade paysanne
+      u('photo-1546069901-ba9599a7e63c'),       // salade fermière
+      u('photo-1565557623262-b51c2513a641'),  // crêpe crevettes
+      u('photo-1551248429-40975aa4de74'),       // avocat crevettes
+      u('photo-1559742811-822873691df8'),       // gratin crevettes
+    ],
+    'pizzas':[
+      u('photo-1565299624946-b28f40a0ae38'),  // végétarienne
+      u('photo-1513104890138-7c749659a591'),  // 3 fromages
+      u('photo-1571407970349-bc81e71e0edc'),  // chicken
+      u('photo-1574071318508-1cdbab80d002'),  // fermière
+      u('photo-1534308983496-4fabb1a015ee'),  // nirvana
+      u('photo-1519708227418-c8fd9a32b7a2'),  // saumon fumé
+      u('photo-1588315029754-2dd089d39a1a'),  // capri
+    ],
+    'pates':[
+      u('photo-1548940740-204726a19be3'),       // pasta 3 fromages
+      u('photo-1551183053-bf91798d047c'),       // poulet champignons
+      'img/tagliatelle.jpg',                    // tagliatelles légumes
+      u('photo-1476224203421-9ac39bcb3327'),  // pasta saumon
+      u('photo-1560717789-0ac7c58ac090'),       // lasagnes bolognaise
+    ],
+    'plats':[
+      u('photo-1532550907401-a500c9a57435'),  // poulet piccata
+      u('photo-1467003909585-2f8a72700288'),  // dinde dame blanche
+      u('photo-1572441713132-51c75654b4ba'),  // suprême 3 fromages
+      u('photo-1562967914-608f82629710'),       // poulet frit frites
+      u('photo-1476224203421-9ac39bcb3327'),  // butter chicken riz
+      u('photo-1544025162-d76538b2a681'),       // entrecôte charcutière
+      u('photo-1529692236671-f1f6cf9683ba'),  // émincé bœuf légumes
+      'img/plat-grillades.jpg',               // foie bœuf
+      u('photo-1559847844-5315695dadae'),       // tournedos bœuf
+    ],
+    'grillades':[
+      u('photo-1467003909585-2f8a72700288'),  // escalope dinde
+      u('photo-1532550907401-a500c9a57435'),  // escalope poulet
+      u('photo-1529070538774-1843cb3265df'),  // cuisse tandoori
+      'img/plat-grillades.jpg',               // brochette mixte
+      u('photo-1529692236671-f1f6cf9683ba'),  // noisettes agneau
+      u('photo-1544025162-d76538b2a681'),       // foie bœuf grillé
+      u('photo-1546069901-ba9599a7e63c'),       // entrecôte grillée
+      u('photo-1476224203421-9ac39bcb3327'),  // filet bœuf
+    ],
+    'desserts':[
+      u('photo-1511381939415-e44eaf3b8604'),  // fondant chocolat
+      u('photo-1571877227200-a0d98ea607e9'),  // tiramisu
+      u('photo-1488477181946-6428a0291777'),  // crème renversée
+      u('photo-1470124182917-cc6e71b22ecc'),  // crème brûlée
+      u('photo-1563729784474-d77dbb933a9e'),  // mousse chocolat
+      u('photo-1519676867240-f03562e64548'),  // crêpes nutella
+      u('photo-1621955511432-4e37c2f44ffe'),  // crumble
+      u('photo-1562376552-0d160a2f238d'),       // gaufre nutella
+      u('photo-1587996124091-af55c9e6ffcf'),  // crêpes maison
+      u('photo-1549497538-b7b56f4bef0a'),       // profiteroles
+      u('photo-1557925923-33b27d6e8cef'),       // crêpes suzette
+      u('photo-1565300350440-f4a1b5e98e77'),  // tarte aux pommes
+    ],
+    'glacier':[
+      u('photo-1551024709-8f23befc6f87'),       // glace amarénas
+      u('photo-1587314168485-3236d6710814'),  // coupe gm style
+      u('photo-1570197788417-0e82375c9371'),  // coupe gm
+      u('photo-1565688526099-04b5e77a965b'),  // coupe médium style
+      u('photo-1534422298391-e4f8d172b31f'),  // coupe médium
+      u('photo-1495474472287-4d71bcdd2085'),  // coupe pm style
+      u('photo-1601924994987-69e26d50dc26'),  // coupe pm
+      u('photo-1488477181946-6428a0291777'),  // banana split
+      u('photo-1511381939415-e44eaf3b8604'),  // chocolat liégeois
+      u('photo-1619566636858-adf3ef46400b'),  // yaourt fruits
+      u('photo-1562376552-0d160a2f238d'),       // gaufre fruits
+      u('photo-1519676867240-f03562e64548'),  // crêpe maison
+      u('photo-1563729784474-d77dbb933a9e'),  // fondant choco
+      u('photo-1571877227200-a0d98ea607e9'),  // tiramisu
+      u('photo-1437418747212-8d9709afab22'),  // sorbet citron
+    ],
+    'boissons':[
+      u('photo-1548839140-29a749e1cf4d'),       // eau pm
+      u('photo-1521305916504-bf718b4fc8d6'),  // eau gm
+      u('photo-1571091718767-18b5b1457add'),  // boisson gazeuse pm
+      u('photo-1554866585-cd94860890b7'),       // boisson gazeuse gm
+      u('photo-1437418747212-8d9709afab22'),  // jus pm
+      u('photo-1600271886742-f049cd451bba'),  // jus gm
+      u('photo-1543362906-acfc16c67564'),       // jus pressé
+      u('photo-1544145945-f90425340c7e'),       // mojito
+      u('photo-1495474472287-4d71bcdd2085'),  // jus cocktail maison
+      u('photo-1527661591475-527312dd65f5'),  // canette soda
+      u('photo-1572635196237-14b3f281503f'),  // canette importation
+      u('photo-1497534446932-c344636d921c'),  // kibana
+    ],
   };
-  function pick(name,id){
-    const n=name.toLowerCase();
-    if(id==='glacier') return P.icecream;
-    if(id==='pizzas') return n.includes('saumon')?P.salmon:P.pizza;
-    if(id==='grillades') return(n.includes('agneau')||n.includes('noisette'))?P.lamb:P.grill;
-    if(id==='pates'){if(n.includes('saumon'))return P.salmon;if(n.includes('crevette'))return P.shrimp;return P.pasta;}
-    if(n.includes('saumon')) return P.salmon;
-    if(n.includes('crevette')||n.includes('gambas')) return P.shrimp;
-    if(n.includes('avocat')) return P.avocado;
-    if(n.includes('camembert')) return P.cheese;
-    if(n.includes('poulet')||n.includes('chicken')||n.includes('dinde')) return P.chicken;
-    if(n.includes('agneau')||n.includes('noisette')) return P.lamb;
-    if(n.includes('bœuf')||n.includes('entrecôte')||n.includes('tournedos')||n.includes('foie')||n.includes('filet')||n.includes('émincé')) return P.beef;
-    if(n.includes('thon')||n.includes('salade')) return P.salad;
-    if(n.includes('tiramisu')) return P.tiramisu;
-    if(n.includes('chocolat')||n.includes('fondant')||n.includes('mousse')) return P.choco;
-    if(n.includes('crème')||n.includes('flan')) return P.cream;
-    if(n.includes('crêpe')||n.includes('gaufre')) return P.crepe;
-    if(n.includes('tarte')||n.includes('crumble')) return P.tarte;
-    if(n.includes('café')||n.includes('expresso')||n.includes('cappuccino')) return P.coffee;
-    if(n.includes('jus')) return P.juice;
-    if(n.includes('mojito')) return P.cocktail;
-    if(n.includes('eau')) return P.water;
-    if(n.includes('boisson')||n.includes('canette')||n.includes('soda')) return P.soda;
-    return P.dessert;
-  }
   document.querySelectorAll('.item-panel').forEach(panel=>{
     const id=panel.id.replace('cat-','');
-    panel.querySelectorAll('.item-card').forEach(card=>{
-      const nameEl=card.querySelector('.item-name');if(!nameEl)return;
-      const src=pick(nameEl.textContent,id);if(!src)return;
+    const pool=pools[id];if(!pool)return;
+    panel.querySelectorAll('.item-card').forEach((card,i)=>{
+      const src=pool[i];if(!src)return;
       const body=document.createElement('div');body.className='item-card-body';
       while(card.firstChild)body.appendChild(card.firstChild);
       const img=document.createElement('img');img.src=src;img.className='item-img';img.alt='';img.loading='lazy';
