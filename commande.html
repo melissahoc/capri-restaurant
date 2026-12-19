@@ -136,7 +136,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
     <span class="nav-logo-sub">&amp; Amarenas</span>
   </a>
   <ul class="nav-links">
-    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+    <li><a href="contact.html">Réserver</a></li>
   </ul>
   <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
 </nav>
@@ -181,14 +181,14 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <div class="order-inner">
     <div>
       <div class="menu-nav">
-        <button class="menu-nav-btn active" onclick="showCat('entrees',this)">🫒 Entrées</button>
-        <button class="menu-nav-btn" onclick="showCat('pizzas',this)">🍕 Pizzas</button>
-        <button class="menu-nav-btn" onclick="showCat('pates',this)">🍝 Pâtes</button>
-        <button class="menu-nav-btn" onclick="showCat('plats',this)">🍽️ Plats</button>
-        <button class="menu-nav-btn" onclick="showCat('grillades',this)">🔥 Grillades</button>
-        <button class="menu-nav-btn" onclick="showCat('desserts',this)">🍰 Desserts</button>
-        <button class="menu-nav-btn" onclick="showCat('glacier',this)">🍦 Glacier</button>
-        <button class="menu-nav-btn" onclick="showCat('boissons',this)">🥤 Boissons</button>
+        <button class="menu-nav-btn active" onclick="showCat('entrees',this)">Entrées</button>
+        <button class="menu-nav-btn" onclick="showCat('pizzas',this)">Pizzas</button>
+        <button class="menu-nav-btn" onclick="showCat('pates',this)">Pâtes</button>
+        <button class="menu-nav-btn" onclick="showCat('plats',this)">Plats</button>
+        <button class="menu-nav-btn" onclick="showCat('grillades',this)">Grillades</button>
+        <button class="menu-nav-btn" onclick="showCat('desserts',this)">Desserts</button>
+        <button class="menu-nav-btn" onclick="showCat('glacier',this)">Glacier</button>
+        <button class="menu-nav-btn" onclick="showCat('boissons',this)">Boissons</button>
       </div>
 
       <!-- ENTRÉES -->
@@ -353,7 +353,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
         </div>
       </div>
 
-      <button class="btn-order" id="orderBtn" disabled onclick="placeOrder()"><i class="fas fa-phone"></i> &nbsp;Envoyer ma commande</button>
+      <button class="btn-order" id="orderBtn" disabled onclick="placeOrder()">Envoyer ma commande</button>
     </div>
   </div>
 </section>
@@ -361,7 +361,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 <!-- SUCCESS -->
 <div class="success-overlay" id="successOverlay">
   <div class="success-box">
-    <div style="font-size:3rem;margin-bottom:24px">📞</div>
+    <div style="font-size:2.4rem;margin-bottom:24px;color:var(--or)"><i class="fas fa-circle-check"></i></div>
     <h2>Commande reçue !</h2>
     <p>Merci <strong id="successName" style="color:var(--or)"></strong> ! Votre commande a bien été enregistrée.<br><br>
     Nous vous appelons au <strong id="successTel" style="color:var(--or)"></strong> dans les <strong style="color:var(--or)">10 minutes</strong> pour confirmer votre commande avant de commencer la préparation.</p>
@@ -399,19 +399,17 @@ function setStep(n){
 function renderCart(){
   const items=Object.entries(cart);
   const container=document.getElementById('cartItems');
-  const empty=document.getElementById('cartEmpty');
   const summary=document.getElementById('cartSummary');
   const btn=document.getElementById('orderBtn');
   const form=document.getElementById('customerForm');
   if(!items.length){
-    container.innerHTML='';container.appendChild(empty);
+    container.innerHTML='<div class="cart-empty"><i class="fas fa-utensils"></i>Votre panier est vide</div>';
     summary.style.display='none';btn.disabled=true;
     form.classList.remove('visible');
     setStep(1);
     return;
   }
-  empty.style.display='none';
-  container.innerHTML=items.map(([name,{price,qty}])=>`<div class="cart-item"><span class="cart-item-name">${name}</span><div class="cart-item-qty"><button class="qty-btn" onclick="changeQty('${name}',-1)">−</button><span>${qty}</span><button class="qty-btn" onclick="changeQty('${name}',1)">+</button></div><span class="cart-item-price">${(price*qty).toLocaleString()} DA</span></div>`).join('');
+  container.innerHTML=items.map(([name,{price,qty}])=>{const enc=encodeURIComponent(name);return`<div class="cart-item"><span class="cart-item-name">${name}</span><div class="cart-item-qty"><button class="qty-btn" onclick="changeQty(decodeURIComponent('${enc}'),-1)">−</button><span>${qty}</span><button class="qty-btn" onclick="changeQty(decodeURIComponent('${enc}'),1)">+</button></div><span class="cart-item-price">${(price*qty).toLocaleString()} DA</span></div>`}).join('');
   const sub=items.reduce((s,[,{price,qty}])=>s+price*qty,0);
   document.getElementById('subtotalVal').textContent=sub.toLocaleString()+' DA';
   document.getElementById('totalVal').textContent=(sub+delFee).toLocaleString()+' DA';
