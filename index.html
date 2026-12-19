@@ -32,7 +32,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 
 /* HERO */
 .hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&auto=format&fit=crop') center/cover no-repeat;transform:scale(1.06);transition:transform 10s ease}
+.hero-bg{position:absolute;inset:0;background:url('img/tagliatelle.jpg') center/cover no-repeat;transform:scale(1.06);transition:transform 10s ease}
 .hero:hover .hero-bg{transform:scale(1.02)}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,8,5,.72) 0%,rgba(10,8,5,.4) 50%,rgba(10,8,5,.8) 100%)}
 .hero-content{position:relative;z-index:1;text-align:center;padding:0 20px;max-width:800px}
@@ -293,9 +293,9 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
 <section class="about">
   <div class="about-inner">
     <div class="about-imgs reveal">
-      <img class="about-img1" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&auto=format&fit=crop" alt="Capri intérieur">
-      <img class="about-img2" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop" alt="Pizza Capri">
-      <img class="about-img-accent" src="https://images.unsplash.com/photo-1567206563114-c179706e876a?w=400&auto=format&fit=crop" alt="Viande maturée">
+      <img class="about-img1" src="img/interieur.jpg" alt="Capri intérieur">
+      <img class="about-img2" src="img/plat-grillades.jpg" alt="Grillades Capri">
+      <img class="about-img-accent" src="img/chef.jpg" alt="Chef Capri">
     </div>
     <div class="reveal">
       <div class="section-eyebrow">Notre histoire</div>
@@ -311,9 +311,9 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
         <span class="about-tag">Spécialités fusion</span>
       </div>
       <div class="about-stats">
-        <div class="stat"><strong>12</strong><span>Années d'excellence</span></div>
+        <div class="stat"><strong>18</strong><span>Années d'excellence</span></div>
         <div class="stat"><strong>80+</strong><span>Recettes au menu</span></div>
-        <div class="stat"><strong>4.9</strong><span>Note clients</span></div>
+        <div class="stat"><strong>N°1</strong><span>Meilleur Restaurant T.O. 2024</span></div>
       </div>
     </div>
   </div>
@@ -332,44 +332,40 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
     <div class="menu-tabs reveal">
       <div class="menu-tab active" onclick="showTab('pizzas',this)">Pizzas</div>
       <div class="menu-tab" onclick="showTab('pates',this)">Pâtes</div>
-      <div class="menu-tab" onclick="showTab('viandes',this)">Viandes</div>
+      <div class="menu-tab" onclick="showTab('viandes',this)">Plats</div>
       <div class="menu-tab" onclick="showTab('glacier',this)">Glacier</div>
     </div>
 
     <div class="menu-panel active" id="tab-pizzas">
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Capri <span class="badge-sig">Signature</span></div><div class="entry-desc">Mozzarella di bufala, jambon cru, roquette, copeaux de parmesan</div></div><div class="entry-price">1 650 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Amarenas</div><div class="entry-desc">Tomate cerise, burrata, basilic frais, huile d'olive truffe</div></div><div class="entry-price">1 800 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Quattro Formaggi</div><div class="entry-desc">Mozzarella, gorgonzola, pecorino, parmesan, miel de thym</div></div><div class="entry-price">1 550 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Diavola</div><div class="entry-desc">Salami épicé, piment calabrais, mozzarella fumée</div></div><div class="entry-price">1 450 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Bianca</div><div class="entry-desc">Crème fraîche, champignons, lardons, gruyère gratinée</div></div><div class="entry-price">1 400 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Napolitaine</div><div class="entry-desc">Tomate San Marzano, anchois, câpres, olives noires</div></div><div class="entry-price">1 350 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Végétarienne</div><div class="entry-desc">Sauce tomate, fromage, poivron, oignons, aubergine, maïs, champignons</div></div><div class="entry-price">850 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">3 Fromages</div><div class="entry-desc">Sauce tomate, Gruyère, fromage fondu, édam, mozzarella</div></div><div class="entry-price">900 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Nirvana</div><div class="entry-desc">Sauce tomate, poulet, viande hachée, saucisse, fromage, champignons</div></div><div class="entry-price">1 200 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Saumon Fumé</div><div class="entry-desc">Sauce blanche, saumon fumé, fromage</div></div><div class="entry-price">1 400 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Capri <span class="badge-sig">Signature</span></div><div class="entry-desc">Sauce tomate, poulet, 3 fromages, fruits de mer, crevettes</div></div><div class="entry-price">1 500 DA</div></div>
     </div>
 
     <div class="menu-panel" id="tab-pates">
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Tagliatelle al Tartufo <span class="badge-sig">Chef</span></div><div class="entry-desc">Crème de truffe noire, parmesan 24 mois, copeaux de truffe</div></div><div class="entry-price">2 100 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Penne all'Arrabbiata</div><div class="entry-desc">Tomate fraîche, ail confit, piment rouge, basilic</div></div><div class="entry-price">1 100 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Spaghetti Carbonara</div><div class="entry-desc">Recette romaine : guanciale, jaune d'œuf, pecorino</div></div><div class="entry-price">1 350 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Risotto ai Funghi</div><div class="entry-desc">Champignons porcini séchés, parmesan, beurre noisette</div></div><div class="entry-price">1 500 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Lasagne Bolognese</div><div class="entry-desc">Farce maison mijotée 4h, béchamel artisanale</div></div><div class="entry-price">1 400 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Gnocchi Sorrentina</div><div class="entry-desc">Tomate fraîche, burrata, basilic, huile d'olive DOP</div></div><div class="entry-price">1 300 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta aux Trois Fromages</div><div class="entry-desc"></div></div><div class="entry-price">900 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta au Poulet et Champignons</div><div class="entry-desc"></div></div><div class="entry-price">1 000 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Tagliatelles aux Légumes, Sauce Soja</div><div class="entry-desc"></div></div><div class="entry-price">1 000 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta au Saumon Fumé</div><div class="entry-desc"></div></div><div class="entry-price">1 400 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Lasagnes à la Bolognaise</div><div class="entry-desc"></div></div><div class="entry-price">1 500 DA</div></div>
     </div>
 
     <div class="menu-panel" id="tab-viandes">
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Côte de Bœuf Maturée <span class="badge-sig">45 jours</span></div><div class="entry-desc">Maturée à sec 45 jours, fleur de sel, sauce au poivre vert</div></div><div class="entry-price">3 800 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Entrecôte Capri</div><div class="entry-desc">Maturée 30 jours, beurre maître d'hôtel, frites maison</div></div><div class="entry-price">2 600 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Faux-Filet Grillé</div><div class="entry-desc">Maturée 21 jours, chimichurri maison, légumes rôtis</div></div><div class="entry-price">2 400 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Filet Mignon</div><div class="entry-desc">Médaillon de filet, sauce gorgonzola, purée de céleri</div></div><div class="entry-price">2 900 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Tagliata de Bœuf</div><div class="entry-desc">Tranche de bœuf maturé, roquette, parmesan, citron</div></div><div class="entry-price">2 200 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Burger Capri</div><div class="entry-desc">Bœuf maturé haché, burrata, tomate confite, brioche</div></div><div class="entry-price">1 800 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Poulet Piccata</div><div class="entry-desc">Au citron et câpres</div></div><div class="entry-price">1 500 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Butter Chicken et son Riz Créole</div><div class="entry-desc"></div></div><div class="entry-price">1 600 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Entrecôte Grillée</div><div class="entry-desc"></div></div><div class="entry-price">2 200 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Filet de Bœuf Grillé</div><div class="entry-desc"></div></div><div class="entry-price">2 500 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Viande Maturée <span class="badge-sig">Spécialité</span></div><div class="entry-desc"></div></div><div class="entry-price">1 000 DA / 100g</div></div>
     </div>
 
     <div class="menu-panel" id="tab-glacier">
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Coupe Amarenas <span class="badge-glace">Signature</span></div><div class="entry-desc">Glace vanille, cerises amarena, chantilly, coulis cerise</div></div><div class="entry-price">680 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Fondant Choco Capri</div><div class="entry-desc">Fondant coulant 72%, boule vanille Tahiti, éclats pralin</div></div><div class="entry-price">750 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Sorbet Citron Sicile</div><div class="entry-desc">Sorbet citron de Sicile, zestes confits, feuille de menthe</div></div><div class="entry-price">450 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Affogato al Caffè</div><div class="entry-desc">Espresso serré versé sur boule de glace vanille artisanale</div></div><div class="entry-price">520 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Coupe Pistache</div><div class="entry-desc">Glace pistache de Bronte, granola au miel, crème fraîche</div></div><div class="entry-price">580 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Sundae Caramel Beurre Salé</div><div class="entry-desc">Vanille, caramel maison, éclats de noix, chantilly</div></div><div class="entry-price">620 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Coupe PM</div><div class="entry-desc"></div></div><div class="entry-price">200 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Banana Split</div><div class="entry-desc"></div></div><div class="entry-price">1 000 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Glace Amarénas <span class="badge-glace">Signature</span></div><div class="entry-desc"></div></div><div class="entry-price">1 300 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Fondant au Chocolat</div><div class="entry-desc"></div></div><div class="entry-price">450 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Crêpe Maison</div><div class="entry-desc"></div></div><div class="entry-price">600 DA</div></div>
     </div>
   </div>
 </section>
@@ -381,13 +377,13 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
     <h2 class="section-title">L'<em>art</em> dans l'assiette</h2>
   </div>
   <div class="gallery-grid">
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&auto=format&fit=crop" alt="Pizza"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop" alt="Restaurant"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop" alt="Pâtes"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop" alt="Viande"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&auto=format&fit=crop" alt="Glaces"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&auto=format&fit=crop" alt="Dessert"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&auto=format&fit=crop" alt="Ambiance"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="img/tagliatelle.jpg" alt="Tagliatelles aux crevettes"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="img/interieur.jpg" alt="Intérieur Capri"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="img/plat-grillades.jpg" alt="Grillades Capri"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="img/facade.jpg" alt="Restaurant Capri"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="img/chef.jpg" alt="Notre chef"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="img/award-2024.jpg" alt="Meilleur Restaurant 2024"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    <div class="gallery-item"><img src="img/interieur.jpg" alt="Ambiance Capri"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
   </div>
 </section>
 
