@@ -664,9 +664,6 @@ function toggleNav(){
   document.body.style.overflow=isOpen?'hidden':'';
   document.documentElement.style.overflow=isOpen?'hidden':'';
 }
-document.getElementById('navOverlay').addEventListener('click',function(e){
-  if(e.target===this) toggleNav();
-});
 
 // Floating Commander CTA
 (function(){
