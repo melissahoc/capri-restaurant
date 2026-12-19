@@ -183,7 +183,8 @@ section{padding:110px 60px}
 /* INFOS */
 .infos{background:var(--noir)}
 .infos-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-.infos-map{width:100%;height:380px;background:var(--noir2);border:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.infos-map{width:100%;height:380px;background:var(--noir2);border:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer;transition:border-color .3s}
+.infos-map:hover{border-color:rgba(201,168,76,.4)}
 .infos-map img{width:100%;height:100%;object-fit:cover;opacity:.4}
 .infos-map-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .map-pin{width:52px;height:52px;border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center;color:var(--noir);font-size:1.1rem}
@@ -502,13 +503,14 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
 <!-- INFOS -->
 <section class="infos">
   <div class="infos-inner">
-    <div class="infos-map reveal">
+    <a class="infos-map reveal" href="https://www.google.com/maps/dir/?api=1&destination=P2CR%2B4X4%2CTizi+Ouzou" target="_blank" title="Ouvrir l'itinéraire dans Google Maps" style="display:block;text-decoration:none">
       <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&auto=format&fit=crop" alt="Tizi Ouzou">
       <div class="infos-map-overlay">
         <div class="map-pin"><i class="fa-solid fa-location-dot"></i></div>
         <span class="map-label">Tizi Ouzou, Algérie</span>
+        <span style="font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin-top:6px">Cliquer pour l'itinéraire →</span>
       </div>
-    </div>
+    </a>
     <div class="info-blocks reveal">
       <div class="section-eyebrow">Nous trouver</div>
       <h2 class="section-title" style="margin-bottom:36px">Venir chez <em>Capri</em></h2>

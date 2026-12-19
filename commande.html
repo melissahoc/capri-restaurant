@@ -82,26 +82,32 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .btn-order:hover{background:var(--or-light)}
 .btn-order:disabled{opacity:.4;cursor:not-allowed}
 
-/* ORDER FORM MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(10,8,5,.92);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
-.modal-overlay.show{display:flex}
-.modal-box{background:var(--noir2);border:1px solid rgba(201,168,76,.18);padding:40px;max-width:480px;width:100%}
-.modal-box h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--or);margin-bottom:6px}
-.modal-box p{font-size:.8rem;color:var(--muted);margin-bottom:28px;line-height:1.6}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.form-group label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.form-group input,.form-group textarea,.form-group select{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.18);color:var(--cream);padding:12px 14px;font-family:'Jost',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;width:100%}
-.form-group input:focus,.form-group textarea:focus{border-color:rgba(201,168,76,.5)}
+/* PROCESS STEPS */
+.process-banner{background:var(--noir2);border-bottom:1px solid rgba(201,168,76,.1);padding:28px 60px}
+.process-steps{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.process-step{display:flex;flex-direction:column;align-items:center;text-align:center;flex:1;position:relative}
+.process-step::after{content:'';position:absolute;right:-4px;top:20px;width:8px;height:1px;background:rgba(201,168,76,.3)}
+.process-step:last-child::after{display:none}
+.step-num{width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,168,76,.35);display:flex;align-items:center;justify-content:center;font-size:.7rem;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;transition:all .3s;font-family:'Cormorant Garamond',serif;font-size:1.1rem}
+.step-label{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.process-step.active .step-num{background:var(--or);border-color:var(--or);color:var(--noir)}
+.process-step.active .step-label{color:var(--cream)}
+.process-arrow{color:rgba(201,168,76,.3);font-size:.8rem;flex-shrink:0;padding:0 4px}
+
+/* INLINE CUSTOMER FORM IN CART */
+.customer-form{display:none;border-top:1px solid rgba(201,168,76,.15);padding-top:18px;margin-top:14px}
+.customer-form.visible{display:block}
+.customer-form-title{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.form-group label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.form-group input{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.18);color:var(--cream);padding:10px 12px;font-family:'Jost',sans-serif;font-size:.84rem;outline:none;transition:border-color .3s;width:100%}
+.form-group input:focus{border-color:rgba(201,168,76,.5)}
 .form-group .req{color:var(--or)}
-.phone-notice{background:rgba(201,168,76,.06);border-left:3px solid var(--or);padding:12px 16px;font-size:.78rem;color:var(--cream);margin-bottom:20px;line-height:1.6}
 .addr-group{display:none}
-.addr-group.show{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.modal-btns{display:flex;gap:12px;margin-top:4px}
-.btn-confirm{flex:1;padding:14px;background:var(--or);color:var(--noir);border:none;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .3s}
-.btn-confirm:hover{background:var(--or-light)}
-.btn-cancel{padding:14px 20px;background:transparent;border:1px solid rgba(201,168,76,.25);color:var(--muted);font-family:'Jost',sans-serif;font-size:.78rem;cursor:pointer;transition:all .3s}
-.btn-cancel:hover{border-color:var(--or);color:var(--cream)}
+.addr-group.show{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.addr-group label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.addr-group input{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.18);color:var(--cream);padding:10px 12px;font-family:'Jost',sans-serif;font-size:.84rem;outline:none;transition:border-color .3s;width:100%}
+.addr-group input:focus{border-color:rgba(201,168,76,.5)}
 
 .success-overlay{position:fixed;inset:0;background:rgba(10,8,5,.92);z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
 .success-overlay.show{display:flex}
@@ -139,6 +145,30 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <div class="page-hero-content">
     <div class="page-hero-eyebrow">Livraison & Emporter</div>
     <h1>Commander <em>en ligne</em></h1>
+  </div>
+</div>
+
+<div class="process-banner">
+  <div class="process-steps">
+    <div class="process-step active" id="step1">
+      <div class="step-num">1</div>
+      <div class="step-label">Choisir<br>vos plats</div>
+    </div>
+    <i class="fas fa-chevron-right process-arrow"></i>
+    <div class="process-step" id="step2">
+      <div class="step-num">2</div>
+      <div class="step-label">Vos infos<br>(nom & tél)</div>
+    </div>
+    <i class="fas fa-chevron-right process-arrow"></i>
+    <div class="process-step" id="step3">
+      <div class="step-num">3</div>
+      <div class="step-label">On vous<br>rappelle</div>
+    </div>
+    <i class="fas fa-chevron-right process-arrow"></i>
+    <div class="process-step" id="step4">
+      <div class="step-num">4</div>
+      <div class="step-label">Préparation<br>& livraison</div>
+    </div>
   </div>
 </div>
 
@@ -302,44 +332,31 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
         <div class="cart-row"><span id="delLabel">Livraison</span><span id="delVal">300 DA</span></div>
         <div class="cart-row total"><span>Total</span><span id="totalVal">0 DA</span></div>
       </div>
-      <button class="btn-order" id="orderBtn" disabled onclick="openOrderForm()"><i class="fas fa-phone"></i> &nbsp;Valider ma commande</button>
+      <!-- CUSTOMER INFO FORM (shown when cart has items) -->
+      <div class="customer-form" id="customerForm">
+        <div class="customer-form-title"><i class="fas fa-user" style="color:var(--or)"></i> Vos coordonnées</div>
+        <div class="form-group">
+          <label>Prénom <span class="req">*</span></label>
+          <input type="text" id="clientPrenom" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" id="clientNom" placeholder="Votre nom">
+        </div>
+        <div class="form-group">
+          <label>Téléphone <span class="req">*</span></label>
+          <input type="tel" id="clientTel" placeholder="05 XX XX XX XX">
+        </div>
+        <div class="addr-group" id="addrGroup">
+          <label>Adresse de livraison <span class="req">*</span></label>
+          <input type="text" id="clientAddr" placeholder="Rue, quartier, Tizi Ouzou">
+        </div>
+      </div>
+
+      <button class="btn-order" id="orderBtn" disabled onclick="placeOrder()"><i class="fas fa-phone"></i> &nbsp;Envoyer ma commande</button>
     </div>
   </div>
 </section>
-
-<!-- ORDER FORM MODAL -->
-<div class="modal-overlay" id="orderModal">
-  <div class="modal-box">
-    <h2>Finaliser la commande</h2>
-    <p>Renseignez vos coordonnées — nous vous appelons pour confirmer avant de préparer.</p>
-    <div class="phone-notice">
-      <i class="fa-solid fa-circle-info" style="color:var(--or);margin-right:8px"></i>
-      <strong>Confirmation obligatoire par téléphone.</strong> Votre commande n'est pas préparée tant que nous ne vous avons pas appelé.
-    </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label>Prénom <span class="req">*</span></label>
-        <input type="text" id="clientPrenom" placeholder="Votre prénom" required>
-      </div>
-      <div class="form-group">
-        <label>Nom <span class="req">*</span></label>
-        <input type="text" id="clientNom" placeholder="Votre nom">
-      </div>
-    </div>
-    <div class="form-group">
-      <label>Téléphone <span class="req">*</span></label>
-      <input type="tel" id="clientTel" placeholder="05 xx xx xx xx" required>
-    </div>
-    <div class="addr-group" id="addrGroup">
-      <label>Adresse de livraison <span class="req">*</span></label>
-      <input type="text" id="clientAddr" placeholder="Rue, quartier, Tizi Ouzou">
-    </div>
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeOrderForm()">Annuler</button>
-      <button class="btn-confirm" onclick="placeOrder()"><i class="fas fa-check"></i> Envoyer ma commande</button>
-    </div>
-  </div>
-</div>
 
 <!-- SUCCESS -->
 <div class="success-overlay" id="successOverlay">
@@ -376,31 +393,41 @@ function selectDel(el,mode,fee){
   document.getElementById('addrGroup').classList.toggle('show',mode==='livraison');
   renderCart();
 }
+function setStep(n){
+  for(let i=1;i<=4;i++) document.getElementById('step'+i).classList.toggle('active',i<=n);
+}
 function renderCart(){
   const items=Object.entries(cart);
   const container=document.getElementById('cartItems');
   const empty=document.getElementById('cartEmpty');
   const summary=document.getElementById('cartSummary');
   const btn=document.getElementById('orderBtn');
-  if(!items.length){container.innerHTML='';container.appendChild(empty);summary.style.display='none';btn.disabled=true;return;}
+  const form=document.getElementById('customerForm');
+  if(!items.length){
+    container.innerHTML='';container.appendChild(empty);
+    summary.style.display='none';btn.disabled=true;
+    form.classList.remove('visible');
+    setStep(1);
+    return;
+  }
   empty.style.display='none';
   container.innerHTML=items.map(([name,{price,qty}])=>`<div class="cart-item"><span class="cart-item-name">${name}</span><div class="cart-item-qty"><button class="qty-btn" onclick="changeQty('${name}',-1)">−</button><span>${qty}</span><button class="qty-btn" onclick="changeQty('${name}',1)">+</button></div><span class="cart-item-price">${(price*qty).toLocaleString()} DA</span></div>`).join('');
   const sub=items.reduce((s,[,{price,qty}])=>s+price*qty,0);
   document.getElementById('subtotalVal').textContent=sub.toLocaleString()+' DA';
   document.getElementById('totalVal').textContent=(sub+delFee).toLocaleString()+' DA';
   summary.style.display='block';btn.disabled=false;
-}
-function openOrderForm(){
+  form.classList.add('visible');
   document.getElementById('addrGroup').classList.toggle('show',delMode==='livraison');
-  document.getElementById('orderModal').classList.add('show');
+  setStep(2);
 }
-function closeOrderForm(){document.getElementById('orderModal').classList.remove('show')}
 function placeOrder(){
   const prenom=document.getElementById('clientPrenom').value.trim();
   const tel=document.getElementById('clientTel').value.trim();
-  if(!prenom){alert('Veuillez entrer votre prénom.');return;}
-  if(!tel){alert('Veuillez entrer votre numéro de téléphone pour que nous puissions vous confirmer la commande.');return;}
-  document.getElementById('orderModal').classList.remove('show');
+  const addr=document.getElementById('clientAddr').value.trim();
+  if(!prenom){document.getElementById('clientPrenom').focus();alert('Veuillez entrer votre prénom.');return;}
+  if(!tel){document.getElementById('clientTel').focus();alert('Votre numéro de téléphone est obligatoire — nous vous appelons pour confirmer la commande.');return;}
+  if(delMode==='livraison'&&!addr){document.getElementById('clientAddr').focus();alert('Veuillez entrer votre adresse de livraison.');return;}
+  setStep(3);
   document.getElementById('successName').textContent=prenom;
   document.getElementById('successTel').textContent=tel;
   document.getElementById('successOverlay').classList.add('show');
