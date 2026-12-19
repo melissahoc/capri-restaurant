@@ -18,9 +18,30 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .nav-links a{text-decoration:none;color:rgba(245,239,230,.7);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
 .nav-links a:hover{color:var(--or)}
 .nav-cta{background:var(--or)!important;color:var(--noir)!important;padding:10px 24px;border-radius:2px;font-weight:500}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
-.hamburger span{display:block;width:26px;height:1px;background:var(--cream)}
-.nav-links.open{display:flex!important;flex-direction:column;position:fixed;inset:0;background:var(--noir);justify-content:center;align-items:center;gap:32px;z-index:999}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{display:block;width:26px;height:1px;background:var(--cream);transition:all .3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.active span:nth-child(2){opacity:0;transform:translateX(-10px)}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.hamburger.active{opacity:0;pointer-events:none}
+.nav-overlay{position:fixed;inset:0;background:var(--noir);z-index:2000;display:flex;flex-direction:column;padding:28px 32px 44px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
+.nav-overlay.open{opacity:1;visibility:visible}
+.nav-overlay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}
+.nav-overlay-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--or);text-decoration:none;letter-spacing:.1em}
+.nav-overlay-logo span{font-size:.9rem;color:rgba(245,239,230,.6);font-weight:300;margin-left:6px}
+.nav-overlay-close{background:none;border:1px solid rgba(201,168,76,.22);color:var(--cream);width:36px;height:36px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-overlay-close span{display:block;width:14px;height:1px;background:var(--cream)}
+.nav-overlay-links{display:flex;flex-direction:column;border-top:1px solid rgba(201,168,76,.1)}
+.nav-overlay-links a{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(245,239,230,.75);text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(201,168,76,.08);letter-spacing:.04em;transition:color .3s}
+.nav-overlay-links a:hover{color:var(--or)}
+.nav-overlay-cta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;background:var(--or);color:var(--noir);text-decoration:none;padding:16px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:background .3s}
+.nav-overlay-cta:hover{background:var(--or-light)}
+.nav-overlay-info{margin-top:32px;border-top:1px solid rgba(201,168,76,.1);padding-top:24px;display:flex;flex-direction:column;gap:11px}
+.nav-overlay-info>div{font-size:.76rem;color:var(--muted);letter-spacing:.05em;display:flex;align-items:center;gap:10px}
+.nav-overlay-info i{color:var(--or);width:14px;text-align:center}
+.nav-overlay-socials{display:flex;gap:18px;margin-top:6px}
+.nav-overlay-socials a{color:var(--muted);font-size:1rem;text-decoration:none;transition:color .3s}
+.nav-overlay-socials a:hover{color:var(--or)}
 
 .page-hero{padding-top:80px;min-height:280px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--noir2);position:relative;overflow:hidden}
 .page-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1200&auto=format&fit=crop') center/cover;opacity:.1}
@@ -77,8 +98,30 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
     <li><a href="contact.html">Réserver</a></li>
     <li><a href="commande.html" class="nav-cta">Commander</a></li>
   </ul>
-  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="hamburger" onclick="toggleNav()" id="hamburger"><span></span><span></span><span></span></div>
 </nav>
+
+<div class="nav-overlay" id="navOverlay">
+  <div class="nav-overlay-head">
+    <a href="index.html" class="nav-overlay-logo">CAPRI <span>&amp; Amarenas</span></a>
+    <button class="nav-overlay-close" onclick="toggleNav()" aria-label="Fermer"><span></span><span></span></button>
+  </div>
+  <nav class="nav-overlay-links">
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html">Réserver une table</a>
+  </nav>
+  <a href="commande.html" class="nav-overlay-cta"><i class="fas fa-bag-shopping"></i> Commander en ligne</a>
+  <div class="nav-overlay-info">
+    <div><i class="fas fa-phone-alt"></i> 0773 19 12 33</div>
+    <div><i class="fas fa-clock"></i> Lun–Jeu, Sam–Dim : 11h30 – 22h00 · Vendredi fermé</div>
+    <div class="nav-overlay-socials">
+      <a href="https://www.instagram.com/capri_restaurant_t.o/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/p/Capri-Amarenas-glacier-61561924890480/"><i class="fab fa-facebook-f"></i></a>
+    </div>
+  </div>
+</div>
 
 <div class="page-hero">
   <div class="page-hero-content">
@@ -124,7 +167,14 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <div class="footer-copy">© 2026 Capri Ristorante · Tizi Ouzou</div>
 </footer>
 <script>
-function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+function toggleNav(){
+  const overlay=document.getElementById('navOverlay');
+  const isOpen=!overlay.classList.contains('open');
+  overlay.classList.toggle('open',isOpen);
+  document.getElementById('hamburger').classList.toggle('active',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+  document.documentElement.style.overflow=isOpen?'hidden':'';
+}
 function submitContact(e){e.preventDefault();const m=document.getElementById('successMsg');m.style.display='block';e.target.reset();setTimeout(()=>m.style.display='none',5000)}
 </script>
 </body>

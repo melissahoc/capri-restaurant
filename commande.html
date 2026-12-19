@@ -20,9 +20,30 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .nav-links a{text-decoration:none;color:rgba(245,239,230,.7);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
 .nav-links a:hover{color:var(--or)}
 .nav-cta{background:var(--or)!important;color:var(--noir)!important;padding:10px 24px;border-radius:2px;font-weight:500}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
-.hamburger span{display:block;width:26px;height:1px;background:var(--cream)}
-.nav-links.open{display:flex!important;flex-direction:column;position:fixed;inset:0;background:var(--noir);justify-content:center;align-items:center;gap:32px;z-index:999}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{display:block;width:26px;height:1px;background:var(--cream);transition:all .3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.active span:nth-child(2){opacity:0;transform:translateX(-10px)}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.hamburger.active{opacity:0;pointer-events:none}
+.nav-overlay{position:fixed;inset:0;background:var(--noir);z-index:2000;display:flex;flex-direction:column;padding:28px 32px 44px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
+.nav-overlay.open{opacity:1;visibility:visible}
+.nav-overlay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}
+.nav-overlay-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--or);text-decoration:none;letter-spacing:.1em}
+.nav-overlay-logo span{font-size:.9rem;color:rgba(245,239,230,.6);font-weight:300;margin-left:6px}
+.nav-overlay-close{background:none;border:1px solid rgba(201,168,76,.22);color:var(--cream);width:36px;height:36px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-overlay-close span{display:block;width:14px;height:1px;background:var(--cream)}
+.nav-overlay-links{display:flex;flex-direction:column;border-top:1px solid rgba(201,168,76,.1)}
+.nav-overlay-links a{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(245,239,230,.75);text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(201,168,76,.08);letter-spacing:.04em;transition:color .3s}
+.nav-overlay-links a:hover{color:var(--or)}
+.nav-overlay-cta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;background:var(--or);color:var(--noir);text-decoration:none;padding:16px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:background .3s}
+.nav-overlay-cta:hover{background:var(--or-light)}
+.nav-overlay-info{margin-top:32px;border-top:1px solid rgba(201,168,76,.1);padding-top:24px;display:flex;flex-direction:column;gap:11px}
+.nav-overlay-info>div{font-size:.76rem;color:var(--muted);letter-spacing:.05em;display:flex;align-items:center;gap:10px}
+.nav-overlay-info i{color:var(--or);width:14px;text-align:center}
+.nav-overlay-socials{display:flex;gap:18px;margin-top:6px}
+.nav-overlay-socials a{color:var(--muted);font-size:1rem;text-decoration:none;transition:color .3s}
+.nav-overlay-socials a:hover{color:var(--or)}
 
 .page-hero{padding-top:80px;min-height:240px;background:var(--noir2);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .page-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&auto=format&fit=crop') center/cover;opacity:.1}
@@ -141,8 +162,30 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <ul class="nav-links">
     <li><a href="contact.html">Réserver</a></li>
   </ul>
-  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="hamburger" onclick="toggleNav()" id="hamburger"><span></span><span></span><span></span></div>
 </nav>
+
+<div class="nav-overlay" id="navOverlay">
+  <div class="nav-overlay-head">
+    <a href="index.html" class="nav-overlay-logo">CAPRI <span>&amp; Amarenas</span></a>
+    <button class="nav-overlay-close" onclick="toggleNav()" aria-label="Fermer"><span></span><span></span></button>
+  </div>
+  <nav class="nav-overlay-links">
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html">Réserver une table</a>
+  </nav>
+  <a href="commande.html" class="nav-overlay-cta"><i class="fas fa-bag-shopping"></i> Commander en ligne</a>
+  <div class="nav-overlay-info">
+    <div><i class="fas fa-phone-alt"></i> 0773 19 12 33</div>
+    <div><i class="fas fa-clock"></i> Lun–Jeu, Sam–Dim : 11h30 – 22h00 · Vendredi fermé</div>
+    <div class="nav-overlay-socials">
+      <a href="https://www.instagram.com/capri_restaurant_t.o/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/p/Capri-Amarenas-glacier-61561924890480/"><i class="fab fa-facebook-f"></i></a>
+    </div>
+  </div>
+</div>
 
 <div class="page-hero">
   <div class="page-hero-content">
@@ -378,7 +421,14 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 </footer>
 
 <script>
-function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+function toggleNav(){
+  const overlay=document.getElementById('navOverlay');
+  const isOpen=!overlay.classList.contains('open');
+  overlay.classList.toggle('open',isOpen);
+  document.getElementById('hamburger').classList.toggle('active',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+  document.documentElement.style.overflow=isOpen?'hidden':'';
+}
 function showCat(id,btn){
   document.querySelectorAll('.item-panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.menu-nav-btn').forEach(b=>b.classList.remove('active'));
@@ -455,27 +505,27 @@ function clearErrors(){document.querySelectorAll('.field-error').forEach(e=>e.re
       u('photo-1513104890138-7c749659a591'),  // 3 fromages
       u('photo-1571407970349-bc81e71e0edc'),  // chicken
       u('photo-1574071318508-1cdbab80d002'),  // fermière
-      u('photo-1534308983496-4fabb1a015ee'),  // nirvana
+      u('photo-1546069901-ba9599a7e63c'),       // nirvana
       u('photo-1519708227418-c8fd9a32b7a2'),  // saumon fumé
-      u('photo-1588315029754-2dd089d39a1a'),  // capri
+      u('photo-1476224203421-9ac39bcb3327'),  // capri
     ],
     'pates':[
       u('photo-1548940740-204726a19be3'),       // pasta 3 fromages
       u('photo-1551183053-bf91798d047c'),       // poulet champignons
       'img/tagliatelle.jpg',                    // tagliatelles légumes
       u('photo-1476224203421-9ac39bcb3327'),  // pasta saumon
-      u('photo-1560717789-0ac7c58ac090'),       // lasagnes bolognaise
+      u('photo-1467003909585-2f8a72700288'),  // lasagnes bolognaise
     ],
     'plats':[
       u('photo-1532550907401-a500c9a57435'),  // poulet piccata
       u('photo-1467003909585-2f8a72700288'),  // dinde dame blanche
-      u('photo-1572441713132-51c75654b4ba'),  // suprême 3 fromages
+      u('photo-1486297678162-eb2a19b0a32d'),  // suprême 3 fromages
       u('photo-1562967914-608f82629710'),       // poulet frit frites
       u('photo-1476224203421-9ac39bcb3327'),  // butter chicken riz
       u('photo-1544025162-d76538b2a681'),       // entrecôte charcutière
       u('photo-1529692236671-f1f6cf9683ba'),  // émincé bœuf légumes
       'img/plat-grillades.jpg',               // foie bœuf
-      u('photo-1559847844-5315695dadae'),       // tournedos bœuf
+      u('photo-1529070538774-1843cb3265df'),  // tournedos bœuf
     ],
     'grillades':[
       u('photo-1467003909585-2f8a72700288'),  // escalope dinde
@@ -496,22 +546,22 @@ function clearErrors(){document.querySelectorAll('.field-error').forEach(e=>e.re
       u('photo-1519676867240-f03562e64548'),  // crêpes nutella
       u('photo-1621955511432-4e37c2f44ffe'),  // crumble
       u('photo-1562376552-0d160a2f238d'),       // gaufre nutella
-      u('photo-1587996124091-af55c9e6ffcf'),  // crêpes maison
-      u('photo-1549497538-b7b56f4bef0a'),       // profiteroles
-      u('photo-1557925923-33b27d6e8cef'),       // crêpes suzette
-      u('photo-1565300350440-f4a1b5e98e77'),  // tarte aux pommes
+      u('photo-1546069901-ba9599a7e63c'),       // crêpes maison
+      u('photo-1476224203421-9ac39bcb3327'),  // profiteroles
+      u('photo-1467003909585-2f8a72700288'),  // crêpes suzette
+      u('photo-1540420773420-3366772f4999'),  // tarte aux pommes
     ],
     'glacier':[
       u('photo-1551024709-8f23befc6f87'),       // glace amarénas
       u('photo-1587314168485-3236d6710814'),  // coupe gm style
       u('photo-1570197788417-0e82375c9371'),  // coupe gm
       u('photo-1565688526099-04b5e77a965b'),  // coupe médium style
-      u('photo-1534422298391-e4f8d172b31f'),  // coupe médium
+      u('photo-1470124182917-cc6e71b22ecc'),  // coupe médium
       u('photo-1495474472287-4d71bcdd2085'),  // coupe pm style
-      u('photo-1601924994987-69e26d50dc26'),  // coupe pm
+      u('photo-1621955511432-4e37c2f44ffe'),  // coupe pm
       u('photo-1488477181946-6428a0291777'),  // banana split
       u('photo-1511381939415-e44eaf3b8604'),  // chocolat liégeois
-      u('photo-1619566636858-adf3ef46400b'),  // yaourt fruits
+      u('photo-1512621776951-a57141f2eefd'),  // yaourt fruits
       u('photo-1562376552-0d160a2f238d'),       // gaufre fruits
       u('photo-1519676867240-f03562e64548'),  // crêpe maison
       u('photo-1563729784474-d77dbb933a9e'),  // fondant choco
@@ -520,17 +570,17 @@ function clearErrors(){document.querySelectorAll('.field-error').forEach(e=>e.re
     ],
     'boissons':[
       u('photo-1548839140-29a749e1cf4d'),       // eau pm
-      u('photo-1521305916504-bf718b4fc8d6'),  // eau gm
+      u('photo-1559742811-822873691df8'),       // eau gm
       u('photo-1571091718767-18b5b1457add'),  // boisson gazeuse pm
-      u('photo-1554866585-cd94860890b7'),       // boisson gazeuse gm
+      u('photo-1540420773420-3366772f4999'),  // boisson gazeuse gm
       u('photo-1437418747212-8d9709afab22'),  // jus pm
-      u('photo-1600271886742-f049cd451bba'),  // jus gm
-      u('photo-1543362906-acfc16c67564'),       // jus pressé
+      u('photo-1512621776951-a57141f2eefd'),  // jus gm
+      u('photo-1486297678162-eb2a19b0a32d'),  // jus pressé
       u('photo-1544145945-f90425340c7e'),       // mojito
       u('photo-1495474472287-4d71bcdd2085'),  // jus cocktail maison
-      u('photo-1527661591475-527312dd65f5'),  // canette soda
-      u('photo-1572635196237-14b3f281503f'),  // canette importation
-      u('photo-1497534446932-c344636d921c'),  // kibana
+      u('photo-1529692236671-f1f6cf9683ba'),  // canette soda
+      u('photo-1532550907401-a500c9a57435'),  // canette importation
+      u('photo-1529070538774-1843cb3265df'),  // kibana
     ],
   };
   document.querySelectorAll('.item-panel').forEach(panel=>{
