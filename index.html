@@ -30,6 +30,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
 .hamburger.active span:nth-child(2){opacity:0;transform:translateX(-10px)}
 .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.hamburger.active{opacity:0;pointer-events:none}
 .nav-overlay{position:fixed;inset:0;background:var(--noir);z-index:2000;display:flex;flex-direction:column;padding:28px 32px 44px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
 .nav-overlay.open{opacity:1;visibility:visible}
 .nav-overlay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}
@@ -657,10 +658,15 @@ window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scr
 // Hamburger
 function toggleNav(){
   const overlay=document.getElementById('navOverlay');
-  overlay.classList.toggle('open');
-  document.getElementById('hamburger').classList.toggle('active');
-  document.body.style.overflow=overlay.classList.contains('open')?'hidden':'';
+  const isOpen=!overlay.classList.contains('open');
+  overlay.classList.toggle('open',isOpen);
+  document.getElementById('hamburger').classList.toggle('active',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+  document.documentElement.style.overflow=isOpen?'hidden':'';
 }
+document.getElementById('navOverlay').addEventListener('click',function(e){
+  if(e.target===this) toggleNav();
+});
 
 // Floating Commander CTA
 (function(){
