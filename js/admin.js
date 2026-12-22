@@ -217,6 +217,25 @@
   }
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let menuPlace = 'capri';
+  function priceDialog(p) {
+    const input = h('input', { id: 'newPrice', inputmode: 'numeric', autocomplete: 'off', value: String(p.price) });
+    const err = h('p', { class: 'err', role: 'alert' }), save = h('button', { class: 'btn main' }, 'Enregistrer');
+    let confirmed = 0;
+    const submit = async e => {
+      e.preventDefault();
+      const raw = input.value.replace(/\s/g, ''), n = /^\d+$/.test(raw) ? Number(raw) : 0;
+      if (n < 10 || n > 100000) { err.textContent = 'Écrivez un prix en chiffres, entre 10 et 100 000 DA.'; return input.focus(); }
+      // Un zéro en trop ou en moins se corrige avant d'arriver chez les clients.
+      if (n !== confirmed && (n > p.price * 3 || n * 3 < p.price)) {
+        confirmed = n; err.textContent = `${da(n)}, c'est très différent de ${da(p.price)}. Si c'est bien le prix, appuyez encore sur Enregistrer.`; return;
+      }
+      if (await act(save, 'admin_set_price', { p_product: p.id, p_price: n }, `${p.name} : ${da(n)}, visible sur le site`)) dlg.close();
+      else err.textContent = 'Le prix n\'a pas été changé.';
+    };
+    openDialog(p.name, h('form', { onsubmit: submit }, h('p', {}, `${PLACES[p.place].name}, prix actuel : ${da(p.price)}`),
+      h('label', { for: 'newPrice' }, 'Nouveau prix (DA)'), input, err, h('div', { class: 'dlg-acts' }, closeBtn('Retour'), save)));
+    input.select();
+  }
   function renderMenu() {
     if (!state) return;
     const q = plain($('menuQ').value.trim()), found = state.menu.products.filter(p => p.place === menuPlace && plain(p.name).includes(q) && (!$('menuOff').checked || !p.available));
@@ -224,7 +243,9 @@
     const cats = Object.entries(PLACES[menuPlace].cats).filter(([c]) => found.some(p => p.category === c));
     $('menuList').replaceChildren(...(cats.length ? [] : [h('p', { class: 'empty' }, 'Aucun produit ne correspond.')]), ...cats.flatMap(([c, [label]]) => [h('h3', {}, label),
       ...found.filter(p => p.category === c).map(p => h('div', { class: 'menu-row' + (p.available ? '' : ' off') },
-        h('span', {}, `${p.name}, ${da(p.price)}`),
+        h('span', {}, p.name),
+        state.role === 'responsable' ? h('button', { type: 'button', class: 'btn price', 'aria-label': `Changer le prix : ${p.name}, ${da(p.price)}`, onclick: () => priceDialog(p) }, da(p.price), icon('pen'))
+          : h('span', { class: 'price' }, da(p.price)),
         h('button', { type: 'button', class: 'btn', 'aria-label': (p.available ? 'Marquer épuisé : ' : 'Remettre en vente : ') + p.name,
           onclick: e => act(e.currentTarget, 'admin_set_available', { p_product: p.id, p_available: !p.available }) }, p.available ? 'Disponible' : 'Épuisé')))]));
     const blocked = state.role === 'responsable' ? state.blocked : [];

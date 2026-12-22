@@ -124,6 +124,8 @@
     const body = { ...v, mode, addr: mode === 'livraison' ? v.addr : '', items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
     sending = true; renderCart();
     try {
+      // Un prix ou une disponibilité a pu changer pendant que le client remplissait le formulaire.
+      if (await load()) { sending = false; renderCart(); $('orderNotice').focus(); return; }
       const o = await call('create_order', { p: { ...body, client_key: clientKey(body) } });
       store.del('capri_panier'); store.del('capri_envoi'); store.set('capri_suivi', o.id);
       location.href = 'suivi.html#' + o.id;
@@ -134,19 +136,27 @@
     }
   }
 
+  // Relit la carte ; répond true si le panier du client a changé.
   async function load() {
-    menu = await call('get_menu');
+    const fresh = await call('get_menu');
+    if (JSON.stringify(fresh) === JSON.stringify(menu)) return false;
+    const before = menu, old = id => before?.products.find(p => p.id === id)?.price;
+    menu = fresh;
     // Plats retirés de la carte ou devenus indisponibles depuis la dernière visite.
     const gone = Object.keys(cart).filter(id => !product(id)?.available);
     const names = gone.map(id => product(id)?.name).filter(Boolean);
     gone.forEach(id => delete cart[id]);
     renderPlaces(); renderNav(); renderItems(); renderCart();
     if (gone.length) notice('Retiré de votre panier, plus disponible : ' + (names.join(', ') || 'un plat') + '.', 'warn');
+    const moved = before ? Object.keys(cart).filter(id => product(id).price !== old(id)).map(id => `${product(id).name} : ${da(product(id).price)}`) : [];
+    if (moved.length) notice((gone.length ? $('orderNotice').textContent + ' ' : '') + 'Prix mis à jour. ' + moved.join(', ') + '. Vérifiez votre total avant d\'envoyer.', 'warn');
     CapriHoraires.appliquer(menu.hours);
     const closed = !menu.orders_open ? 'Les commandes en ligne sont suspendues pour le moment. Appelez le ' + Capri.TEL + '.'
       : !menu.in_hours ? 'Nous sommes fermés en ce moment. ' + CapriHoraires.ligne(menu.hours) + '.' : '';
     $('closedBanner').textContent = closed; $('closedBanner').hidden = !closed;
+    return gone.length + moved.length > 0;
   }
+  const reload = () => { if (menu && !sending && !document.hidden) load().catch(() => {}); };
 
   $('customerForm').addEventListener('submit', send);
   $('clientTel').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+ ]/g, '').slice(0, 17); });
@@ -156,4 +166,6 @@
   const last = store.get('capri_suivi', null);
   if (last) { $('lastOrder').hidden = false; $('lastOrder').href = 'suivi.html#' + last; }
   load().catch(err => { $('closedBanner').textContent = err.message; $('closedBanner').hidden = false; $('items').replaceChildren(); });
+  setInterval(reload, 8000);
+  document.addEventListener('visibilitychange', reload);
 })();

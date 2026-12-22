@@ -91,7 +91,12 @@ details .btn{margin-top:10px}
 .times.closed{color:var(--muted)}
 .menu-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid rgba(201,168,76,.1)}
 .menu-row.off span{color:var(--muted);text-decoration:line-through}
-.menu-row .btn{min-width:130px}
+.menu-row>span:first-child{flex:1;min-width:0}
+.menu-row .btn{min-width:124px}
+.menu-row .price{min-width:112px;color:var(--or);white-space:nowrap}
+.menu-row span.price{text-align:right;text-decoration:none}
+#newPrice{font-size:1.4rem}
+@media(max-width:520px){.menu-row{flex-wrap:wrap;gap:8px}.menu-row>span:first-child{flex:1 0 100%}.menu-row .btn{flex:1}}
 
 dialog{margin:auto;background:var(--noir2);color:var(--cream);border:1px solid var(--or);padding:24px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(0,0,0,.75)}
@@ -157,8 +162,8 @@ dialog .field{margin:14px 0}
       <div class="list" id="listHist"></div>
     </section>
     <section id="menu" class="panel" hidden>
-      <h2>Disponibilité des plats</h2>
-      <p>Touchez « Disponible » quand un produit manque : il reste visible sur le site mais ne peut plus être commandé.</p>
+      <h2>Prix et disponibilité</h2>
+      <p>Touchez un prix pour le changer. Touchez « Disponible » quand un produit manque : il ne peut plus être commandé. Le site se met à jour tout seul en quelques secondes.</p>
       <div class="places"><button type="button" class="btn" data-place="capri">Capri</button><button type="button" class="btn" data-place="amarenas">Amarenas</button></div>
       <div class="filters">
         <div><label for="menuQ">Chercher un produit</label><input type="search" id="menuQ" autocomplete="off"></div>

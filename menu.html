@@ -101,6 +101,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 
 .glacier-section{background:linear-gradient(160deg,rgba(28,9,18,.8) 0%,transparent 100%);border:1px solid rgba(242,155,189,.06);padding:48px 44px;margin-bottom:80px;scroll-margin-top:160px}
 
+.epuise{opacity:.5}
 .sauces-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:4px}
 .sauce-item{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border:1px solid rgba(201,168,76,.08);font-size:.82rem}
 .sauce-item span:last-child{color:var(--or);font-family:'Cormorant Garamond',serif;font-size:1rem;white-space:nowrap;margin-left:16px}
@@ -225,49 +226,49 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
           <div>
             <div class="entry-name">Salade de Riz au Thon</div>
           </div>
-          <div class="entry-price">900 DA</div>
+          <div class="entry-price" data-prix="salade-de-riz-au-thon">900 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Camembert Chaud aux Légumes Grillés</div>
           </div>
-          <div class="entry-price">800 DA</div>
+          <div class="entry-price" data-prix="camembert-chaud-aux-legumes-grilles">800 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Croquettes de Poulet Sauce Raïta</div>
           </div>
-          <div class="entry-price">900 DA</div>
+          <div class="entry-price" data-prix="croquettes-de-poulet-sauce-raita">900 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Salade Paysanne</div>
           </div>
-          <div class="entry-price">850 DA</div>
+          <div class="entry-price" data-prix="salade-paysanne">850 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Salade Fermière</div>
           </div>
-          <div class="entry-price">1 000 DA</div>
+          <div class="entry-price" data-prix="salade-fermiere">1 000 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Crêpe Panée aux Crevettes</div>
           </div>
-          <div class="entry-price">1 000 DA</div>
+          <div class="entry-price" data-prix="crepe-panee-aux-crevettes">1 000 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Avocat aux Crevettes</div>
           </div>
-          <div class="entry-price">1 200 DA</div>
+          <div class="entry-price" data-prix="avocat-aux-crevettes">1 200 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Gratin aux Crevettes</div>
           </div>
-          <div class="entry-price">1 200 DA</div>
+          <div class="entry-price" data-prix="gratin-aux-crevettes">1 200 DA</div>
         </div>
       </div>
     </div>
@@ -287,49 +288,49 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
             <div class="entry-name">Végétarienne</div>
             <div class="entry-desc">Sauce tomate, fromage, poivron, oignons, aubergine, maïs, champignons</div>
           </div>
-          <div class="entry-price">850 DA</div>
+          <div class="entry-price" data-prix="pizza-vegetarienne">850 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">3 Fromages</div>
             <div class="entry-desc">Sauce tomate, Gruyère, fromage fondu, édam, mozzarella</div>
           </div>
-          <div class="entry-price">900 DA</div>
+          <div class="entry-price" data-prix="pizza-3-fromages">900 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Chicken</div>
             <div class="entry-desc">Sauce tomate, poulet, fromage, poivron, champignons</div>
           </div>
-          <div class="entry-price">1 000 DA</div>
+          <div class="entry-price" data-prix="pizza-chicken">1 000 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Fermière</div>
             <div class="entry-desc">Sauce tomate, viande hachée, saucisse, fromage, poivron</div>
           </div>
-          <div class="entry-price">1 000 DA</div>
+          <div class="entry-price" data-prix="pizza-fermiere">1 000 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Nirvana</div>
             <div class="entry-desc">Sauce tomate, poulet, viande hachée, saucisse, fromage, champignons</div>
           </div>
-          <div class="entry-price">1 200 DA</div>
+          <div class="entry-price" data-prix="pizza-nirvana">1 200 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Saumon Fumé</div>
             <div class="entry-desc">Sauce blanche, saumon fumé, fromage</div>
           </div>
-          <div class="entry-price">1 400 DA</div>
+          <div class="entry-price" data-prix="pizza-saumon-fume">1 400 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Pizza Capri <span class="badge-sig">Signature</span></div>
             <div class="entry-desc">Sauce tomate, poulet, 3 fromages, poivron, champignons, viande hachée, saucisse, fruits de mer, crevettes</div>
           </div>
-          <div class="entry-price">1 500 DA</div>
+          <div class="entry-price" data-prix="pizza-capri">1 500 DA</div>
         </div>
       </div>
     </div>
@@ -348,31 +349,31 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
           <div>
             <div class="entry-name">Pasta aux Trois Fromages</div>
           </div>
-          <div class="entry-price">900 DA</div>
+          <div class="entry-price" data-prix="pasta-aux-trois-fromages">900 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Pasta au Poulet et aux Champignons Frais</div>
           </div>
-          <div class="entry-price">1 000 DA</div>
+          <div class="entry-price" data-prix="pasta-poulet-champignons-frais">1 000 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Tagliatelles aux Légumes, Sauce Soja</div>
           </div>
-          <div class="entry-price">1 000 DA</div>
+          <div class="entry-price" data-prix="tagliatelles-aux-legumes-sauce-soja">1 000 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Pasta au Saumon Fumé</div>
           </div>
-          <div class="entry-price">1 400 DA</div>
+          <div class="entry-price" data-prix="pasta-au-saumon-fume">1 400 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Lasagnes à la Bolognaise</div>
           </div>
-          <div class="entry-price">1 500 DA</div>
+          <div class="entry-price" data-prix="lasagnes-a-la-bolognaise">1 500 DA</div>
         </div>
       </div>
     </div>
@@ -393,55 +394,55 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
             <div class="entry-name">Poulet Piccata</div>
             <div class="entry-desc">Au citron et câpres</div>
           </div>
-          <div class="entry-price">1 500 DA</div>
+          <div class="entry-price" data-prix="poulet-piccata">1 500 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Escalopes de Dinde Dame Blanche</div>
           </div>
-          <div class="entry-price">1 500 DA</div>
+          <div class="entry-price" data-prix="escalopes-de-dinde-dame-blanche">1 500 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Suprême de Poulet aux 3 Fromages</div>
           </div>
-          <div class="entry-price">1 500 DA</div>
+          <div class="entry-price" data-prix="supreme-de-poulet-3-fromages">1 500 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Poulet Frit, Sauce Camembert et Frites Maison</div>
           </div>
-          <div class="entry-price">1 500 DA</div>
+          <div class="entry-price" data-prix="poulet-frit-sauce-camembert-frites">1 500 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Butter Chicken et son Riz Créole</div>
           </div>
-          <div class="entry-price">1 600 DA</div>
+          <div class="entry-price" data-prix="butter-chicken-riz-creole">1 600 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Entrecôte Charcutière</div>
           </div>
-          <div class="entry-price">2 200 DA</div>
+          <div class="entry-price" data-prix="entrecote-charcutiere">2 200 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Émincé de Bœuf aux Légumes à l'Asiatique</div>
           </div>
-          <div class="entry-price">2 200 DA</div>
+          <div class="entry-price" data-prix="emince-de-boeuf-aux-legumes-a-l-asiatique">2 200 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Foie de Bœuf à la Vénitienne</div>
           </div>
-          <div class="entry-price">2 100 DA</div>
+          <div class="entry-price" data-prix="foie-de-boeuf-a-la-venitienne">2 100 DA</div>
         </div>
         <div class="menu-entry">
           <div>
             <div class="entry-name">Tournedos de Bœuf Poêlé, Sauce à l'Échalote</div>
           </div>
-          <div class="entry-price">2 500 DA</div>
+          <div class="entry-price" data-prix="tournedos-de-boeuf-sauce-echalote">2 500 DA</div>
         </div>
         <div class="menu-entry">
           <div>
@@ -464,46 +465,46 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Escalope de Dinde Grillée</div></div>
-          <div class="entry-price">1 200 DA</div>
+          <div class="entry-price" data-prix="escalope-de-dinde-grillee">1 200 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Escalope de Poulet Grillée</div></div>
-          <div class="entry-price">1 200 DA</div>
+          <div class="entry-price" data-prix="escalope-de-poulet-grillee">1 200 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Cuisse de Poulet Tandoori</div></div>
-          <div class="entry-price">1 200 DA</div>
+          <div class="entry-price" data-prix="cuisse-de-poulet-tandoori">1 200 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Brochette Mixte</div></div>
-          <div class="entry-price">1 900 DA</div>
+          <div class="entry-price" data-prix="brochette-mixte">1 900 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Noisettes d'Agneau</div></div>
-          <div class="entry-price">2 000 DA</div>
+          <div class="entry-price" data-prix="noisettes-d-agneau">2 000 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Foie de Bœuf Grillé</div></div>
-          <div class="entry-price">2 000 DA</div>
+          <div class="entry-price" data-prix="foie-de-boeuf-grille">2 000 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Entrecôte Grillée</div></div>
-          <div class="entry-price">2 200 DA</div>
+          <div class="entry-price" data-prix="entrecote-grillee">2 200 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Filet de Bœuf Grillé</div></div>
-          <div class="entry-price">2 500 DA</div>
+          <div class="entry-price" data-prix="filet-de-boeuf-grille">2 500 DA</div>
         </div>
       </div>
 
       <div class="sub-section-label">— Nos Sauces (en supplément) —</div>
       <div class="sauces-grid">
-        <div class="sauce-item"><span>Sauce au Poivre</span><span>300 DA</span></div>
-        <div class="sauce-item"><span>Sauce Moutarde</span><span>300 DA</span></div>
-        <div class="sauce-item"><span>Sauce Provençale</span><span>300 DA</span></div>
-        <div class="sauce-item"><span>Sauce Fromage</span><span>350 DA</span></div>
-        <div class="sauce-item"><span>Sauce Champignons Frais</span><span>400 DA</span></div>
-        <div class="sauce-item"><span>Sauce Roquefort / Camembert</span><span>400 DA</span></div>
+        <div class="sauce-item"><span>Sauce au Poivre</span><span data-prix="sauce-au-poivre">300 DA</span></div>
+        <div class="sauce-item"><span>Sauce Moutarde</span><span data-prix="sauce-moutarde">300 DA</span></div>
+        <div class="sauce-item"><span>Sauce Provençale</span><span data-prix="sauce-provencale">300 DA</span></div>
+        <div class="sauce-item"><span>Sauce Fromage</span><span data-prix="sauce-fromage">350 DA</span></div>
+        <div class="sauce-item"><span>Sauce Champignons Frais</span><span data-prix="sauce-champignons-frais">400 DA</span></div>
+        <div class="sauce-item"><span>Sauce Roquefort / Camembert</span><span data-prix="sauce-roquefort-camembert">400 DA</span></div>
       </div>
     </div>
 
@@ -519,43 +520,43 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Pâtisserie du Jour</div></div>
-          <div class="entry-price">500 DA</div>
+          <div class="entry-price" data-prix="patisserie-du-jour">500 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Fondant au Chocolat <span class="badge-sig">Signature</span></div></div>
-          <div class="entry-price">450 DA</div>
+          <div class="entry-price" data-prix="fondant-au-chocolat">450 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Tiramisu</div></div>
-          <div class="entry-price">450 DA</div>
+          <div class="entry-price" data-prix="tiramisu">450 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crème Renversée</div></div>
-          <div class="entry-price">450 DA</div>
+          <div class="entry-price" data-prix="creme-renversee">450 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crème Brûlée</div></div>
-          <div class="entry-price">450 DA</div>
+          <div class="entry-price" data-prix="creme-brulee">450 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Mousse au Chocolat</div></div>
-          <div class="entry-price">350 DA</div>
+          <div class="entry-price" data-prix="mousse-au-chocolat">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crêpes Nutella</div></div>
-          <div class="entry-price">400 DA</div>
+          <div class="entry-price" data-prix="crepes-nutella">400 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crumble</div></div>
-          <div class="entry-price">500 DA</div>
+          <div class="entry-price" data-prix="crumble">500 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Gaufre au Nutella</div></div>
-          <div class="entry-price">500 DA</div>
+          <div class="entry-price" data-prix="gaufre-au-nutella">500 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crêpes Maison</div></div>
-          <div class="entry-price">600 DA</div>
+          <div class="entry-price" data-prix="crepes-maison">600 DA</div>
         </div>
       </div>
 
@@ -563,19 +564,19 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Profiteroles</div></div>
-          <div class="entry-price">900 DA</div>
+          <div class="entry-price" data-prix="profiteroles">900 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crêpes Suzette</div></div>
-          <div class="entry-price">800 DA</div>
+          <div class="entry-price" data-prix="crepes-suzette">800 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Pancake</div></div>
-          <div class="entry-price">700 DA</div>
+          <div class="entry-price" data-prix="pancake">700 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Tarte aux Pommes</div></div>
-          <div class="entry-price">800 DA</div>
+          <div class="entry-price" data-prix="tarte-aux-pommes">800 DA</div>
         </div>
       </div>
     </div>
@@ -592,39 +593,39 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Eau</div></div>
-          <div class="entry-price">60 / 90 DA</div>
+          <div class="entry-price" data-prix="eau-pm eau-gm">60 / 90 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Boisson Gazeuse</div></div>
-          <div class="entry-price">150 / 250 DA</div>
+          <div class="entry-price" data-prix="boisson-gazeuse-pm boisson-gazeuse-gm">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus</div></div>
-          <div class="entry-price">150 / 250 DA</div>
+          <div class="entry-price" data-prix="jus-pm jus-gm">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Canette Soda</div></div>
-          <div class="entry-price">150 / 250 DA</div>
+          <div class="entry-price" data-prix="canette-soda canette-soda-gm">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Canette Importation</div></div>
-          <div class="entry-price">600 DA</div>
+          <div class="entry-price" data-prix="canette-importation">600 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus Pressé</div></div>
-          <div class="entry-price">400 DA</div>
+          <div class="entry-price" data-prix="jus-presse">400 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Mojito</div></div>
-          <div class="entry-price">400 DA</div>
+          <div class="entry-price" data-prix="mojito">400 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus Cocktail Maison</div></div>
-          <div class="entry-price">400 DA</div>
+          <div class="entry-price" data-prix="jus-cocktail-maison">400 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Kibana</div></div>
-          <div class="entry-price">500 DA</div>
+          <div class="entry-price" data-prix="kibana">500 DA</div>
         </div>
       </div>
     </div>
@@ -644,51 +645,51 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Coupe PM</div></div>
-          <div class="entry-price entry-price-glace">200 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="coupe-pm">200 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe PM Style</div></div>
-          <div class="entry-price entry-price-glace">500 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="coupe-pm-style">500 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe Médium</div></div>
-          <div class="entry-price entry-price-glace">350 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="coupe-medium">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe Médium Style</div></div>
-          <div class="entry-price entry-price-glace">700 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="coupe-medium-style">700 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe GM</div></div>
-          <div class="entry-price entry-price-glace">500 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="coupe-gm">500 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe GM Style</div></div>
-          <div class="entry-price entry-price-glace">800 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="coupe-gm-style">800 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Sorbet au Citron</div></div>
-          <div class="entry-price entry-price-glace">500 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="sorbet-au-citron">500 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Chocolat Liégeois</div></div>
-          <div class="entry-price entry-price-glace">800 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="chocolat-liegeois">800 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Banana Split</div></div>
-          <div class="entry-price entry-price-glace">1 000 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="banana-split">1 000 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Hérisson</div></div>
-          <div class="entry-price entry-price-glace">1 000 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="herisson">1 000 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Glace Amarenas <span class="badge-glace">Signature</span></div></div>
-          <div class="entry-price entry-price-glace">1 300 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="glace-amarenas">1 300 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Granité</div></div>
-          <div class="entry-price entry-price-glace">400 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-granite">400 DA</div>
         </div>
       </div>
     </div>
@@ -702,31 +703,31 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Yaourt PM</div></div>
-          <div class="entry-price entry-price-glace">250 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="yaourt-pm">250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Yaourt Médium</div></div>
-          <div class="entry-price entry-price-glace">300 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="yaourt-medium">300 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Yaourt GM</div></div>
-          <div class="entry-price entry-price-glace">400 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="yaourt-gm">400 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Yaourt aux Fruits</div></div>
-          <div class="entry-price entry-price-glace">800 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="yaourt-aux-fruits">800 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Sundae PM</div></div>
-          <div class="entry-price entry-price-glace">150 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="sundae-pm">150 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Sundae Médium</div></div>
-          <div class="entry-price entry-price-glace">250 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="sundae-medium">250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Sundae GM</div></div>
-          <div class="entry-price entry-price-glace">350 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="sundae-gm">350 DA</div>
         </div>
       </div>
     </div>
@@ -740,51 +741,51 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Pâtisserie du Jour</div></div>
-          <div class="entry-price entry-price-glace">450 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-patisserie-du-jour">450 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Fondant au Chocolat</div></div>
-          <div class="entry-price entry-price-glace">450 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="fondant-au-chocolat-glacier">450 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Tiramisu</div></div>
-          <div class="entry-price entry-price-glace">450 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="tiramisu-glacier">450 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crème Renversée</div></div>
-          <div class="entry-price entry-price-glace">350 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-creme-renversee">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crème Brûlée</div></div>
-          <div class="entry-price entry-price-glace">350 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-creme-brulee">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Mousse au Chocolat</div></div>
-          <div class="entry-price entry-price-glace">350 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-mousse-au-chocolat">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crêpe Nutella</div></div>
-          <div class="entry-price entry-price-glace">350 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-crepe-nutella">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Gaufre aux Fruits</div></div>
-          <div class="entry-price entry-price-glace">600 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="gaufre-aux-fruits">600 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Gaufre au Nutella</div></div>
-          <div class="entry-price entry-price-glace">400 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-gaufre-au-nutella">400 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crêpe Maison</div></div>
-          <div class="entry-price entry-price-glace">600 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="crepe-maison-glacier">600 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crêpe aux Fruits</div></div>
-          <div class="entry-price entry-price-glace">550 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="crepe-aux-fruits">550 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Crêpe Croustillante</div></div>
-          <div class="entry-price entry-price-glace">450 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="crepe-croustillante">450 DA</div>
         </div>
       </div>
     </div>
@@ -798,39 +799,39 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Eau</div></div>
-          <div class="entry-price entry-price-glace">60 / 90 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-eau-pm ama-eau-gm">60 / 90 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Boisson Gazeuse</div></div>
-          <div class="entry-price entry-price-glace">150 / 250 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-boisson-gazeuse-pm ama-boisson-gazeuse-gm">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus</div></div>
-          <div class="entry-price entry-price-glace">150 / 250 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-jus-pm ama-jus-gm">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Canette Soda</div></div>
-          <div class="entry-price entry-price-glace">150 / 250 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-canette-soda ama-canette-soda-gm">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Canette Importation</div></div>
-          <div class="entry-price entry-price-glace">600 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-canette-importation ama-canette-importation-gm">600 / 900 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus Pressé</div></div>
-          <div class="entry-price entry-price-glace">350 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-jus-presse">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Mojito</div></div>
-          <div class="entry-price entry-price-glace">400 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-mojito">400 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus Cocktail Maison</div></div>
-          <div class="entry-price entry-price-glace">300 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-jus-cocktail-maison">300 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Kibana</div></div>
-          <div class="entry-price entry-price-glace">400 DA</div>
+          <div class="entry-price entry-price-glace" data-prix="ama-kibana">400 DA</div>
         </div>
       </div>
     </div>

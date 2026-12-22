@@ -54,6 +54,8 @@ async function init(port, ctx) {
   await pool.query(sql('01_base.sql'));
   await pool.query(sql('02_carte.sql'));
   await pool.query(sql('03_deux_lieux.sql'));
+  await pool.query(sql('04_prix.sql'));
+  await pool.query(sql('04_prix.sql')); // relancé par erreur : doit rester sans effet
   await pool.query(`insert into auth.users values ('${IDS.hassan}','hassan@capri.test'),('${IDS.serveur}','serveur@capri.test'),('${IDS.inconnu}','inconnu@capri.test')`);
   await pool.query(`insert into public.staff values ('${IDS.hassan}','responsable'),('${IDS.serveur}','personnel')`);
   // Ouvert jour et nuit pour que les essais ne dépendent pas de l'heure.

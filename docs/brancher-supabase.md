@@ -14,7 +14,8 @@ Dans **SQL Editor**, coller puis lancer (**Run**), dans cet ordre :
 
 1. tout le contenu de `supabase/01_base.sql` ;
 2. tout le contenu de `supabase/02_carte.sql` ;
-3. tout le contenu de `supabase/03_deux_lieux.sql` (Capri et Amarenas, horaires modifiables).
+3. tout le contenu de `supabase/03_deux_lieux.sql` (Capri et Amarenas, horaires modifiables) ;
+4. tout le contenu de `supabase/04_prix.sql` (prix modifiables).
 
 En cas d'erreur, s'arrêter et copier le message : ne pas relancer les fichiers plusieurs fois.
 

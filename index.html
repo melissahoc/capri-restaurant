@@ -112,6 +112,7 @@ section{padding:110px 60px}
 .menu-tabs{display:flex;gap:0;margin-bottom:48px;border-bottom:1px solid rgba(201,168,76,.12);overflow-x:auto}
 .menu-tab{padding:12px 26px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .3s;white-space:nowrap}
 .menu-tab.active{color:var(--or);border-bottom-color:var(--or)}
+.epuise{opacity:.5}
 .menu-panel{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .menu-panel.active{display:grid}
 .menu-entry{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(201,168,76,.07);transition:all .3s}
@@ -399,35 +400,35 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
     </div>
 
     <div class="menu-panel active" id="tab-pizzas">
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Végétarienne</div><div class="entry-desc">Sauce tomate, fromage, poivron, oignons, aubergine, maïs, champignons</div></div><div class="entry-price">850 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">3 Fromages</div><div class="entry-desc">Sauce tomate, Gruyère, fromage fondu, édam, mozzarella</div></div><div class="entry-price">900 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Nirvana</div><div class="entry-desc">Sauce tomate, poulet, viande hachée, saucisse, fromage, champignons</div></div><div class="entry-price">1 200 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Saumon Fumé</div><div class="entry-desc">Sauce blanche, saumon fumé, fromage</div></div><div class="entry-price">1 400 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Capri <span class="badge-sig">Signature</span></div><div class="entry-desc">Sauce tomate, poulet, 3 fromages, fruits de mer, crevettes</div></div><div class="entry-price">1 500 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Végétarienne</div><div class="entry-desc">Sauce tomate, fromage, poivron, oignons, aubergine, maïs, champignons</div></div><div class="entry-price" data-prix="pizza-vegetarienne">850 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">3 Fromages</div><div class="entry-desc">Sauce tomate, Gruyère, fromage fondu, édam, mozzarella</div></div><div class="entry-price" data-prix="pizza-3-fromages">900 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Nirvana</div><div class="entry-desc">Sauce tomate, poulet, viande hachée, saucisse, fromage, champignons</div></div><div class="entry-price" data-prix="pizza-nirvana">1 200 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Saumon Fumé</div><div class="entry-desc">Sauce blanche, saumon fumé, fromage</div></div><div class="entry-price" data-prix="pizza-saumon-fume">1 400 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pizza Capri <span class="badge-sig">Signature</span></div><div class="entry-desc">Sauce tomate, poulet, 3 fromages, fruits de mer, crevettes</div></div><div class="entry-price" data-prix="pizza-capri">1 500 DA</div></div>
     </div>
 
     <div class="menu-panel" id="tab-pates">
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta aux Trois Fromages</div><div class="entry-desc"></div></div><div class="entry-price">900 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta au Poulet et Champignons</div><div class="entry-desc"></div></div><div class="entry-price">1 000 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Tagliatelles aux Légumes, Sauce Soja</div><div class="entry-desc"></div></div><div class="entry-price">1 000 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta au Saumon Fumé</div><div class="entry-desc"></div></div><div class="entry-price">1 400 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Lasagnes à la Bolognaise</div><div class="entry-desc"></div></div><div class="entry-price">1 500 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta aux Trois Fromages</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="pasta-aux-trois-fromages">900 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta au Poulet et Champignons</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="pasta-poulet-champignons-frais">1 000 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Tagliatelles aux Légumes, Sauce Soja</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="tagliatelles-aux-legumes-sauce-soja">1 000 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Pasta au Saumon Fumé</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="pasta-au-saumon-fume">1 400 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Lasagnes à la Bolognaise</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="lasagnes-a-la-bolognaise">1 500 DA</div></div>
     </div>
 
     <div class="menu-panel" id="tab-viandes">
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Poulet Piccata</div><div class="entry-desc">Au citron et câpres</div></div><div class="entry-price">1 500 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Butter Chicken et son Riz Créole</div><div class="entry-desc"></div></div><div class="entry-price">1 600 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Entrecôte Grillée</div><div class="entry-desc"></div></div><div class="entry-price">2 200 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Filet de Bœuf Grillé</div><div class="entry-desc"></div></div><div class="entry-price">2 500 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Poulet Piccata</div><div class="entry-desc">Au citron et câpres</div></div><div class="entry-price" data-prix="poulet-piccata">1 500 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Butter Chicken et son Riz Créole</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="butter-chicken-riz-creole">1 600 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Entrecôte Grillée</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="entrecote-grillee">2 200 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Filet de Bœuf Grillé</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="filet-de-boeuf-grille">2 500 DA</div></div>
       <div class="menu-entry"><div class="entry-left"><div class="entry-name">Viande Maturée <span class="badge-sig">Spécialité</span></div><div class="entry-desc"></div></div><div class="entry-price">1 000 DA / 100g</div></div>
     </div>
 
     <div class="menu-panel" id="tab-glacier">
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Coupe PM</div><div class="entry-desc"></div></div><div class="entry-price">200 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Banana Split</div><div class="entry-desc"></div></div><div class="entry-price">1 000 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Glace Amarenas <span class="badge-glace">Signature</span></div><div class="entry-desc"></div></div><div class="entry-price">1 300 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Fondant au Chocolat</div><div class="entry-desc"></div></div><div class="entry-price">450 DA</div></div>
-      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Crêpe Maison</div><div class="entry-desc"></div></div><div class="entry-price">600 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Coupe PM</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="coupe-pm">200 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Banana Split</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="banana-split">1 000 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Glace Amarenas <span class="badge-glace">Signature</span></div><div class="entry-desc"></div></div><div class="entry-price" data-prix="glace-amarenas">1 300 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Fondant au Chocolat</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="fondant-au-chocolat-glacier">450 DA</div></div>
+      <div class="menu-entry"><div class="entry-left"><div class="entry-name">Crêpe Maison</div><div class="entry-desc"></div></div><div class="entry-price" data-prix="crepe-maison-glacier">600 DA</div></div>
     </div>
   </div>
 </section>

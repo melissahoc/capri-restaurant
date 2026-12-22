@@ -1,4 +1,5 @@
-// Horaires réglés dans l'admin, affichés partout où un élément porte data-horaires="ligne" ou "liste".
+// Horaires, prix et disponibilités réglés dans la gestion, affichés partout où un élément porte
+// data-horaires="ligne" ou "liste", ou data-prix="identifiant du produit" (plusieurs : petit et grand modèle).
 window.CapriHoraires = (() => {
   const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], SEMAINE = [6, 0, 1, 2, 3, 4, 5];
   const heure = t => t === '24:00' ? 'minuit' : t.replace(':', 'h');
@@ -23,11 +24,27 @@ window.CapriHoraires = (() => {
     });
   } };
 
-  // En cas d'échec, le texte écrit dans la page reste affiché.
+  function prix(products) {
+    const byId = new Map(products.map(p => [p.id, p]));
+    document.querySelectorAll('[data-prix]').forEach(el => {
+      const found = el.dataset.prix.split(' ').map(id => byId.get(id)).filter(Boolean), dispo = found.filter(p => p.available);
+      if (!found.length) return;
+      el.textContent = dispo.length ? dispo.map(p => p.price.toLocaleString('fr-FR')).join(' / ') + ' DA' : 'Indisponible';
+      el.closest('.menu-entry, .sauce-item').classList.toggle('epuise', !dispo.length);
+    });
+  }
+
+  // En cas d'échec, le texte écrit dans la page reste affiché. commande.js relit la carte lui-même.
   const { url, key } = window.CAPRI_CONFIG || {};
-  if (url && key && document.querySelector('[data-horaires]')) {
+  let dernier = 0;
+  function relire() {
+    if (document.hidden || Date.now() - dernier < 5000) return;
+    dernier = Date.now();
     fetch(url + '/rest/v1/rpc/get_menu', { method: 'POST', headers: { apikey: key, 'content-type': 'application/json' }, body: '{}' })
-      .then(r => r.ok ? r.json() : null).then(m => { if (m?.hours) api.appliquer(m.hours); }).catch(() => {});
+      .then(r => r.ok ? r.json() : null).then(m => { if (m?.hours) api.appliquer(m.hours); if (m?.products) prix(m.products); }).catch(() => {});
+  }
+  if (url && key && !document.getElementById('orderBtn') && document.querySelector('[data-horaires], [data-prix]')) {
+    relire(); setInterval(relire, 8000); document.addEventListener('visibilitychange', relire);
   }
   return api;
 })();

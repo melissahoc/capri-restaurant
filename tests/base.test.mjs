@@ -163,7 +163,7 @@ test('deux lieux : chaque produit a sa carte et son prix, une commande peut mél
   assert.equal(prix('capri', 'Crème Brûlée'), 450); assert.equal(prix('amarenas', 'Crème Brûlée'), 350);
   assert.equal(prix('amarenas', 'Coupe Médium'), 350); assert.equal(prix('amarenas', 'Coupe GM'), 500);
   assert.equal(prix('amarenas', 'Glace Amarenas'), 1300);
-  assert.equal(m.products.length, 112);
+  assert.equal(m.products.length, 115);
   assert.ok(!m.products.some(p => /Glacier|Amarénas/.test(p.name)));
   assert.equal(new Set(m.products.map(p => p.place + p.name)).size, m.products.length);
   const c = await commander(demande({ tel: '0699000001', items: [{ id: 'ama-creme-brulee', qty: 1 }, { id: 'pizza-capri', qty: 1 }] }));
@@ -181,4 +181,16 @@ test('horaires : le responsable les modifie, valeurs invalides et autres comptes
     await assert.rejects(regler(IDS.hassan, JSON.stringify(h)), /Horaires invalides|fermeture/);
   for (const u of [IDS.serveur, IDS.inconnu, null]) await assert.rejects(regler(u, ok));
   await db.pool.query('update public.settings set hours = $1', [avant]);
+});
+
+test('prix : seul le responsable les change, une commande déjà passée garde son prix', async () => {
+  const changer = (u, id, n) => db.as(u, 'select public.admin_set_price($1,$2)', [id, n]);
+  const c1 = await commander(demande({ tel: '0699000011', items: [{ id: 'pizza-capri', qty: 1 }] }));
+  await changer(IDS.hassan, 'pizza-capri', 1800);
+  const c2 = await commander(demande({ tel: '0699000012', items: [{ id: 'pizza-capri', qty: 1 }] }));
+  assert.equal((await lire(c1.id)).subtotal, 1500); assert.equal((await lire(c2.id)).subtotal, 1800);
+  for (const n of [0, 9, -5, 100001, null]) await assert.rejects(changer(IDS.hassan, 'pizza-capri', n), /entre 10 et 100 000/);
+  await assert.rejects(changer(IDS.hassan, 'inconnu', 500), /introuvable/);
+  for (const u of [IDS.serveur, IDS.inconnu, null]) await assert.rejects(changer(u, 'pizza-capri', 500));
+  await changer(IDS.hassan, 'pizza-capri', 1500);
 });
