@@ -150,21 +150,25 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
       <h3>Envoyez-nous un message</h3>
       <p>Nous répondons dans les 24h ouvrées.</p>
       <form id="contactForm" onsubmit="submitContact(event)">
-        <div class="form-group"><label class="form-label">Nom complet</label><input class="form-input" type="text" placeholder="Votre nom" required></div>
-        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="votre@email.com" required></div>
-        <div class="form-group"><label class="form-label">Téléphone</label><input class="form-input" type="tel" placeholder="+213 06X XXX XXX"></div>
-        <div class="form-group"><label class="form-label">Sujet</label><select class="form-select"><option>Question générale</option><option>Réservation de groupe</option><option>Événement privatisé</option><option>Partenariat / Presse</option><option>Réclamation / Suggestion</option></select></div>
-        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Votre message..." required></textarea></div>
-        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+        <input type="hidden" name="_subject" value="Nouveau message — Capri & Amarenas">
+        <input type="hidden" name="_template" value="box">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="form-group"><label class="form-label">Nom complet</label><input class="form-input" type="text" name="nom" placeholder="Votre nom" required></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" name="email" placeholder="votre@email.com" required></div>
+        <div class="form-group"><label class="form-label">Téléphone</label><input class="form-input" type="tel" name="telephone" placeholder="+213 06X XXX XXX"></div>
+        <div class="form-group"><label class="form-label">Sujet</label><select class="form-select" name="sujet"><option>Question générale</option><option>Réservation de groupe</option><option>Événement privatisé</option><option>Partenariat / Presse</option><option>Réclamation / Suggestion</option></select></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" name="message" placeholder="Votre message..." required></textarea></div>
+        <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
         <div class="success-msg" id="successMsg"><i class="fas fa-check"></i> Message envoyé ! Nous vous répondrons sous 24h.</div>
+        <div class="success-msg" id="errorMsg" style="border-color:rgba(224,85,85,.3);background:rgba(224,85,85,.06);color:#fca5a5;display:none"><i class="fas fa-triangle-exclamation"></i> Erreur d'envoi. Appelez-nous au 0773 19 12 33.</div>
       </form>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="footer-logo">CAPRI</div>
-  <div class="footer-copy">© 2026 Capri Ristorante · Tizi Ouzou</div>
+  <div class="footer-logo">CAPRI <span style="font-size:.8rem;color:var(--muted);font-weight:300">& Amarenas</span></div>
+  <div class="footer-copy">© 2026 Capri & Amarenas · Tizi Ouzou, Algérie</div>
 </footer>
 <script>
 function toggleNav(){
@@ -175,7 +179,28 @@ function toggleNav(){
   document.body.style.overflow=isOpen?'hidden':'';
   document.documentElement.style.overflow=isOpen?'hidden':'';
 }
-function submitContact(e){e.preventDefault();const m=document.getElementById('successMsg');m.style.display='block';e.target.reset();setTimeout(()=>m.style.display='none',5000)}
+function submitContact(e){
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+  const data=new FormData(e.target);
+  fetch('https://formsubmit.co/ajax/capri.amarenas.to@gmail.com',{
+    method:'POST',
+    headers:{'Accept':'application/json'},
+    body:data
+  }).then(r=>r.json()).then(r=>{
+    if(r.success==='true'||r.success===true){
+      document.getElementById('successMsg').style.display='block';
+      e.target.reset();
+    } else {
+      document.getElementById('errorMsg').style.display='block';
+    }
+  }).catch(()=>{
+    document.getElementById('errorMsg').style.display='block';
+  }).finally(()=>{
+    btn.disabled=false;btn.innerHTML='<i class="fas fa-paper-plane"></i> Envoyer le message';
+  });
+}
 </script>
 </body>
 </html>
