@@ -1,5 +1,5 @@
 (() => {
-  const { h, icon, da, call } = Capri;
+  const { h, icon, da, call, PLACES, byPlace } = Capri;
   const root = document.getElementById('suivi');
   const REASONS = { pas_de_reponse: 'Le restaurant n\'a pas réussi à vous joindre.', client_annule: 'La commande a été annulée à votre demande.' };
   let timer, last = '';
@@ -8,7 +8,7 @@
     nouveau: o.missed_calls ? ['Le restaurant a essayé de vous appeler', 'Gardez votre téléphone près de vous, ou rappelez le ' + Capri.TEL + ' pour confirmer.']
       : ['Demande reçue', 'Le restaurant va vous appeler pour confirmer. Gardez votre téléphone près de vous : rien n\'est préparé avant cet appel.'],
     en_preparation: ['En préparation', 'Votre commande est confirmée, la cuisine s\'en occupe.'],
-    prete: o.mode === 'livraison' ? ['Prête', 'Elle part bientôt en livraison.'] : ['Prête', 'Vous pouvez venir la récupérer, Route des Carrières.'],
+    prete: o.mode === 'livraison' ? ['Prête', 'Elle part bientôt en livraison.'] : ['Prête', 'Vous pouvez venir la récupérer, Route des Carrières : ' + byPlace(o.items).map(([k]) => 'chez ' + PLACES[k].name).join(' et ') + '.'],
     en_livraison: ['En route', 'Le livreur arrive. Préparez ' + da(o.total) + '.'],
     livree: o.mode === 'livraison' ? ['Livrée', 'Bon appétit !'] : ['Récupérée', 'Bon appétit !'],
     annulee: ['Commande annulée', REASONS[o.cancel_reason] || 'Pour toute question, appelez le ' + Capri.TEL + '.'],
@@ -24,7 +24,8 @@
       h('p', { class: 'num' }, 'Commande n° ' + o.number), h('h1', {}, title), h('p', { class: 'lead' }, text),
       o.status === 'annulee' ? '' : h('ol', { class: 'steps' }, steps.map(([, label], i) => h('li', { class: i < at ? 'done' : i === at ? 'now' : '', 'aria-current': i === at ? 'step' : null }, label))),
       h('div', { class: 'recap' }, h('h2', {}, 'Votre commande'),
-        o.items.map(i => h('div', { class: 'row' }, h('span', {}, i.qty + ' × ' + i.name), h('span', {}, da(i.unit_price * i.qty)))),
+        byPlace(o.items).flatMap(([k, rows]) => [h('h3', {}, PLACES[k].name),
+          ...rows.map(i => h('div', { class: 'row' }, h('span', {}, i.qty + ' × ' + i.name), h('span', {}, da(i.unit_price * i.qty))))]),
         o.delivery_fee ? h('div', { class: 'row soft' }, h('span', {}, 'Livraison'), h('span', {}, da(o.delivery_fee))) : '',
         h('div', { class: 'row total' }, h('span', {}, o.mode === 'livraison' ? 'À payer à la livraison' : 'À payer au retrait'), h('span', {}, da(o.total)))),
       h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'tel:+213773191233' }, icon('phone'), ' Appeler le restaurant'), h('a', { class: 'btn', href: 'commande.html' }, 'Retour à la carte')));

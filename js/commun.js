@@ -35,7 +35,14 @@ window.Capri = (() => {
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage refusé : la page marche sans */ } },
     del(k) { try { localStorage.removeItem(k); } catch { /* idem */ } },
   };
-  const CATEGORIES = { entrees: ['Entrées', 'leaf'], pizzas: ['Pizzas', 'pizza-slice'], pates: ['Pâtes', 'wheat-awn'], plats: ['Plats', 'utensils'],
-    grillades: ['Grillades', 'fire'], sauces: ['Sauces', 'bowl-food'], desserts: ['Desserts', 'cake-candles'], glacier: ['Glacier', 'ice-cream'], boissons: ['Boissons', 'glass-water'] };
-  return { cfg, client, h, icon, da, telLisible, call, store, CATEGORIES, TEL };
+  // Deux lieux voisins, un seul logiciel : chaque produit sort de Capri ou d'Amarenas.
+  const PLACES = {
+    capri: { name: 'Capri', kind: 'Restaurant', icon: 'utensils', cats: { entrees: ['Entrées', 'leaf'], pizzas: ['Pizzas', 'pizza-slice'], pates: ['Pâtes', 'wheat-awn'],
+      plats: ['Plats', 'utensils'], grillades: ['Grillades', 'fire'], sauces: ['Sauces', 'bowl-food'], desserts: ['Desserts', 'cake-candles'], boissons: ['Boissons', 'glass-water'] } },
+    amarenas: { name: 'Amarenas', kind: 'Glacier', icon: 'ice-cream', cats: { glaces: ['Glaces', 'ice-cream'], yaourts: ['Yaourts et sundaes', 'bowl-food'],
+      douceurs: ['Crêpes et desserts', 'cake-candles'], boissons: ['Boissons', 'glass-water'] } },
+  };
+  // Range des lignes par lieu : [[lieu, lignes], …], sans les lieux vides.
+  const byPlace = (rows, place = r => r.place) => Object.keys(PLACES).map(k => [k, rows.filter(r => place(r) === k)]).filter(([, l]) => l.length);
+  return { cfg, client, h, icon, da, telLisible, call, store, PLACES, byPlace, TEL };
 })();

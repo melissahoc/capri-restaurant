@@ -115,7 +115,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <a href="commande.html" class="nav-overlay-cta"><i class="fas fa-bag-shopping"></i> Commander en ligne</a>
   <div class="nav-overlay-info">
     <div><i class="fas fa-phone-alt"></i> 0773 19 12 33</div>
-    <div><i class="fas fa-clock"></i> Lun–Jeu, Sam–Dim : 11h30 – 22h00 · Vendredi fermé</div>
+    <div><i class="fas fa-clock"></i> <span data-horaires="ligne">Samedi au jeudi : 11h30 – 22h00 · Vendredi fermé</span></div>
     <div class="nav-overlay-socials">
       <a href="https://www.instagram.com/capri_restaurant_t.o/"><i class="fab fa-instagram"></i></a>
       <a href="https://www.facebook.com/p/Capri-Amarenas-glacier-61561924890480/"><i class="fab fa-facebook-f"></i></a>
@@ -139,7 +139,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
         <div class="contact-card"><div class="cc-icon"><i class="fas fa-map-marker-alt"></i></div><div class="cc-info"><strong>Adresse</strong><a href="https://www.google.com/maps/dir/?api=1&destination=P2CR%2B4X4%2CTizi+Ouzou" target="_blank" style="text-decoration:none;color:inherit">Route des Carrières<br>Tizi Ouzou, Algérie<br><span style="font-size:.75rem;color:var(--or)">Obtenir l'itinéraire →</span></a></div></div>
         <div class="contact-card"><div class="cc-icon"><i class="fas fa-phone"></i></div><div class="cc-info"><strong>Téléphone</strong><a href="tel:+213773191233">+213 773 19 12 33</a></div></div>
         <div class="contact-card"><div class="cc-icon"><i class="fas fa-envelope"></i></div><div class="cc-info"><strong>Email</strong><a href="mailto:capri.amarenas.to@gmail.com">capri.amarenas.to@gmail.com</a></div></div>
-        <div class="contact-card"><div class="cc-icon"><i class="fas fa-clock"></i></div><div class="cc-info"><strong>Horaires</strong><span>Lun–Jeu, Sam–Dim : 11h30–22h00<br>Vendredi : Fermé</span></div></div>
+        <div class="contact-card"><div class="cc-icon"><i class="fas fa-clock"></i></div><div class="cc-info"><strong>Horaires</strong><span data-horaires="liste">Samedi au jeudi : 11h30 – 22h00<br>Vendredi : fermé</span></div></div>
       </div>
       <div class="socials-row">
         <a href="https://www.instagram.com/capri_restaurant_t.o/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
@@ -202,5 +202,7 @@ function submitContact(e){
   });
 }
 </script>
+<script src="js/config.js"></script>
+<script src="js/horaires.js"></script>
 </body>
 </html>

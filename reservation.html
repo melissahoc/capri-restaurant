@@ -154,7 +154,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
       <div class="divider"></div>
       <div class="info-block">
         <h3>Horaires</h3>
-        <p>Lun–Jeu, Sam–Dim : 11h30 – 22h00<br>Vendredi : fermé</p>
+        <p data-horaires="liste">Samedi au jeudi : 11h30 – 22h00<br>Vendredi : fermé</p>
       </div>
       <div class="divider"></div>
       <div class="policy-box">
@@ -180,7 +180,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 
 <footer>
   <div class="footer-logo">CAPRI <span style="font-size:.8rem;color:var(--muted);font-weight:300">& Amarenas</span></div>
-  <div class="footer-copy">© 2024 Capri & Amarenas · Tizi Ouzou, Algérie</div>
+  <div class="footer-copy">© 2026 Capri & Amarenas · Tizi Ouzou, Algérie</div>
 </footer>
 
 <script>
@@ -210,11 +210,14 @@ function submitResa(e){
   if(!/^0[5-7]\d{8}$/.test(tel)) showError('resaTel','Numéro invalide : 10 chiffres, ex. 0770 00 00 00');
   if(v('resaEmail')&&!$('resaEmail').checkValidity()) showError('resaEmail','Adresse email invalide');
   const jour=date?new Date(date+'T12:00:00'):null;
+  const ouvert=CapriHoraires.hours||{0:['11:30','22:00'],1:['11:30','22:00'],2:['11:30','22:00'],3:['11:30','22:00'],4:['11:30','22:00'],6:['11:30','22:00']};
+  const plage=jour&&ouvert[jour.getDay()];
   if(!jour) showError('resaDate','Choisissez une date');
   else if(date<isoLocal(new Date())) showError('resaDate','Cette date est déjà passée');
-  else if(jour.getDay()===5) showError('resaDate','Le restaurant est fermé le vendredi, choisissez un autre jour');
+  else if(!plage) showError('resaDate','Le restaurant est fermé le '+jour.toLocaleDateString('fr-FR',{weekday:'long'})+', choisissez un autre jour');
   if(!heure) showError('resaHeure','Choisissez une heure');
   else if(date&&new Date(date+'T'+heure)<new Date()&&date===isoLocal(new Date())) showError('resaHeure','Cette heure est déjà passée');
+  else if(plage&&(heure<plage[0]||heure>=plage[1])) showError('resaHeure','Ce jour-là, le restaurant est ouvert de '+plage[0]+' à '+plage[1]);
   const first=document.querySelector('[aria-invalid]');
   if(first){first.focus();return;}
   const dateTxt=jour.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -236,5 +239,7 @@ function submitResa(e){
 }
 function closeSend(){$('successOverlay').classList.remove('show');document.querySelector('.btn-resa').focus()}
 </script>
+<script src="js/config.js"></script>
+<script src="js/horaires.js"></script>
 </body>
 </html>

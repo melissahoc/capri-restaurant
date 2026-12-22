@@ -60,6 +60,11 @@ test('limites : 2 demandes en attente par téléphone, 20 par adresse IP', async
   for (let i = 0; i < 20; i++) await commander(demande({ tel: '06600000' + String(i).padStart(2, '0') }), '10.0.0.1');
   await assert.rejects(commander(demande({ tel: '0670000000' }), '10.0.0.1'), /Trop de demandes/);
 });
+test('limite par adresse IP : un x-forwarded-for inventé ne la contourne pas', async () => {
+  const depuis = i => ({ 'cf-connecting-ip': '10.0.0.2', 'x-forwarded-for': `1.2.3.${i}, 10.0.0.2` });
+  for (let i = 0; i < 20; i++) await commander(demande({ tel: '06610000' + String(i).padStart(2, '0') }), depuis(i));
+  await assert.rejects(commander(demande({ tel: '0671000000' }), depuis(99)), /Trop de demandes/);
+});
 test('horaires au fuseau d’Alger, fermé le vendredi', async () => {
   const h = (await db.pool.query('select hours from public.settings')).rows[0].hours;
   const semaine = Object.fromEntries([0, 1, 2, 3, 4, 6].map(d => [d, ['11:30', '22:00']]));
@@ -150,4 +155,30 @@ test('un numéro déjà sans réponse est signalé', async () => {
   const a = await commander(demande()); await statut(a.id, 'nouveau', 'annulee', 'pas_de_reponse');
   await commander(demande());
   assert.equal((await admin('select public.admin_orders() r')).r.orders[0].bad_orders, 1);
+});
+
+test('deux lieux : chaque produit a sa carte et son prix, une commande peut mélanger', async () => {
+  const m = (await db.as(null, 'select public.get_menu() r'))[0].r;
+  const prix = (place, name) => m.products.find(p => p.place === place && p.name === name)?.price;
+  assert.equal(prix('capri', 'Crème Brûlée'), 450); assert.equal(prix('amarenas', 'Crème Brûlée'), 350);
+  assert.equal(prix('amarenas', 'Coupe Médium'), 350); assert.equal(prix('amarenas', 'Coupe GM'), 500);
+  assert.equal(prix('amarenas', 'Glace Amarenas'), 1300);
+  assert.equal(m.products.length, 112);
+  assert.ok(!m.products.some(p => /Glacier|Amarénas/.test(p.name)));
+  assert.equal(new Set(m.products.map(p => p.place + p.name)).size, m.products.length);
+  const c = await commander(demande({ tel: '0699000001', items: [{ id: 'ama-creme-brulee', qty: 1 }, { id: 'pizza-capri', qty: 1 }] }));
+  const suivi = (await db.as(null, 'select public.track_order($1) r', [c.id]))[0].r;
+  assert.deepEqual(suivi.items.map(i => i.place), ['capri', 'amarenas']);
+  assert.equal(suivi.subtotal, 1850);
+});
+test('horaires : le responsable les modifie, valeurs invalides et autres comptes refusés', async () => {
+  const regler = (u, h) => db.as(u, 'select public.admin_set_hours($1)', [h]);
+  const avant = (await db.pool.query('select hours from public.settings')).rows[0].hours;
+  const ok = { 0: ['12:00', '24:00'], 6: ['11:30', '22:00'] };
+  await regler(IDS.hassan, ok);
+  assert.deepEqual((await db.as(null, 'select public.get_menu() r'))[0].r.hours, ok);
+  for (const h of [{ 7: ['11:00', '12:00'] }, { 1: ['22:00', '11:30'] }, { 1: ['25:00', '26:00'] }, { 1: ['11:00'] }, { 1: 'x' }, []])
+    await assert.rejects(regler(IDS.hassan, JSON.stringify(h)), /Horaires invalides|fermeture/);
+  for (const u of [IDS.serveur, IDS.inconnu, null]) await assert.rejects(regler(u, ok));
+  await db.pool.query('update public.settings set hours = $1', [avant]);
 });

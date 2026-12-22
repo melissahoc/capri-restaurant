@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#9a8f7e;--glace:#b8e0f7;--terra:#a0522d}
+:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#9a8f7e;--glace:#f29bbd;--terra:#a0522d}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);overflow-x:hidden}
 .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,8,5,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,.12)}
@@ -55,22 +55,34 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 .page-hero p{color:var(--muted);font-size:.8rem;margin-top:16px;letter-spacing:.12em}
 
 .cat-nav{position:sticky;top:80px;z-index:100;background:rgba(10,8,5,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.1);overflow-x:auto}
+.cat-nav{scrollbar-width:none}
+.cat-nav::-webkit-scrollbar{display:none}
 .cat-nav-inner{display:flex;max-width:1100px;margin:0 auto;gap:0}
 .cat-nav-item{padding:16px 20px;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .3s;text-decoration:none;display:block}
 .cat-nav-item:hover,.cat-nav-item.active{color:var(--or);border-bottom-color:var(--or)}
 .cat-nav-item i{margin-right:6px;font-size:.68rem}
 
+.cat-nav-item.lieu-link{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--or-light);padding-top:10px;padding-bottom:10px}
+.cat-nav-item.lieu-link.ama{color:var(--glace);margin-left:14px}
+.cat-nav-item.ama:hover,.cat-nav-item.ama.active{color:var(--glace);border-bottom-color:var(--glace)}
+.lieu-head{scroll-margin-top:130px;padding:56px 40px;margin-bottom:64px;background:linear-gradient(120deg,#2c2411,#15120a)}
+.lieu-head-amarenas{background:linear-gradient(120deg,#8f2f5b,#4a1530);margin-top:40px}
+.lieu-head h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(3rem,8vw,5rem);line-height:1;color:var(--or-light)}
+.lieu-head-amarenas h2{color:#fff}
+.lieu-head p{font-size:1.05rem;margin:10px 0 22px}
+.lieu-head a{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;background:var(--or);color:var(--noir);text-decoration:none;font-weight:600}
+.lieu-head-amarenas a{background:#fff;color:#7a2349}
 .menu-section{padding:80px 60px 120px}
 .menu-inner{max-width:1000px;margin:0 auto}
 .menu-category{margin-bottom:80px;scroll-margin-top:160px}
 .cat-header{display:flex;align-items:center;gap:24px;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid rgba(201,168,76,.12)}
 .cat-icon{width:52px;height:52px;border:1px solid rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;color:var(--or);font-size:1rem;flex-shrink:0}
-.cat-icon-glace{border-color:rgba(184,224,247,.2);color:var(--glace)}
+.cat-icon-glace{border-color:rgba(242,155,189,.2);color:var(--glace)}
 .cat-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300}
 .cat-title em{font-style:italic;color:var(--or)}
 .cat-title-glace em{color:var(--glace)!important}
 .cat-line{flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,.18),transparent)}
-.cat-line-glace{background:linear-gradient(to right,rgba(184,224,247,.15),transparent)!important}
+.cat-line-glace{background:linear-gradient(to right,rgba(242,155,189,.15),transparent)!important}
 .cat-desc{font-size:.8rem;color:var(--muted);letter-spacing:.08em;font-style:italic;margin-top:4px}
 
 .menu-items{display:flex;flex-direction:column;gap:0}
@@ -79,15 +91,15 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 .menu-entry:last-child{border-bottom:none}
 .entry-name{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:400;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .badge-sig{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(201,168,76,.1);color:var(--or);padding:3px 9px;border:1px solid rgba(201,168,76,.2);font-family:'Jost',sans-serif;font-weight:500}
-.badge-glace{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(184,224,247,.07);color:var(--glace);padding:3px 9px;border:1px solid rgba(184,224,247,.18);font-family:'Jost',sans-serif}
+.badge-glace{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(242,155,189,.07);color:var(--glace);padding:3px 9px;border:1px solid rgba(242,155,189,.18);font-family:'Jost',sans-serif}
 .entry-desc{font-size:.78rem;color:var(--muted);line-height:1.7;max-width:560px}
 .entry-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--or);margin-left:30px;white-space:nowrap;padding-top:3px}
 .entry-price-glace{color:var(--glace)!important}
 
 .sub-section-label{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,168,76,.4);margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(201,168,76,.06)}
-.sub-section-label-glace{color:rgba(184,224,247,.4)!important;border-bottom-color:rgba(184,224,247,.06)!important}
+.sub-section-label-glace{color:rgba(242,155,189,.4)!important;border-bottom-color:rgba(242,155,189,.06)!important}
 
-.glacier-section{background:linear-gradient(160deg,rgba(6,13,20,.8) 0%,transparent 100%);border:1px solid rgba(184,224,247,.06);padding:48px 44px;margin-bottom:80px;scroll-margin-top:160px}
+.glacier-section{background:linear-gradient(160deg,rgba(28,9,18,.8) 0%,transparent 100%);border:1px solid rgba(242,155,189,.06);padding:48px 44px;margin-bottom:80px;scroll-margin-top:160px}
 
 .sauces-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:4px}
 .sauce-item{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border:1px solid rgba(201,168,76,.08);font-size:.82rem}
@@ -113,7 +125,8 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
   .navbar{padding:0 24px}
   .nav-links{display:none}
   .hamburger{display:flex}
-  .menu-section{padding:60px 24px 80px}
+  .menu-section{padding:40px 24px 80px}
+  .lieu-head{padding:36px 24px}
   .glacier-section{padding:28px 20px}
   .btn-outline{margin-left:0;margin-top:12px}
 }
@@ -152,7 +165,7 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
   <a href="commande.html" class="nav-overlay-cta"><i class="fas fa-bag-shopping"></i> Commander en ligne</a>
   <div class="nav-overlay-info">
     <div><i class="fas fa-phone-alt"></i> 0773 19 12 33</div>
-    <div><i class="fas fa-clock"></i> Lun–Jeu, Sam–Dim : 11h30 – 22h00 · Vendredi fermé</div>
+    <div><i class="fas fa-clock"></i> <span data-horaires="ligne">Samedi au jeudi : 11h30 – 22h00 · Vendredi fermé</span></div>
     <div class="nav-overlay-socials">
       <a href="https://www.instagram.com/capri_restaurant_t.o/"><i class="fab fa-instagram"></i></a>
       <a href="https://www.facebook.com/p/Capri-Amarenas-glacier-61561924890480/"><i class="fab fa-facebook-f"></i></a>
@@ -166,25 +179,36 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
   <div class="page-hero-content">
     <div class="eyebrow">Capri & Amarenas</div>
     <h1>Notre <em>Menu</em></h1>
-    <p>Entrées · Pizzas · Pâtes · Grillades · Desserts · Glacier</p>
+    <p>Deux adresses voisines, chacune sa carte</p>
   </div>
 </div>
 
-<div class="cat-nav">
+<nav class="cat-nav" aria-label="Rubriques de la carte">
   <div class="cat-nav-inner">
-    <a class="cat-nav-item active" href="#entrees"><i class="fa-solid fa-leaf"></i>Entrées</a>
-    <a class="cat-nav-item" href="#pizzas"><i class="fa-solid fa-pizza-slice"></i>Pizzas</a>
-    <a class="cat-nav-item" href="#pates"><i class="fa-solid fa-wheat-awn"></i>Pâtes</a>
-    <a class="cat-nav-item" href="#plats"><i class="fa-solid fa-utensils"></i>Plats</a>
-    <a class="cat-nav-item" href="#grillades"><i class="fa-solid fa-fire"></i>Grillades</a>
-    <a class="cat-nav-item" href="#desserts"><i class="fa-solid fa-cake-candles"></i>Desserts</a>
-    <a class="cat-nav-item" href="#glacier"><i class="fa-solid fa-ice-cream"></i>Glacier Amarenas</a>
-    <a class="cat-nav-item" href="#boissons"><i class="fa-solid fa-glass-water"></i>Boissons</a>
+    <a class="cat-nav-item lieu-link" href="#capri">Capri</a>
+    <a class="cat-nav-item" href="#entrees">Entrées</a>
+    <a class="cat-nav-item" href="#pizzas">Pizzas</a>
+    <a class="cat-nav-item" href="#pates">Pâtes</a>
+    <a class="cat-nav-item" href="#plats">Plats</a>
+    <a class="cat-nav-item" href="#grillades">Grillades</a>
+    <a class="cat-nav-item" href="#desserts">Desserts</a>
+    <a class="cat-nav-item" href="#boissons">Boissons</a>
+    <a class="cat-nav-item lieu-link ama" href="#amarenas">Amarenas</a>
+    <a class="cat-nav-item ama" href="#glaces">Glaces</a>
+    <a class="cat-nav-item ama" href="#yaourts">Yaourts</a>
+    <a class="cat-nav-item ama" href="#douceurs">Crêpes et desserts</a>
+    <a class="cat-nav-item ama" href="#boissons-amarenas">Boissons</a>
   </div>
-</div>
+</nav>
 
 <section class="menu-section">
   <div class="menu-inner">
+
+    <div class="lieu-head lieu-head-capri" id="capri">
+      <h2>Capri</h2>
+      <p>Le restaurant, ouvert depuis juin 2008</p>
+      <a href="commande.html?lieu=capri">Commander chez Capri</a>
+    </div>
 
     <!-- ENTRÉES -->
     <div class="menu-category" id="entrees">
@@ -556,18 +580,67 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       </div>
     </div>
 
-    <!-- GLACIER AMARENAS -->
-    <div class="glacier-section menu-category" id="glacier">
+    <!-- BOISSONS -->
+    <div class="menu-category" id="boissons">
+      <div class="cat-header">
+        <div class="cat-icon"><i class="fa-solid fa-glass-water"></i></div>
+        <div>
+          <h2 class="cat-title">Nos <em>Boissons</em></h2>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-entry">
+          <div><div class="entry-name">Eau</div></div>
+          <div class="entry-price">60 / 90 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Boisson Gazeuse</div></div>
+          <div class="entry-price">150 / 250 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Jus</div></div>
+          <div class="entry-price">150 / 250 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Canette Soda</div></div>
+          <div class="entry-price">150 / 250 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Canette Importation</div></div>
+          <div class="entry-price">600 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Jus Pressé</div></div>
+          <div class="entry-price">400 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Mojito</div></div>
+          <div class="entry-price">400 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Jus Cocktail Maison</div></div>
+          <div class="entry-price">400 DA</div>
+        </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Kibana</div></div>
+          <div class="entry-price">500 DA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lieu-head lieu-head-amarenas" id="amarenas">
+      <h2>Amarenas</h2>
+      <p>Le glacier, juste à côté du restaurant</p>
+      <a href="commande.html?lieu=amarenas">Commander chez Amarenas</a>
+    </div>
+
+    <div class="menu-category" id="glaces">
       <div class="cat-header">
         <div class="cat-icon cat-icon-glace"><i class="fa-solid fa-ice-cream"></i></div>
-        <div>
-          <h2 class="cat-title cat-title-glace">Glacier <em>Amarenas</em></h2>
-          <div class="cat-desc" style="color:rgba(184,224,247,.5)">Spécialités glacées artisanales</div>
-        </div>
+        <div><h3 class="cat-title cat-title-glace">Nos <em>Glaces</em></h3></div>
         <div class="cat-line cat-line-glace"></div>
       </div>
-
-      <div class="sub-section-label sub-section-label-glace">— Nos Glaces —</div>
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Coupe PM</div></div>
@@ -579,7 +652,7 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe Médium</div></div>
-          <div class="entry-price entry-price-glace">300 DA</div>
+          <div class="entry-price entry-price-glace">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe Médium Style</div></div>
@@ -587,7 +660,7 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe GM</div></div>
-          <div class="entry-price entry-price-glace">400 DA</div>
+          <div class="entry-price entry-price-glace">500 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Coupe GM Style</div></div>
@@ -610,12 +683,22 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
           <div class="entry-price entry-price-glace">1 000 DA</div>
         </div>
         <div class="menu-entry">
-          <div><div class="entry-name">Glace Amarénas <span class="badge-glace">Signature</span></div></div>
+          <div><div class="entry-name">Glace Amarenas <span class="badge-glace">Signature</span></div></div>
           <div class="entry-price entry-price-glace">1 300 DA</div>
         </div>
+        <div class="menu-entry">
+          <div><div class="entry-name">Granité</div></div>
+          <div class="entry-price entry-price-glace">400 DA</div>
+        </div>
       </div>
+    </div>
 
-      <div class="sub-section-label sub-section-label-glace">— Nos Yaourts —</div>
+    <div class="menu-category" id="yaourts">
+      <div class="cat-header">
+        <div class="cat-icon cat-icon-glace"><i class="fa-solid fa-bowl-food"></i></div>
+        <div><h3 class="cat-title cat-title-glace">Yaourts et <em>Sundaes</em></h3></div>
+        <div class="cat-line cat-line-glace"></div>
+      </div>
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Yaourt PM</div></div>
@@ -633,10 +716,6 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
           <div><div class="entry-name">Yaourt aux Fruits</div></div>
           <div class="entry-price entry-price-glace">800 DA</div>
         </div>
-      </div>
-
-      <div class="sub-section-label sub-section-label-glace">— Sundae —</div>
-      <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Sundae PM</div></div>
           <div class="entry-price entry-price-glace">150 DA</div>
@@ -650,8 +729,14 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
           <div class="entry-price entry-price-glace">350 DA</div>
         </div>
       </div>
+    </div>
 
-      <div class="sub-section-label sub-section-label-glace">— Spécialités Glacées & Pâtisseries —</div>
+    <div class="menu-category" id="douceurs">
+      <div class="cat-header">
+        <div class="cat-icon cat-icon-glace"><i class="fa-solid fa-cake-candles"></i></div>
+        <div><h3 class="cat-title cat-title-glace">Crêpes et <em>Desserts</em></h3></div>
+        <div class="cat-line cat-line-glace"></div>
+      </div>
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Pâtisserie du Jour</div></div>
@@ -704,51 +789,48 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       </div>
     </div>
 
-    <!-- BOISSONS -->
-    <div class="menu-category" id="boissons">
+    <div class="menu-category" id="boissons-amarenas">
       <div class="cat-header">
-        <div class="cat-icon"><i class="fa-solid fa-glass-water"></i></div>
-        <div>
-          <h2 class="cat-title">Nos <em>Boissons</em></h2>
-        </div>
-        <div class="cat-line"></div>
+        <div class="cat-icon cat-icon-glace"><i class="fa-solid fa-glass-water"></i></div>
+        <div><h3 class="cat-title cat-title-glace">Nos <em>Boissons</em></h3></div>
+        <div class="cat-line cat-line-glace"></div>
       </div>
       <div class="menu-items">
         <div class="menu-entry">
           <div><div class="entry-name">Eau</div></div>
-          <div class="entry-price">60 / 90 DA</div>
+          <div class="entry-price entry-price-glace">60 / 90 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Boisson Gazeuse</div></div>
-          <div class="entry-price">150 / 250 DA</div>
+          <div class="entry-price entry-price-glace">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus</div></div>
-          <div class="entry-price">150 / 250 DA</div>
+          <div class="entry-price entry-price-glace">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Canette Soda</div></div>
-          <div class="entry-price">150 / 250 DA</div>
+          <div class="entry-price entry-price-glace">150 / 250 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Canette Importation</div></div>
-          <div class="entry-price">600 DA</div>
+          <div class="entry-price entry-price-glace">600 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus Pressé</div></div>
-          <div class="entry-price">400 DA</div>
+          <div class="entry-price entry-price-glace">350 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Mojito</div></div>
-          <div class="entry-price">400 DA</div>
+          <div class="entry-price entry-price-glace">400 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Jus Cocktail Maison</div></div>
-          <div class="entry-price">400 DA</div>
+          <div class="entry-price entry-price-glace">300 DA</div>
         </div>
         <div class="menu-entry">
           <div><div class="entry-name">Kibana</div></div>
-          <div class="entry-price">500 DA</div>
+          <div class="entry-price entry-price-glace">400 DA</div>
         </div>
       </div>
     </div>
@@ -774,7 +856,7 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
       <a href="contact.html">Contact</a>
     </div>
   </div>
-  <div class="footer-copy">© 2024 Capri & Amarenas — Tizi Ouzou, Algérie</div>
+  <div class="footer-copy">© 2026 Capri & Amarenas — Tizi Ouzou, Algérie</div>
 </footer>
 
 <script>
@@ -786,13 +868,23 @@ function toggleNav(){
   document.body.style.overflow=isOpen?'hidden':'';
   document.documentElement.style.overflow=isOpen?'hidden':'';
 }
-const sections=[...document.querySelectorAll('.menu-category[id]')];
+const sections=[...document.querySelectorAll('.menu-category[id],.lieu-head[id]')];
 const navItems=[...document.querySelectorAll('.cat-nav-item')];
+let courant='';
 window.addEventListener('scroll',()=>{
   let cur='';
   sections.forEach(s=>{if(window.scrollY+200>=s.offsetTop)cur=s.id;});
-  navItems.forEach(n=>{n.classList.toggle('active',n.getAttribute('href')==='#'+cur);});
+  if(cur===courant)return;
+  courant=cur;
+  navItems.forEach(n=>{
+    const on=n.getAttribute('href')==='#'+cur;
+    n.classList.toggle('active',on);
+    // La rubrique en cours reste visible dans la barre, qui défile sur le côté.
+    if(on){const b=document.querySelector('.cat-nav');b.scrollLeft+=n.getBoundingClientRect().left-b.getBoundingClientRect().left-24;}
+  });
 });
 </script>
+<script src="js/config.js"></script>
+<script src="js/horaires.js"></script>
 </body>
 </html>

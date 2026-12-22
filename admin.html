@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--noir:#0a0805;--noir2:#15130c;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#b3a893;--line:rgba(201,168,76,.22);--red:#ff9c94;color-scheme:dark}
+:root{--noir:#0a0805;--noir2:#15130c;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#b3a893;--line:rgba(201,168,76,.22);--red:#ff9c94;--ama:#f29bbd;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{background:var(--noir);color:var(--cream);font:400 1rem/1.45 'Jost',sans-serif;min-height:100vh}
@@ -72,6 +72,23 @@ details .btn{margin-top:10px}
 .filters>div{flex:1 1 150px;max-width:280px}
 .sum{margin-bottom:18px;font-size:1.1rem}
 .sum b{color:var(--or)}
+.place{border-left:3px solid var(--or);padding-left:12px;margin:10px 0}
+.place-amarenas{border-color:var(--ama)}
+.place-name{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--or)}
+.place-amarenas .place-name,.place-amarenas .row b{color:var(--ama)}
+.places{display:flex;gap:8px;margin:16px 0}
+.places .btn{flex:0 1 200px}
+.places .btn[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--noir)}
+.places .btn[data-place=amarenas][aria-pressed=true]{background:var(--ama);border-color:var(--ama)}
+.check{display:flex;align-items:center;gap:10px;min-height:46px;margin:0;color:var(--cream);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--or);flex:none}
+#hoursForm{max-width:560px;margin-top:14px}
+.day{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-height:66px;padding:8px 0;border-bottom:1px solid rgba(201,168,76,.1)}
+.day .check{flex:1 1 130px}
+.times{display:flex;align-items:center;gap:10px}
+.times{min-width:0}
+.times input{width:118px;min-width:0;flex:0 1 118px;padding-left:8px;padding-right:8px}
+.times.closed{color:var(--muted)}
 .menu-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid rgba(201,168,76,.1)}
 .menu-row.off span{color:var(--muted);text-decoration:line-through}
 .menu-row .btn{min-width:130px}
@@ -90,7 +107,7 @@ dialog .field{margin:14px 0}
   .board{grid-template-columns:minmax(0,1fr)}
   main{padding:18px 14px 90px}
   header,.bar{padding-left:14px;padding-right:14px}
-  nav{order:3;width:100%;margin:0}
+  nav{order:3;width:100%;margin:0;flex-wrap:wrap}
   nav button{flex:1;padding:11px 4px}
   #logout{margin-left:auto}
 }
@@ -115,6 +132,7 @@ dialog .field{margin:14px 0}
       <button type="button" data-view="live" aria-current="page">Commandes</button>
       <button type="button" data-view="history">Historique</button>
       <button type="button" data-view="menu">Carte</button>
+      <button type="button" data-view="hours">Horaires</button>
     </nav>
     <button type="button" class="btn" id="openBtn" hidden></button>
     <button type="button" class="btn" id="logout">Déconnexion</button>
@@ -140,9 +158,23 @@ dialog .field{margin:14px 0}
     </section>
     <section id="menu" class="panel" hidden>
       <h2>Disponibilité des plats</h2>
-      <p>Un plat épuisé reste visible sur le site mais ne peut plus être commandé.</p>
+      <p>Touchez « Disponible » quand un produit manque : il reste visible sur le site mais ne peut plus être commandé.</p>
+      <div class="places"><button type="button" class="btn" data-place="capri">Capri</button><button type="button" class="btn" data-place="amarenas">Amarenas</button></div>
+      <div class="filters">
+        <div><label for="menuQ">Chercher un produit</label><input type="search" id="menuQ" autocomplete="off"></div>
+        <label class="check" for="menuOff"><input type="checkbox" id="menuOff">Voir seulement les épuisés</label>
+      </div>
       <div id="menuList"></div>
       <div id="blockedBox"></div>
+    </section>
+    <section id="hours" class="panel" hidden>
+      <h2>Horaires</h2>
+      <p>Valables pour Capri et Amarenas. Le site affiche ces horaires et refuse les commandes en dehors.</p>
+      <form id="hoursForm">
+        <div id="hoursList"></div>
+        <p class="err" id="hoursErr" role="alert"></p>
+        <button class="btn main" id="hoursSave">Enregistrer les horaires</button>
+      </form>
     </section>
   </main>
 </div>
@@ -151,6 +183,7 @@ dialog .field{margin:14px 0}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="js/config.js"></script>
+<script src="js/horaires.js"></script>
 <script src="js/commun.js"></script>
 <script src="js/admin.js"></script>
 </body>

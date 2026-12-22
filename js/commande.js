@@ -1,7 +1,7 @@
 (() => {
-  const { h, icon, da, call, store, CATEGORIES } = Capri;
+  const { h, icon, da, call, store, PLACES, byPlace } = Capri;
   const $ = id => document.getElementById(id);
-  let menu = null, cat = 'entrees', mode = store.get('capri_mode', 'livraison'), sending = false;
+  let menu = null, place = new URLSearchParams(location.search).get('lieu') === 'amarenas' ? 'amarenas' : 'capri', cat = Object.keys(PLACES[place].cats)[0], mode = store.get('capri_mode', 'livraison'), sending = false;
   let cart = store.get('capri_panier', {}); // { idProduit: quantité }
 
   const product = id => menu.products.find(p => p.id === id);
@@ -15,21 +15,27 @@
 
   // ---------- Carte ----------
   function visual(p) {
-    const [, ic] = CATEGORIES[p.category];
+    const [, ic] = PLACES[p.place].cats[p.category];
     const tile = h('div', { class: 'item-img item-img-icon' }, icon(ic));
     if (!p.image) return tile;
     const img = h('img', { class: 'item-img', alt: '', loading: 'lazy', width: 72, height: 72, onerror: () => img.replaceWith(tile),
       src: /^[\w-]+$/.test(p.image) ? `https://images.unsplash.com/photo-${p.image}?w=144&h=144&fit=crop&auto=format` : p.image });
     return img;
   }
+  function renderPlaces() {
+    document.body.dataset.lieu = place;
+    $('places').replaceChildren(...Object.entries(PLACES).map(([k, p]) => h('button', { type: 'button', class: 'place-btn place-' + k, 'aria-pressed': String(k === place),
+      onclick: () => { if (k !== place) { place = k; cat = Object.keys(p.cats)[0]; history.replaceState(null, '', '?lieu=' + k); renderPlaces(); renderNav(); renderItems(); $('places').querySelector('[aria-pressed=true]').focus(); } } },
+      icon(p.icon), h('strong', {}, p.name), h('span', {}, p.kind))));
+  }
   function renderNav() {
-    $('menuNav').replaceChildren(...Object.entries(CATEGORIES).filter(([k]) => menu.products.some(p => p.category === k)).map(([k, [label]]) =>
+    $('menuNav').replaceChildren(...Object.entries(PLACES[place].cats).map(([k, [label]]) =>
       h('button', { type: 'button', class: 'menu-nav-btn' + (k === cat ? ' active' : ''), 'aria-pressed': String(k === cat),
         onclick: () => { cat = k; renderNav(); renderItems(); $('menuNav').querySelector('.active').focus(); } }, label)));
   }
   function renderItems() {
-    $('items').replaceChildren(...menu.products.filter(p => p.category === cat).map(p => {
-      const glace = p.category === 'glacier';
+    $('items').replaceChildren(...menu.products.filter(p => p.place === place && p.category === cat).map(p => {
+      const glace = p.place === 'amarenas';
       const card = h('div', { class: 'item-card' + (glace ? ' glace-card' : '') + (p.available ? '' : ' item-off') }, visual(p),
         h('div', { class: 'item-card-body' }, h('div', { class: 'item-name' }, p.name),
           p.description && h('div', { class: 'item-desc' }, p.description),
@@ -64,11 +70,12 @@
       b.classList.toggle('selected', b.dataset.mode === mode); b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
     });
     $('feeOption').textContent = da(menu.delivery_fee);
-    $('cartItems').replaceChildren(...(n ? ls.map(({ p, qty }) => h('div', { class: 'cart-item' }, h('span', { class: 'cart-item-name' }, p.name),
+    const groups = byPlace(ls, l => l.p.place);
+    $('cartItems').replaceChildren(...(n ? groups.flatMap(([k, rows]) => [h('div', { class: 'cart-place cart-place-' + k }, icon(PLACES[k].icon), PLACES[k].name), ...rows.map(({ p, qty }) => h('div', { class: 'cart-item' }, h('span', { class: 'cart-item-name' }, p.name),
       h('div', { class: 'cart-item-qty' },
         h('button', { type: 'button', class: 'qty-btn', 'aria-label': 'Retirer un ' + p.name, onclick: () => change(p.id, -1) }, '−'), h('span', {}, String(qty)),
         h('button', { type: 'button', class: 'qty-btn', 'aria-label': 'Ajouter un ' + p.name, onclick: () => change(p.id, 1) }, '+')),
-      h('span', { class: 'cart-item-price' }, da(p.price * qty)))) : [h('div', { class: 'cart-empty' }, icon('utensils'), 'Votre panier est vide')]));
+      h('span', { class: 'cart-item-price' }, da(p.price * qty))))]) : [h('div', { class: 'cart-empty' }, icon('utensils'), 'Votre panier est vide')]));
     $('cartSummary').style.display = n ? 'block' : 'none';
     $('subtotalVal').textContent = da(sub);
     $('delLabel').textContent = mode === 'livraison' ? 'Livraison' : 'À emporter';
@@ -133,10 +140,11 @@
     const gone = Object.keys(cart).filter(id => !product(id)?.available);
     const names = gone.map(id => product(id)?.name).filter(Boolean);
     gone.forEach(id => delete cart[id]);
-    renderNav(); renderItems(); renderCart();
+    renderPlaces(); renderNav(); renderItems(); renderCart();
     if (gone.length) notice('Retiré de votre panier, plus disponible : ' + (names.join(', ') || 'un plat') + '.', 'warn');
+    CapriHoraires.appliquer(menu.hours);
     const closed = !menu.orders_open ? 'Les commandes en ligne sont suspendues pour le moment. Appelez le ' + Capri.TEL + '.'
-      : !menu.in_hours ? 'Le restaurant est fermé en ce moment. Commandes du samedi au jeudi, de 11h30 à 22h00.' : '';
+      : !menu.in_hours ? 'Nous sommes fermés en ce moment. ' + CapriHoraires.ligne(menu.hours) + '.' : '';
     $('closedBanner').textContent = closed; $('closedBanner').hidden = !closed;
   }
 

@@ -53,6 +53,7 @@ async function init(port, ctx) {
     alter default privileges in schema public grant all on functions to anon, authenticated;`);
   await pool.query(sql('01_base.sql'));
   await pool.query(sql('02_carte.sql'));
+  await pool.query(sql('03_deux_lieux.sql'));
   await pool.query(`insert into auth.users values ('${IDS.hassan}','hassan@capri.test'),('${IDS.serveur}','serveur@capri.test'),('${IDS.inconnu}','inconnu@capri.test')`);
   await pool.query(`insert into public.staff values ('${IDS.hassan}','responsable'),('${IDS.serveur}','personnel')`);
   // Ouvert jour et nuit pour que les essais ne dépendent pas de l'heure.
@@ -65,7 +66,7 @@ async function init(port, ctx) {
       try {
         await c.query('begin');
         await c.query(`select set_config('request.jwt.claims', $1, true), set_config('request.headers', $2, true)`,
-          [user ? JSON.stringify({ sub: user }) : '', JSON.stringify(ip ? { 'x-forwarded-for': ip } : {})]);
+          [user ? JSON.stringify({ sub: user }) : '', JSON.stringify(typeof ip === 'object' ? ip : ip ? { 'x-forwarded-for': ip } : {})]);
         await c.query('set local role ' + (user ? 'authenticated' : 'anon'));
         const r = await c.query(text, params);
         await c.query('commit');

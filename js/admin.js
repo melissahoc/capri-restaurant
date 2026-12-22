@@ -1,5 +1,5 @@
 (() => {
-  const { client, cfg, h, icon, da, telLisible, call, CATEGORIES } = Capri;
+  const { client, cfg, h, icon, da, telLisible, call, PLACES, byPlace } = Capri;
   const $ = id => document.getElementById(id);
   const dlg = $('dlg');
   let state = null, orders = [], hist = null, view = 'live', timer, channel, live = false, running = false, loaded = false;
@@ -108,7 +108,7 @@
 
   function editDialog(o) {
     let mode = o.mode;
-    const items = new Map(o.items.map(i => [i.product_id, { name: i.name, price: i.unit_price, qty: i.qty }]));
+    const items = new Map(o.items.map(i => [i.product_id, { name: i.name, price: i.unit_price, qty: i.qty, place: i.place }]));
     const list = h('div'), total = h('div'), err = h('p', { class: 'err', role: 'alert' });
     const addr = h('input', { id: 'eAddr', maxlength: 200, value: o.addr }), note = h('textarea', { id: 'eNote', rows: 2, maxlength: 300 }, o.note);
     const addrField = h('div', { class: 'field' }, h('label', { for: 'eAddr' }, 'Adresse de livraison'), addr);
@@ -119,10 +119,10 @@
       const p = state.menu.products.find(x => x.id === e.target.value);
       e.target.value = '';
       if (!p) return;
-      if (items.has(p.id)) items.get(p.id).qty++; else items.set(p.id, { name: p.name, price: p.price, qty: 1 });
+      if (items.has(p.id)) items.get(p.id).qty++; else items.set(p.id, { name: p.name, price: p.price, qty: 1, place: p.place });
       draw();
-    } }, h('option', { value: '' }, 'Choisir un plat…'), Object.entries(CATEGORIES).map(([c, [label]]) =>
-      h('optgroup', { label }, state.menu.products.filter(p => p.category === c && p.available).map(p => h('option', { value: p.id }, `${p.name}, ${da(p.price)}`)))));
+    } }, h('option', { value: '' }, 'Choisir un plat…'), Object.entries(PLACES).flatMap(([k, pl]) => Object.entries(pl.cats).map(([c, [label]]) => [k, c, pl.name + ' : ' + label])).map(([k, c, label]) =>
+      h('optgroup', { label }, state.menu.products.filter(p => p.place === k && p.category === c && p.available).map(p => h('option', { value: p.id }, `${p.name}, ${da(p.price)}`)))));
     const step = (id, d) => () => {
       const i = items.get(id);
       i.qty = Math.min(50, i.qty + d);
@@ -139,7 +139,7 @@
     } }, 'Enregistrer');
     function draw() {
       list.replaceChildren(...[...items].map(([id, i]) => h('div', { class: 'edit-row' },
-        h('span', {}, i.name, h('br'), h('small', {}, da(i.price * i.qty))),
+        h('span', {}, i.name, h('br'), h('small', {}, PLACES[i.place].name + ', ' + da(i.price * i.qty))),
         h('div', { class: 'qty' },
           h('button', { type: 'button', class: 'btn', 'aria-label': 'Retirer un ' + i.name, onclick: step(id, -1) }, '−'), h('b', {}, String(i.qty)),
           h('button', { type: 'button', class: 'btn', 'aria-label': 'Ajouter un ' + i.name, onclick: step(id, 1) }, '+')))));
@@ -184,7 +184,8 @@
         o.missed_calls > 0 && o.status === 'nouveau' && h('span', { class: 'flag' }, `${o.missed_calls} appel${s(o.missed_calls)} sans réponse, dernier à ${hour(o.last_call_at)}`),
         o.bad_orders > 0 && h('span', { class: 'flag' }, `Attention : ${o.bad_orders} commande${s(o.bad_orders)} non confirmée${s(o.bad_orders)} auparavant avec ce numéro`)),
       o.note && h('p', { class: 'note' }, o.note),
-      o.items.map(i => h('div', { class: 'row' }, h('span', {}, h('b', {}, i.qty + ' × '), i.name), h('span', {}, da(i.unit_price * i.qty)))),
+      byPlace(o.items).map(([k, rows]) => h('div', { class: 'place place-' + k }, h('div', { class: 'place-name' }, icon(PLACES[k].icon), PLACES[k].name),
+        rows.map(i => h('div', { class: 'row' }, h('span', {}, h('b', {}, i.qty + ' × '), i.name), h('span', {}, da(i.unit_price * i.qty)))))),
       o.delivery_fee > 0 && h('div', { class: 'row' }, h('span', {}, 'Livraison'), h('span', {}, da(o.delivery_fee))),
       h('div', { class: 'row total' }, h('span', {}, 'Total'), h('b', {}, da(o.total))),
       h('div', { class: 'acts' }, actions(o)),
@@ -214,16 +215,50 @@
     btn.textContent = open ? 'Suspendre les commandes' : 'Rouvrir les commandes';
     btn.onclick = open ? suspendDialog : () => act(btn, 'admin_set_open', { p_open: true }, 'Commandes rouvertes');
   }
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let menuPlace = 'capri';
   function renderMenu() {
     if (!state) return;
-    $('menuList').replaceChildren(...Object.entries(CATEGORIES).flatMap(([c, [label]]) => [h('h3', {}, label),
-      ...state.menu.products.filter(p => p.category === c).map(p => h('div', { class: 'menu-row' + (p.available ? '' : ' off') },
+    const q = plain($('menuQ').value.trim()), found = state.menu.products.filter(p => p.place === menuPlace && plain(p.name).includes(q) && (!$('menuOff').checked || !p.available));
+    document.querySelectorAll('[data-place]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.place === menuPlace)));
+    const cats = Object.entries(PLACES[menuPlace].cats).filter(([c]) => found.some(p => p.category === c));
+    $('menuList').replaceChildren(...(cats.length ? [] : [h('p', { class: 'empty' }, 'Aucun produit ne correspond.')]), ...cats.flatMap(([c, [label]]) => [h('h3', {}, label),
+      ...found.filter(p => p.category === c).map(p => h('div', { class: 'menu-row' + (p.available ? '' : ' off') },
         h('span', {}, `${p.name}, ${da(p.price)}`),
         h('button', { type: 'button', class: 'btn', 'aria-label': (p.available ? 'Marquer épuisé : ' : 'Remettre en vente : ') + p.name,
           onclick: e => act(e.currentTarget, 'admin_set_available', { p_product: p.id, p_available: !p.available }) }, p.available ? 'Disponible' : 'Épuisé')))]));
     const blocked = state.role === 'responsable' ? state.blocked : [];
     $('blockedBox').replaceChildren(...(blocked.length ? [h('h3', {}, 'Numéros bloqués')] : []), ...blocked.map(t => h('div', { class: 'menu-row' },
       h('span', {}, telLisible(t)), h('button', { type: 'button', class: 'btn', onclick: e => blockPhone(e.currentTarget, t, false) }, 'Débloquer'))));
+  }
+
+  // ---------- Horaires ----------
+  const { JOURS, SEMAINE } = CapriHoraires;
+  function renderHours() {
+    if (!state) return;
+    const manager = state.role === 'responsable';
+    $('hoursList').replaceChildren(...SEMAINE.map(d => {
+      const t = state.menu.hours[d], day = JOURS[d], times = h('div', { class: 'times' },
+        h('input', { type: 'time', id: 'o' + d, 'aria-label': 'Ouverture ' + day, value: t?.[0] ?? '11:30', disabled: !manager }), h('span', {}, 'à'),
+        h('input', { type: 'time', id: 'c' + d, 'aria-label': 'Fermeture ' + day, value: t ? t[1].replace('24:00', '00:00') : '22:00', disabled: !manager }));
+      const off = h('span', { class: 'times closed' }, 'Fermé toute la journée');
+      const box = h('input', { type: 'checkbox', id: 'd' + d, checked: Boolean(t), disabled: !manager, onchange: () => sync() });
+      const sync = () => { times.hidden = !box.checked; off.hidden = box.checked; };
+      sync();
+      return h('div', { class: 'day' }, h('label', { class: 'check', for: 'd' + d }, box, day[0].toUpperCase() + day.slice(1)), times, off);
+    }));
+    $('hoursSave').hidden = !manager; $('hoursErr').textContent = manager ? '' : 'Seul le responsable peut changer les horaires.';
+  }
+  async function saveHours(e) {
+    e.preventDefault();
+    const hours = {}; $('hoursErr').textContent = '';
+    for (const d of SEMAINE) {
+      if (!$('d' + d).checked) continue;
+      const o = $('o' + d).value, c = $('c' + d).value === '00:00' ? '24:00' : $('c' + d).value;
+      if (!o || !c || o >= c) { $('hoursErr').textContent = `Vérifiez ${JOURS[d]} : la fermeture doit être après l'ouverture, et avant minuit.`; $('c' + d).focus(); return; }
+      hours[d] = [o, c];
+    }
+    if (await act($('hoursSave'), 'admin_set_hours', { p_hours: hours }, 'Horaires enregistrés')) renderHours();
   }
 
   let histRun = 0;
@@ -248,10 +283,11 @@
   }
   function show(v) {
     view = v;
-    for (const id of ['live', 'history', 'menu']) $(id).hidden = id !== v;
+    for (const id of ['live', 'history', 'menu', 'hours']) $(id).hidden = id !== v;
     document.querySelectorAll('nav button').forEach(b => b.dataset.view === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     if (v === 'history') loadHistory();
     if (v === 'menu') renderMenu();
+    if (v === 'hours') renderHours();
   }
 
   // ---------- Session ----------
@@ -287,6 +323,9 @@
   document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
   $('filters').addEventListener('submit', e => e.preventDefault());
   $('from').addEventListener('change', loadHistory); $('to').addEventListener('change', loadHistory);
+  $('menuQ').addEventListener('input', renderMenu); $('menuOff').addEventListener('change', renderMenu);
+  document.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => { menuPlace = b.dataset.place; renderMenu(); }));
+  $('hoursForm').addEventListener('submit', saveHours);
   $('fStatus').addEventListener('change', renderHistory); $('q').addEventListener('input', renderHistory);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && running) { keepAwake(); refresh(); } });
   addEventListener('offline', () => { if (running) $('net').hidden = false; });

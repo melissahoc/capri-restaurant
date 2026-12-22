@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--terra:#a0522d;--cream:#f5efe6;--muted:#9a8f7e;--glace:#b8e0f7}
+:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--terra:#a0522d;--cream:#f5efe6;--muted:#9a8f7e;--glace:#f29bbd}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,8,5,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.15)}
@@ -59,6 +59,19 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .order-section{padding:40px 60px 80px}
 .order-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
 
+.places{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.place-btn{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;text-align:left;padding:18px 20px;background:var(--noir2);border:1px solid rgba(201,168,76,.25);color:var(--cream);font-family:'Jost',sans-serif;cursor:pointer;min-width:0}
+.place-btn i{grid-row:span 2;font-size:1.4rem;color:var(--or)}
+.place-btn strong{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:500;line-height:1.05}
+.place-btn span{font-size:.95rem;color:#b3a893}
+.place-btn.place-amarenas{border-color:rgba(242,155,189,.3)}
+.place-btn.place-amarenas i{color:var(--glace)}
+.place-btn[aria-pressed=true]{background:var(--or);border-color:var(--or)}
+.place-btn.place-amarenas[aria-pressed=true]{background:var(--glace);border-color:var(--glace)}
+.place-btn[aria-pressed=true],.place-btn[aria-pressed=true] i,.place-btn[aria-pressed=true] span{color:var(--noir)!important}
+[data-lieu=amarenas] .menu-nav-btn.active{color:var(--glace);border-bottom-color:var(--glace)}
+.cart-place{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--or);padding:14px 0 2px}
+.cart-place-amarenas{color:var(--glace)}
 .menu-nav{display:flex;gap:0;margin-bottom:36px;border-bottom:1px solid rgba(201,168,76,.12);flex-wrap:wrap}
 .menu-nav-btn{padding:12px 20px;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .3s;background:transparent;border-top:none;border-left:none;border-right:none;font-family:'Jost',sans-serif}
 .menu-nav-btn.active{color:var(--or);border-bottom-color:var(--or)}
@@ -66,8 +79,8 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .items-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .item-card{background:var(--noir2);border:1px solid rgba(201,168,76,.1);padding:12px 14px;display:flex;flex-direction:row;align-items:flex-start;gap:12px;transition:border-color .3s}
 .item-card:hover{border-color:rgba(201,168,76,.3)}
-.item-card.glace-card{border-color:rgba(184,224,247,.1)}
-.item-card.glace-card:hover{border-color:rgba(184,224,247,.3)}
+.item-card.glace-card{border-color:rgba(242,155,189,.1)}
+.item-card.glace-card:hover{border-color:rgba(242,155,189,.3)}
 .item-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400}
 .item-desc{font-size:.74rem;color:var(--muted);line-height:1.6;flex:1}
 .item-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
@@ -79,10 +92,10 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 @keyframes addPulse{0%{box-shadow:0 0 0 0 rgba(201,168,76,0)}30%{box-shadow:0 0 0 6px rgba(201,168,76,.22);border-color:rgba(201,168,76,.55)}100%{box-shadow:0 0 0 0 rgba(201,168,76,0);border-color:rgba(201,168,76,.1)}}
 .item-card.adding{animation:addPulse .6s ease-out}
 .btn-add-glace{background:var(--glace)!important}
-.btn-add-glace:hover{background:#d6eef9!important}
+.btn-add-glace:hover{background:#f8c3d8!important}
 .item-img{width:72px;height:72px;object-fit:cover;flex-shrink:0;border-radius:2px}
 .item-img-icon{display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.14);color:var(--or);font-size:1.35rem}
-.glace-card .item-img-icon{background:rgba(184,224,247,.06);border-color:rgba(184,224,247,.16);color:var(--glace)}
+.glace-card .item-img-icon{background:rgba(242,155,189,.06);border-color:rgba(242,155,189,.16);color:var(--glace)}
 .item-off{opacity:.5}
 .items-loading{color:var(--muted);padding:24px 0}
 .closed-banner{margin:14px 60px 0;padding:14px 24px;border:1px solid rgba(224,154,48,.45);background:rgba(224,154,48,.1);font-size:.95rem;line-height:1.5}
@@ -95,6 +108,7 @@ button.delivery-opt{background:none;color:inherit;font-family:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--or-light);outline-offset:2px}
+@media(max-width:520px){.place-btn{padding:14px;column-gap:10px}.place-btn strong{font-size:1.45rem}.place-btn i{font-size:1.1rem}}
 @media(max-width:1024px){.cart-bar{display:flex}.cart-bar.off{display:none}.closed-banner{margin:14px 16px 0}.cart-panel{scroll-margin-top:90px}#customerForm input,#customerForm textarea{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .item-card-body{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -191,7 +205,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <a href="commande.html" class="nav-overlay-cta"><i class="fas fa-bag-shopping"></i> Commander en ligne</a>
   <div class="nav-overlay-info">
     <div><i class="fas fa-phone-alt"></i> 0773 19 12 33</div>
-    <div><i class="fas fa-clock"></i> Lun–Jeu, Sam–Dim : 11h30 – 22h00 · Vendredi fermé</div>
+    <div><i class="fas fa-clock"></i> <span data-horaires="ligne">Samedi au jeudi : 11h30 – 22h00 · Vendredi fermé</span></div>
     <div class="nav-overlay-socials">
       <a href="https://www.instagram.com/capri_restaurant_t.o/"><i class="fab fa-instagram"></i></a>
       <a href="https://www.facebook.com/p/Capri-Amarenas-glacier-61561924890480/"><i class="fab fa-facebook-f"></i></a>
@@ -239,6 +253,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 <section class="order-section">
   <div class="order-inner">
     <div>
+      <div class="places" id="places"></div>
       <div class="menu-nav" id="menuNav"></div>
       <div class="items-grid" id="items"><p class="items-loading">Chargement de la carte…</p></div>
     </div>
@@ -292,7 +307,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 
 <footer>
   <div class="footer-logo">CAPRI <span style="font-size:.8rem;color:var(--muted);font-weight:300">& Amarenas</span></div>
-  <div class="footer-copy">© 2024 Capri & Amarenas · Tizi Ouzou, Algérie</div>
+  <div class="footer-copy">© 2026 Capri & Amarenas · Tizi Ouzou, Algérie</div>
 </footer>
 
 <script>
@@ -307,6 +322,7 @@ function toggleNav(){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="js/config.js"></script>
+<script src="js/horaires.js"></script>
 <script src="js/commun.js"></script>
 <script src="js/commande.js"></script>
 </body>
