@@ -28,17 +28,17 @@
     return audio.resume().then(soundBar);
   }
   function soundBar() { $('soundBar').hidden = audio?.state === 'running'; }
-  function ring() {
+  // Sonne toutes les 5 s, puis plus vite et plus longtemps si personne n'a réagi au bout d'une minute.
+  let lastRing = 0;
+  function ring(force) {
+    if (force !== true && Date.now() - lastRing < 4800) return;
+    lastRing = Date.now();
+    navigator.vibrate?.([400, 150, 400]);
     if (audio?.state !== 'running') return soundBar();
-    [0, .22, .44].forEach((d, i) => {
-      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + d;
-      o.frequency.value = [880, 1109, 1319][i]; o.connect(g).connect(audio.destination);
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .4);
-      o.start(t); o.stop(t + .42);
-    });
+    sonnerie(audio, waiting().some(o => Date.now() - new Date(o.created_at) > 60000));
   }
   const waiting = () => orders.filter(o => o.status === 'nouveau' && !o.missed_calls && !handled.has(o.id));
-  setInterval(() => { if (running && waiting().length) ring(); }, 7000);
+  setInterval(() => { if (running && waiting().length) ring(); }, 1000);
 
   // Garde l'écran de la tablette allumé quand le navigateur le permet.
   const keepAwake = () => navigator.wakeLock?.request('screen').catch(() => {});
@@ -340,7 +340,10 @@
     } finally { $('loginBtn').disabled = false; }
   });
   $('logout').addEventListener('click', () => leave());
-  $('soundBtn').addEventListener('click', () => unlock().then(ring));
+  const testRing = () => unlock().then(() => ring(true));
+  $('soundBtn').addEventListener('click', testRing); $('ringTest').addEventListener('click', testRing);
+  // Le navigateur coupe le son à chaque ouverture de la page : le premier appui, où que ce soit, le rétablit.
+  document.addEventListener('click', () => { if (running && audio?.state !== 'running') unlock().catch(() => {}); });
   document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
   $('filters').addEventListener('submit', e => e.preventDefault());
   $('from').addEventListener('change', loadHistory); $('to').addEventListener('change', loadHistory);

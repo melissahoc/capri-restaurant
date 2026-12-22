@@ -87,6 +87,7 @@ details .btn{margin-top:10px}
 .day .check{flex:1 1 130px}
 .times{display:flex;align-items:center;gap:10px}
 .times{min-width:0}
+.ring-test{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--muted)}
 .times input{width:118px;min-width:0;flex:0 1 118px;padding-left:8px;padding-right:8px}
 .times.closed{color:var(--muted)}
 .menu-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid rgba(201,168,76,.1)}
@@ -149,6 +150,7 @@ dialog .field{margin:14px 0}
     <section id="live" class="board">
       <div><h2>À appeler <b id="nNew"></b></h2><div class="list" id="listNew"></div></div>
       <div><h2>En cours <b id="nRun"></b></h2><div class="list" id="listRun"></div></div>
+      <p class="ring-test"><button type="button" class="btn" id="ringTest"><i class="fa-solid fa-bell" aria-hidden="true"></i>Tester la sonnerie</button> Montez aussi le volume de l'appareil.</p>
     </section>
     <section id="history" class="panel" hidden>
       <h2>Historique</h2>
@@ -189,6 +191,7 @@ dialog .field{margin:14px 0}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="js/config.js"></script>
 <script src="js/horaires.js"></script>
+<script src="js/sonnerie.js"></script>
 <script src="js/commun.js"></script>
 <script src="js/admin.js"></script>
 </body>
