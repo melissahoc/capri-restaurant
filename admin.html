@@ -2,297 +2,156 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin — Capri & Amarenas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Commandes — Capri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#9a8f7e;--white:#fff;--red:#e05555;--green:#2d9a60;--blue:#3b82f6;--warn:#e09a30}
+:root{--noir:#0a0805;--noir2:#15130c;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#b3a893;--line:rgba(201,168,76,.22);--red:#ff9c94;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--noir);color:var(--cream);font-family:'Jost',sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+body{background:var(--noir);color:var(--cream);font:400 1rem/1.45 'Jost',sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--or-light);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--noir);border:1px solid var(--line);padding:11px 12px}
+label{display:block;font-size:.95rem;color:var(--muted);margin-bottom:5px}
+.brand{font:500 1.5rem 'Cormorant Garamond',serif;letter-spacing:.12em;color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 14px;border:1px solid var(--line);background:none;color:var(--cream);text-decoration:none;font-weight:500;text-align:center}
+.btn:hover:not(:disabled){border-color:var(--or)}
+.btn.main{background:var(--or);border-color:var(--or);color:var(--noir);font-weight:600}
+.btn.main:hover:not(:disabled){background:var(--or-light)}
+.btn.danger{color:var(--red);border-color:rgba(255,156,148,.35)}
 
-/* ---- PASSWORD SCREEN ---- */
-.lock-screen{position:fixed;inset:0;background:var(--noir);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px}
-.lock-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
-.lock-box{background:var(--noir2);border:1px solid rgba(201,168,76,.18);padding:40px 48px;width:360px;max-width:94vw;display:flex;flex-direction:column;gap:18px}
-.lock-box h2{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;text-align:center;letter-spacing:.1em}
-.lock-box label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.lock-input{width:100%;background:var(--noir);border:1px solid rgba(201,168,76,.22);color:var(--cream);padding:12px 16px;font-family:'Jost',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s}
-.lock-input:focus{border-color:var(--or)}
-.lock-btn{width:100%;background:var(--or);color:var(--noir);border:none;padding:14px;font-family:'Jost',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .2s}
-.lock-btn:hover{background:var(--or-light)}
-.lock-err{color:var(--red);font-size:.8rem;text-align:center;min-height:18px}
+#login{max-width:380px;margin:0 auto;padding:14vh 20px 40px}
+#login h1{font:500 2.2rem/1.1 'Cormorant Garamond',serif;margin:6px 0 24px}
+#login form>div{margin-bottom:16px}
+#loginBtn{width:100%}
+.err{color:var(--red);min-height:1.5em;margin-bottom:8px}
 
-/* ---- ADMIN SHELL ---- */
-#adminShell{display:none}
-.admin-header{background:var(--noir2);border-bottom:1px solid rgba(201,168,76,.12);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px}
-.admin-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:.25em;text-transform:uppercase;color:var(--or)}
-.admin-logo span{font-size:.7rem;font-family:'Jost',sans-serif;color:var(--muted);letter-spacing:.05em;margin-left:10px;font-weight:300}
-.admin-actions{display:flex;gap:12px;align-items:center}
-.btn-sm{padding:8px 16px;font-size:.7rem;font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(201,168,76,.3);background:transparent;color:var(--muted);transition:all .2s}
-.btn-sm:hover{border-color:var(--or);color:var(--or)}
-.btn-logout{color:var(--red);border-color:rgba(224,85,85,.3)}
-.btn-logout:hover{border-color:var(--red);color:var(--red)}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--noir2)}
+nav{display:flex;gap:4px;margin-right:auto}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:11px 14px;color:var(--muted)}
+nav button[aria-current]{color:var(--or);border-color:var(--or)}
+.bar{padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.bar.alert{background:#6b1f18}
+.bar.warn{background:#4d3410}
 
-.admin-body{max-width:1100px;margin:0 auto;padding:40px 32px}
+main{padding:22px 24px 90px;max-width:1400px;margin:0 auto}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+h2{font:500 1.7rem/1.2 'Cormorant Garamond',serif;margin-bottom:12px}
+h2 b{color:var(--or);font-weight:600}
+.panel h3{color:var(--or);font-weight:600;margin:22px 0 4px}
+.list{display:grid;gap:14px}
+.empty{color:var(--muted);border:1px dashed var(--line);padding:26px 20px}
+.card{background:var(--noir2);border:1px solid var(--line);padding:18px;min-width:0}
+.card.fresh{border-color:var(--or);box-shadow:0 0 0 3px rgba(201,168,76,.2)}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.top .no{color:var(--or);font-weight:600}
+.top .name{font:600 1.45rem 'Cormorant Garamond',serif;overflow-wrap:anywhere}
+.top .ago{margin-left:auto;color:var(--muted)}
+.meta{margin:4px 0 10px;overflow-wrap:anywhere}
+.meta .soft{color:var(--muted)}
+.flag{display:block;color:var(--red);margin-top:4px}
+.note{border-left:3px solid var(--or);padding:6px 12px;background:rgba(201,168,76,.08);margin:10px 0;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-variant-numeric:tabular-nums}
+.row>:last-child{white-space:nowrap}
+.row b{color:var(--or);font-weight:600}
+.row.total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.acts .wide{grid-column:1/-1;min-height:54px;font-size:1.08rem}
+details{margin-top:12px;color:var(--muted)}
+summary{cursor:pointer;padding:4px 0}
+details .btn{margin-top:10px}
 
-/* Stats bar */
-.stats-bar{display:flex;gap:16px;margin-bottom:36px;flex-wrap:wrap}
-.stat-card{background:var(--noir2);border:1px solid rgba(201,168,76,.1);padding:16px 24px;flex:1;min-width:140px}
-.stat-card .stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--or);line-height:1}
-.stat-card .stat-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+.filters>div{flex:1 1 150px;max-width:280px}
+.sum{margin-bottom:18px;font-size:1.1rem}
+.sum b{color:var(--or)}
+.menu-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid rgba(201,168,76,.1)}
+.menu-row.off span{color:var(--muted);text-decoration:line-through}
+.menu-row .btn{min-width:130px}
 
-/* Filters */
-.filter-bar{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
-.filter-btn{padding:8px 18px;font-size:.7rem;font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(201,168,76,.18);background:transparent;color:var(--muted);transition:all .2s}
-.filter-btn.active,.filter-btn:hover{background:rgba(201,168,76,.08);border-color:var(--or);color:var(--or)}
+dialog{margin:auto;background:var(--noir2);color:var(--cream);border:1px solid var(--or);padding:24px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog .field{margin:14px 0}
+.stack{display:grid;gap:10px;margin-top:14px}
+.edit-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.qty{display:flex;align-items:center;gap:10px}
+.qty .btn{min-width:46px;padding:0}
+.dlg-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--cream);color:var(--noir);padding:13px 20px;width:max-content;max-width:calc(100vw - 32px);z-index:10}
 
-/* Order cards */
-.orders-list{display:flex;flex-direction:column;gap:14px}
-.order-card{background:var(--noir2);border:1px solid rgba(201,168,76,.1);padding:0;overflow:hidden;transition:border-color .2s}
-.order-card.status-en-preparation{border-color:rgba(224,154,48,.35)}
-.order-card.status-livre{border-color:rgba(45,154,96,.25);opacity:.7}
-.order-card.status-annule{border-color:rgba(224,85,85,.2);opacity:.5}
-
-.order-header{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid rgba(201,168,76,.08);flex-wrap:wrap}
-.order-id{font-size:.65rem;letter-spacing:.1em;color:var(--muted);font-family:monospace}
-.order-date{font-size:.75rem;color:var(--muted)}
-.order-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--cream);flex:1}
-.order-mode-badge{padding:3px 10px;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.badge-livraison{background:rgba(59,130,246,.12);color:#93c5fd;border:1px solid rgba(59,130,246,.2)}
-.badge-emporter{background:rgba(45,154,96,.1);color:#6ee7b7;border:1px solid rgba(45,154,96,.2)}
-.status-badge{padding:4px 12px;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid}
-.sb-nouveau{background:rgba(59,130,246,.1);color:#93c5fd;border-color:rgba(59,130,246,.25)}
-.sb-en-preparation{background:rgba(224,154,48,.12);color:#fcd34d;border-color:rgba(224,154,48,.3)}
-.sb-livre{background:rgba(45,154,96,.1);color:#6ee7b7;border-color:rgba(45,154,96,.25)}
-.sb-annule{background:rgba(224,85,85,.1);color:#fca5a5;border-color:rgba(224,85,85,.2)}
-
-.order-body{padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start}
-.order-items{display:flex;flex-direction:column;gap:4px}
-.order-item-row{font-size:.8rem;color:var(--cream);display:flex;gap:8px}
-.order-item-row .item-name{flex:1;color:var(--muted)}
-.order-item-row .item-qty{color:var(--or);font-weight:600;min-width:28px}
-.order-item-row .item-sub{color:var(--cream);min-width:70px;text-align:right}
-.order-total-row{margin-top:10px;padding-top:10px;border-top:1px solid rgba(201,168,76,.1);font-size:.85rem;font-weight:600;display:flex;justify-content:space-between;color:var(--or)}
-.order-addr{margin-top:6px;font-size:.76rem;color:var(--muted)}
-.order-addr i{color:var(--or);margin-right:4px;font-size:.7rem}
-
-.order-actions{display:flex;flex-direction:column;gap:8px;min-width:160px}
-.action-btn{padding:10px 16px;font-size:.7rem;font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:none;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;width:100%}
-.btn-call{background:var(--or);color:var(--noir)}
-.btn-call:hover{background:var(--or-light)}
-.btn-wa{background:#25d366;color:#fff}
-.btn-wa:hover{background:#22bf5c}
-.btn-prep{background:rgba(224,154,48,.12);color:#fcd34d;border:1px solid rgba(224,154,48,.3)}
-.btn-prep:hover{background:rgba(224,154,48,.22)}
-.btn-done{background:rgba(45,154,96,.12);color:#6ee7b7;border:1px solid rgba(45,154,96,.3)}
-.btn-done:hover{background:rgba(45,154,96,.22)}
-.btn-cancel{background:rgba(224,85,85,.08);color:#fca5a5;border:1px solid rgba(224,85,85,.2)}
-.btn-cancel:hover{background:rgba(224,85,85,.16)}
-
-.empty-state{text-align:center;padding:80px 20px;color:var(--muted)}
-.empty-state i{font-size:2.5rem;color:rgba(201,168,76,.2);display:block;margin-bottom:16px}
-.empty-state h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.4rem;margin-bottom:8px;color:var(--or)}
-
-@media(max-width:680px){
-  .admin-header{padding:0 16px}
-  .admin-body{padding:24px 16px}
-  .order-body{grid-template-columns:1fr}
-  .order-actions{flex-direction:row;flex-wrap:wrap}
-  .action-btn{flex:1;min-width:120px}
+@media(max-width:820px){
+  .board{grid-template-columns:minmax(0,1fr)}
+  main{padding:18px 14px 90px}
+  header,.bar{padding-left:14px;padding-right:14px}
+  nav{order:3;width:100%;margin:0}
+  nav button{flex:1;padding:11px 4px}
+  #logout{margin-left:auto}
 }
 </style>
 </head>
 <body>
+<section id="login" hidden>
+  <div class="brand">CAPRI</div>
+  <h1>Commandes du restaurant</h1>
+  <form id="loginForm">
+    <div><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+    <div><label for="pwd">Mot de passe</label><input id="pwd" type="password" autocomplete="current-password" required></div>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn main" id="loginBtn">Se connecter</button>
+  </form>
+</section>
 
-<!-- PASSWORD SCREEN -->
-<div class="lock-screen" id="lockScreen">
-  <div class="lock-logo">CAPRI</div>
-  <div class="lock-box">
-    <h2>Accès réservé</h2>
-    <div>
-      <label>Mot de passe</label>
-      <input type="password" class="lock-input" id="lockPwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPwd()">
-    </div>
-    <div class="lock-err" id="lockErr"></div>
-    <button class="lock-btn" onclick="checkPwd()">Accéder au tableau de bord</button>
-  </div>
-</div>
-
-<!-- ADMIN SHELL -->
-<div id="adminShell">
-  <header class="admin-header">
-    <div class="admin-logo">CAPRI <span>Tableau de bord</span></div>
-    <div class="admin-actions">
-      <button class="btn-sm" onclick="clearOldOrders()"><i class="fas fa-trash-can"></i> Effacer livrés/annulés</button>
-      <button class="btn-sm btn-logout" onclick="logout()"><i class="fas fa-lock"></i> Déconnexion</button>
-    </div>
+<div id="app" hidden>
+  <header>
+    <div class="brand">CAPRI</div>
+    <nav aria-label="Sections">
+      <button type="button" data-view="live" aria-current="page">Commandes</button>
+      <button type="button" data-view="history">Historique</button>
+      <button type="button" data-view="menu">Carte</button>
+    </nav>
+    <button type="button" class="btn" id="openBtn" hidden></button>
+    <button type="button" class="btn" id="logout">Déconnexion</button>
   </header>
-
-  <main class="admin-body">
-    <div class="stats-bar" id="statsBar"></div>
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="setFilter('all',this)">Toutes</button>
-      <button class="filter-btn" onclick="setFilter('nouveau',this)">Nouvelles</button>
-      <button class="filter-btn" onclick="setFilter('en-preparation',this)">En préparation</button>
-      <button class="filter-btn" onclick="setFilter('livre',this)">Livrées</button>
-      <button class="filter-btn" onclick="setFilter('annule',this)">Annulées</button>
-    </div>
-    <div class="orders-list" id="ordersList"></div>
+  <div class="bar alert" id="net" role="alert" hidden>Connexion perdue : les nouvelles commandes n'arrivent plus. Vérifiez le réseau.</div>
+  <div class="bar warn" id="soundBar" hidden><span>Le son est coupé : vous n'entendrez pas les nouvelles commandes.</span><button type="button" class="btn main" id="soundBtn">Activer le son</button></div>
+  <div class="bar warn" id="closedBar" hidden>Les commandes en ligne sont suspendues : les clients ne peuvent plus commander.</div>
+  <main>
+    <section id="live" class="board">
+      <div><h2>À appeler <b id="nNew"></b></h2><div class="list" id="listNew"></div></div>
+      <div><h2>En cours <b id="nRun"></b></h2><div class="list" id="listRun"></div></div>
+    </section>
+    <section id="history" class="panel" hidden>
+      <h2>Historique</h2>
+      <form class="filters" id="filters">
+        <div><label for="from">Du</label><input type="date" id="from" required></div>
+        <div><label for="to">Au</label><input type="date" id="to" required></div>
+        <div><label for="fStatus">Statut</label><select id="fStatus"><option value="">Tous</option><option value="livree">Livrées ou récupérées</option><option value="annulee">Annulées</option><option value="cours">En cours</option></select></div>
+        <div><label for="q">Nom, téléphone ou numéro</label><input type="search" id="q" autocomplete="off"></div>
+      </form>
+      <p class="sum" id="sum"></p>
+      <div class="list" id="listHist"></div>
+    </section>
+    <section id="menu" class="panel" hidden>
+      <h2>Disponibilité des plats</h2>
+      <p>Un plat épuisé reste visible sur le site mais ne peut plus être commandé.</p>
+      <div id="menuList"></div>
+      <div id="blockedBox"></div>
+    </section>
   </main>
 </div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div id="toast" role="status" hidden></div>
 
-<script>
-const PWD='capri2024';
-let currentFilter='all';
-
-function checkPwd(){
-  const v=document.getElementById('lockPwd').value;
-  if(v===PWD){
-    sessionStorage.setItem('capri_admin','1');
-    document.getElementById('lockScreen').style.display='none';
-    document.getElementById('adminShell').style.display='block';
-    renderAll();
-  } else {
-    document.getElementById('lockErr').textContent='Mot de passe incorrect';
-    document.getElementById('lockPwd').value='';
-    document.getElementById('lockPwd').focus();
-  }
-}
-function logout(){
-  sessionStorage.removeItem('capri_admin');
-  location.reload();
-}
-
-// Auto-login if still in session
-if(sessionStorage.getItem('capri_admin')==='1'){
-  document.getElementById('lockScreen').style.display='none';
-  document.getElementById('adminShell').style.display='block';
-  setTimeout(renderAll,0);
-} else {
-  setTimeout(()=>document.getElementById('lockPwd').focus(),200);
-}
-
-function getOrders(){
-  try{return JSON.parse(localStorage.getItem('capri_orders')||'[]');}catch(e){return [];}
-}
-function saveOrders(orders){
-  localStorage.setItem('capri_orders',JSON.stringify(orders));
-}
-
-function setStatus(id,status){
-  const orders=getOrders();
-  const o=orders.find(x=>x.id===id);
-  if(o) o.status=status;
-  saveOrders(orders);
-  renderAll();
-}
-
-function setFilter(f,btn){
-  currentFilter=f;
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderOrders();
-}
-
-function renderAll(){
-  renderStats();
-  renderOrders();
-}
-
-function renderStats(){
-  const orders=getOrders();
-  const counts={total:orders.length,nouveau:0,'en-preparation':0,livre:0,annule:0,ca:0};
-  orders.forEach(o=>{
-    if(counts[o.status]!==undefined) counts[o.status]++;
-    if(o.status!=='annule') counts.ca+=o.total||0;
-  });
-  const bar=document.getElementById('statsBar');
-  bar.innerHTML=`
-    <div class="stat-card"><div class="stat-num">${counts.total}</div><div class="stat-label">Total commandes</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#93c5fd">${counts.nouveau}</div><div class="stat-label">Nouvelles</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#fcd34d">${counts['en-preparation']}</div><div class="stat-label">En préparation</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#6ee7b7">${counts.livre}</div><div class="stat-label">Livrées</div></div>
-    <div class="stat-card"><div class="stat-num">${counts.ca.toLocaleString()} DA</div><div class="stat-label">Chiffre d'affaires</div></div>
-  `;
-}
-
-function statusLabel(s){
-  const m={'nouveau':'Nouveau','en-preparation':'En préparation','livre':'Livré','annule':'Annulé'};
-  return m[s]||s;
-}
-function statusClass(s){return 'sb-'+s;}
-
-function buildWaLink(o){
-  const lines=['🍽️ COMMANDE Capri & Amarenas — Ref #'+String(o.id).slice(-4),''];
-  lines.push('👤 '+(o.prenom||'')+' '+(o.nom||'')+' — '+o.tel);
-  if(o.mode==='livraison') lines.push('📍 '+o.addr+' (+300 DA livraison)');
-  else lines.push('🛍️ À emporter');
-  lines.push('');
-  (o.items||[]).forEach(i=>lines.push('• '+i.name+' x'+i.qty+' — '+(i.price*i.qty).toLocaleString()+' DA'));
-  lines.push('');lines.push('Total : '+(o.total||0).toLocaleString()+' DA');
-  return 'https://wa.me/213773191233?text='+encodeURIComponent(lines.join('\n'));
-}
-
-function renderOrders(){
-  const all=getOrders();
-  const orders=currentFilter==='all'?all:all.filter(o=>o.status===currentFilter);
-  const list=document.getElementById('ordersList');
-  if(!orders.length){
-    list.innerHTML='<div class="empty-state"><i class="fas fa-receipt"></i><h3>Aucune commande</h3><p>Les commandes passées sur le site apparaîtront ici.</p></div>';
-    return;
-  }
-  list.innerHTML=orders.map(o=>{
-    const itemsHtml=(o.items||[]).map(i=>`
-      <div class="order-item-row">
-        <span class="item-qty">${i.qty}×</span>
-        <span class="item-name">${i.name}</span>
-        <span class="item-sub">${(i.price*i.qty).toLocaleString()} DA</span>
-      </div>`).join('');
-    const addrLine=o.mode==='livraison'&&o.addr?`<div class="order-addr"><i class="fas fa-location-dot"></i>${o.addr}</div>`:'';
-    const statusButtons=()=>{
-      const btns=[];
-      if(o.status==='nouveau') btns.push(`<button class="action-btn btn-prep" onclick="setStatus(${o.id},'en-preparation')"><i class="fas fa-fire-burner"></i> En préparation</button>`);
-      if(o.status==='en-preparation') btns.push(`<button class="action-btn btn-done" onclick="setStatus(${o.id},'livre')"><i class="fas fa-circle-check"></i> Marquer livré</button>`);
-      if(o.status!=='annule'&&o.status!=='livre') btns.push(`<button class="action-btn btn-cancel" onclick="if(confirm('Annuler cette commande ?'))setStatus(${o.id},'annule')"><i class="fas fa-xmark"></i> Annuler</button>`);
-      return btns.join('');
-    };
-    return `<div class="order-card status-${o.status}">
-      <div class="order-header">
-        <span class="order-id">#${String(o.id).slice(-6)}</span>
-        <span class="order-date"><i class="fas fa-clock" style="font-size:.65rem;margin-right:4px"></i>${o.date||''}</span>
-        <span class="order-name">${o.prenom||''} ${o.nom||''}</span>
-        <span class="order-mode-badge ${o.mode==='livraison'?'badge-livraison':'badge-emporter'}">${o.mode==='livraison'?'Livraison':'Emporter'}</span>
-        <span class="status-badge ${statusClass(o.status)}">${statusLabel(o.status)}</span>
-      </div>
-      <div class="order-body">
-        <div>
-          <div class="order-items">${itemsHtml}
-            <div class="order-total-row"><span>Total</span><span>${(o.total||0).toLocaleString()} DA</span></div>
-          </div>
-          ${addrLine}
-        </div>
-        <div class="order-actions">
-          <a class="action-btn btn-call" href="tel:+213${o.tel.slice(1)}"><i class="fas fa-phone"></i> Appeler</a>
-          <a class="action-btn btn-wa" href="${buildWaLink(o)}" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-          ${statusButtons()}
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function clearOldOrders(){
-  if(!confirm('Supprimer toutes les commandes livrées et annulées ?')) return;
-  const orders=getOrders().filter(o=>o.status!=='livre'&&o.status!=='annule');
-  saveOrders(orders);
-  renderAll();
-}
-
-// Auto-refresh every 30 seconds
-setInterval(()=>{if(sessionStorage.getItem('capri_admin')==='1') renderAll();},30000);
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>

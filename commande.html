@@ -80,8 +80,23 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .item-card.adding{animation:addPulse .6s ease-out}
 .btn-add-glace{background:var(--glace)!important}
 .btn-add-glace:hover{background:#d6eef9!important}
-.item-panel{display:none}.item-panel.active{display:block}
 .item-img{width:72px;height:72px;object-fit:cover;flex-shrink:0;border-radius:2px}
+.item-img-icon{display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.14);color:var(--or);font-size:1.35rem}
+.glace-card .item-img-icon{background:rgba(184,224,247,.06);border-color:rgba(184,224,247,.16);color:var(--glace)}
+.item-off{opacity:.5}
+.items-loading{color:var(--muted);padding:24px 0}
+.closed-banner{margin:14px 60px 0;padding:14px 24px;border:1px solid rgba(224,154,48,.45);background:rgba(224,154,48,.1);font-size:.95rem;line-height:1.5}
+.confirm-notice a{color:var(--or);white-space:nowrap}
+.order-notice{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(224,154,48,.45);background:rgba(224,154,48,.1);font-size:.9rem;line-height:1.5;outline:none}
+.order-notice.error{border-color:rgba(255,110,110,.5);background:rgba(255,110,110,.1)}
+button.delivery-opt{background:none;color:inherit;font-family:inherit}
+.form-group textarea{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.18);color:var(--cream);padding:10px 12px;font-family:'Jost',sans-serif;font-size:.84rem;width:100%;resize:vertical}
+.cart-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:900;display:none;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--or);color:var(--noir);border:0;font-family:'Jost',sans-serif;font-size:1rem;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.6)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--or-light);outline-offset:2px}
+@media(max-width:1024px){.cart-bar{display:flex}.cart-bar.off{display:none}.closed-banner{margin:14px 16px 0}.cart-panel{scroll-margin-top:90px}#customerForm input,#customerForm textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .item-card-body{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
 
 .cart-panel{background:var(--noir2);border:1px solid rgba(201,168,76,.12);padding:28px;position:sticky;top:100px}
@@ -136,19 +151,13 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .addr-group input:focus{border-color:rgba(201,168,76,.5)}
 .field-error{font-size:.7rem;color:rgba(255,100,100,.85);display:block;margin-top:4px}
 
-.success-overlay{position:fixed;inset:0;background:rgba(10,8,5,.92);z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
-.success-overlay.show{display:flex}
-.success-box{max-width:460px;padding:60px 40px}
-.success-box h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--or);margin-bottom:16px}
-.success-box p{font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:32px}
-.btn-back{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,168,76,.4);color:var(--or);text-decoration:none;padding:13px 28px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;transition:all .3s}
-.btn-back:hover{background:var(--or);color:var(--noir)}
 
 footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,168,76,.1);display:flex;justify-content:space-between;align-items:center}
 .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--or);letter-spacing:.15em}
 .footer-copy{font-size:.72rem;color:var(--muted)}
 @media(max-width:1024px){.order-inner{grid-template-columns:1fr;gap:30px}.cart-panel{position:static}.order-section{padding:30px}.confirm-notice{margin:0 30px}}
-@media(max-width:768px){.navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}.order-section{padding:24px 16px}.items-grid{grid-template-columns:1fr}.confirm-notice{margin:0 16px}.form-row{grid-template-columns:1fr}footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center}}
+@media(max-width:768px){.navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}.order-section{padding:24px 16px}.items-grid{grid-template-columns:1fr}.confirm-notice{margin:0 16px}.form-row{grid-template-columns:1fr}footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center}
+  .process-banner{padding:22px 12px}.process-steps{align-items:flex-start;gap:4px}.process-step{min-width:0}.process-arrow{display:none}.step-label{letter-spacing:.03em}}
 </style>
 </head>
 <body>
@@ -211,167 +220,36 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
     <i class="fas fa-chevron-right process-arrow"></i>
     <div class="process-step" id="step3">
       <div class="step-num">3</div>
-      <div class="step-label">On vous<br>rappelle</div>
+      <div class="step-label">On vous<br>appelle</div>
     </div>
     <i class="fas fa-chevron-right process-arrow"></i>
     <div class="process-step" id="step4">
       <div class="step-num">4</div>
-      <div class="step-label">Préparation<br>& livraison</div>
+      <div class="step-label">Préparation<br>&amp; livraison</div>
     </div>
   </div>
 </div>
 
 <div class="confirm-notice">
-  <i class="fa-solid fa-phone"></i>
-  <span>Toute commande est <strong>confirmée par téléphone</strong> — nous vous rappelons dans les 10 minutes pour valider votre commande avant préparation.</span>
+  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+  <span>Envoyez votre demande : le restaurant <strong>vous appelle pour confirmer</strong> avant de préparer. Paiement à la livraison ou au retrait. <a id="lastOrder" href="suivi.html" hidden>Suivre ma dernière commande</a></span>
 </div>
+<p class="closed-banner" id="closedBanner" role="status" hidden></p>
 
 <section class="order-section">
   <div class="order-inner">
     <div>
-      <div class="menu-nav">
-        <button class="menu-nav-btn active" onclick="showCat('entrees',this)">Entrées</button>
-        <button class="menu-nav-btn" onclick="showCat('pizzas',this)">Pizzas</button>
-        <button class="menu-nav-btn" onclick="showCat('pates',this)">Pâtes</button>
-        <button class="menu-nav-btn" onclick="showCat('plats',this)">Plats</button>
-        <button class="menu-nav-btn" onclick="showCat('grillades',this)">Grillades</button>
-        <button class="menu-nav-btn" onclick="showCat('desserts',this)">Desserts</button>
-        <button class="menu-nav-btn" onclick="showCat('glacier',this)">Glacier</button>
-        <button class="menu-nav-btn" onclick="showCat('boissons',this)">Boissons</button>
-      </div>
-
-      <!-- ENTRÉES -->
-      <div class="item-panel active" id="cat-entrees">
-        <div class="items-grid">
-          <div class="item-card"><div class="item-name">Salade de Riz au Thon</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Salade Riz au Thon',900,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Camembert Chaud aux Légumes Grillés</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Camembert Chaud',800,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Croquettes de Poulet Sauce Raïta</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Croquettes Poulet',900,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Salade Paysanne</div><div class="item-footer"><div class="item-price">850 DA</div><button class="btn-add" onclick="addToCart('Salade Paysanne',850,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Salade Fermière</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Salade Fermière',1000,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crêpe Panée aux Crevettes</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Crêpe aux Crevettes',1000,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Avocat aux Crevettes</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Avocat Crevettes',1200,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Gratin aux Crevettes</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Gratin Crevettes',1200,this)">+</button></div></div>
-        </div>
-      </div>
-
-      <!-- PIZZAS -->
-      <div class="item-panel" id="cat-pizzas">
-        <div class="items-grid">
-          <div class="item-card"><div class="item-name">Végétarienne</div><div class="item-desc">Sauce tomate, fromage, poivron, oignons, aubergine, maïs, champignons</div><div class="item-footer"><div class="item-price">850 DA</div><button class="btn-add" onclick="addToCart('Pizza Végétarienne',850,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">3 Fromages</div><div class="item-desc">Sauce tomate, Gruyère, fromage fondu, édam, mozzarella</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Pizza 3 Fromages',900,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Chicken</div><div class="item-desc">Sauce tomate, poulet, fromage, poivron, champignons</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pizza Chicken',1000,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Fermière</div><div class="item-desc">Sauce tomate, viande hachée, saucisse, fromage, poivron</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pizza Fermière',1000,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Nirvana</div><div class="item-desc">Sauce tomate, poulet, viande hachée, saucisse, fromage, champignons</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Pizza Nirvana',1200,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Saumon Fumé</div><div class="item-desc">Sauce blanche, saumon fumé, fromage</div><div class="item-footer"><div class="item-price">1 400 DA</div><button class="btn-add" onclick="addToCart('Pizza Saumon Fumé',1400,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Pizza Capri ✦</div><div class="item-desc">Sauce tomate, poulet, 3 fromages, poivron, champignons, viande hachée, saucisse, fruits de mer, crevettes</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Pizza Capri',1500,this)">+</button></div></div>
-        </div>
-      </div>
-
-      <!-- PÂTES -->
-      <div class="item-panel" id="cat-pates">
-        <div class="items-grid">
-          <div class="item-card"><div class="item-name">Pasta aux Trois Fromages</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Pasta 3 Fromages',900,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Pasta Poulet & Champignons Frais</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pasta Poulet Champignons',1000,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Tagliatelles aux Légumes, Sauce Soja</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Tagliatelles Légumes',1000,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Pasta au Saumon Fumé</div><div class="item-footer"><div class="item-price">1 400 DA</div><button class="btn-add" onclick="addToCart('Pasta Saumon Fumé',1400,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Lasagnes à la Bolognaise</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Lasagnes Bolognaise',1500,this)">+</button></div></div>
-        </div>
-      </div>
-
-      <!-- PLATS -->
-      <div class="item-panel" id="cat-plats">
-        <div class="items-grid">
-          <div class="item-card"><div class="item-name">Poulet Piccata</div><div class="item-desc">Au citron et câpres</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Poulet Piccata',1500,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Escalopes de Dinde Dame Blanche</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Dinde Dame Blanche',1500,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Suprême de Poulet 3 Fromages</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Suprême Poulet 3 Fromages',1500,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Poulet Frit, Sauce Camembert & Frites</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Poulet Frit Camembert',1500,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Butter Chicken & Riz Créole</div><div class="item-footer"><div class="item-price">1 600 DA</div><button class="btn-add" onclick="addToCart('Butter Chicken',1600,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Entrecôte Charcutière</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Entrecôte Charcutière',2200,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Émincé de Bœuf aux Légumes à l'Asiatique</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Émincé Bœuf Asiatique',2200,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Foie de Bœuf à la Vénitienne</div><div class="item-footer"><div class="item-price">2 100 DA</div><button class="btn-add" onclick="addToCart('Foie Bœuf Vénitienne',2100,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Tournedos de Bœuf, Sauce Échalote</div><div class="item-footer"><div class="item-price">2 500 DA</div><button class="btn-add" onclick="addToCart('Tournedos Bœuf',2500,this)">+</button></div></div>
-        </div>
-      </div>
-
-      <!-- GRILLADES -->
-      <div class="item-panel" id="cat-grillades">
-        <div class="items-grid">
-          <div class="item-card"><div class="item-name">Escalope de Dinde Grillée</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Escalope Dinde Grillée',1200,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Escalope de Poulet Grillée</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Escalope Poulet Grillée',1200,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Cuisse de Poulet Tandoori</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Cuisse Poulet Tandoori',1200,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Brochette Mixte</div><div class="item-footer"><div class="item-price">1 900 DA</div><button class="btn-add" onclick="addToCart('Brochette Mixte',1900,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Noisettes d'Agneau</div><div class="item-footer"><div class="item-price">2 000 DA</div><button class="btn-add" onclick="addToCart("Noisettes d'Agneau",2000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Foie de Bœuf Grillé</div><div class="item-footer"><div class="item-price">2 000 DA</div><button class="btn-add" onclick="addToCart('Foie Bœuf Grillé',2000,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Entrecôte Grillée</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Entrecôte Grillée',2200,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Filet de Bœuf Grillé</div><div class="item-footer"><div class="item-price">2 500 DA</div><button class="btn-add" onclick="addToCart('Filet Bœuf Grillé',2500,this)">+</button></div></div>
-        </div>
-      </div>
-
-      <!-- DESSERTS -->
-      <div class="item-panel" id="cat-desserts">
-        <div class="items-grid">
-          <div class="item-card"><div class="item-name">Fondant au Chocolat ✦</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Fondant Chocolat',450,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Tiramisu</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Tiramisu',450,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crème Renversée</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Crème Renversée',450,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crème Brûlée</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Crème Brûlée',450,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Mousse au Chocolat</div><div class="item-footer"><div class="item-price">350 DA</div><button class="btn-add" onclick="addToCart('Mousse Chocolat',350,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crêpes Nutella</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Crêpes Nutella',400,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crumble</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Crumble',500,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Gaufre au Nutella</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Gaufre Nutella',500,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crêpes Maison</div><div class="item-footer"><div class="item-price">600 DA</div><button class="btn-add" onclick="addToCart('Crêpes Maison',600,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Profiteroles</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Profiteroles',900,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crêpes Suzette</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Crêpes Suzette',800,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Tarte aux Pommes</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Tarte Pommes',800,this)">+</button></div></div>
-        </div>
-      </div>
-
-      <!-- GLACIER -->
-      <div class="item-panel" id="cat-glacier">
-        <div class="items-grid">
-          <div class="item-card glace-card"><div class="item-name">Glace Amarénas ✦</div><div class="item-footer"><div class="item-price item-price-glace">1 300 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Glace Amarénas',1300,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe GM Style</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe GM Style',800,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe GM</div><div class="item-footer"><div class="item-price item-price-glace">400 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe GM',400,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe Médium Style</div><div class="item-footer"><div class="item-price item-price-glace">700 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe Médium Style',700,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe Médium</div><div class="item-footer"><div class="item-price item-price-glace">300 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe Médium',300,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe PM Style</div><div class="item-footer"><div class="item-price item-price-glace">500 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe PM Style',500,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe PM</div><div class="item-footer"><div class="item-price item-price-glace">200 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe PM',200,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Banana Split</div><div class="item-footer"><div class="item-price item-price-glace">1 000 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Banana Split',1000,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Chocolat Liégeois</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Chocolat Liégeois',800,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Yaourt aux Fruits</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Yaourt aux Fruits',800,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Gaufre aux Fruits</div><div class="item-footer"><div class="item-price item-price-glace">600 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Gaufre aux Fruits',600,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Crêpe Maison (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">600 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Crêpe Maison Glacier',600,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Fondant au Chocolat (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">450 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Fondant Glacier',450,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Tiramisu (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">450 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Tiramisu Glacier',450,this)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Sorbet au Citron</div><div class="item-footer"><div class="item-price item-price-glace">500 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Sorbet Citron',500,this)">+</button></div></div>
-        </div>
-      </div>
-
-      <!-- BOISSONS -->
-      <div class="item-panel" id="cat-boissons">
-        <div class="items-grid">
-          <div class="item-card"><div class="item-name">Eau PM</div><div class="item-footer"><div class="item-price">60 DA</div><button class="btn-add" onclick="addToCart('Eau PM',60,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Eau GM</div><div class="item-footer"><div class="item-price">90 DA</div><button class="btn-add" onclick="addToCart('Eau GM',90,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Boisson Gazeuse PM</div><div class="item-footer"><div class="item-price">150 DA</div><button class="btn-add" onclick="addToCart('Boisson Gazeuse PM',150,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Boisson Gazeuse GM</div><div class="item-footer"><div class="item-price">250 DA</div><button class="btn-add" onclick="addToCart('Boisson Gazeuse GM',250,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Jus PM</div><div class="item-footer"><div class="item-price">150 DA</div><button class="btn-add" onclick="addToCart('Jus PM',150,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Jus GM</div><div class="item-footer"><div class="item-price">250 DA</div><button class="btn-add" onclick="addToCart('Jus GM',250,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Jus Pressé</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Jus Pressé',400,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Mojito</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Mojito',400,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Jus Cocktail Maison</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Jus Cocktail Maison',400,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Canette Soda</div><div class="item-footer"><div class="item-price">150 / 250 DA</div><button class="btn-add" onclick="addToCart('Canette Soda',150,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Canette Importation</div><div class="item-footer"><div class="item-price">600 DA</div><button class="btn-add" onclick="addToCart('Canette Importation',600,this)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Kibana</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Kibana',500,this)">+</button></div></div>
-        </div>
-      </div>
+      <div class="menu-nav" id="menuNav"></div>
+      <div class="items-grid" id="items"><p class="items-loading">Chargement de la carte…</p></div>
     </div>
 
     <!-- CART -->
-    <div class="cart-panel">
+    <div class="cart-panel" id="cartPanel">
       <h3>Ma commande</h3>
       <p>Confirmée par téléphone avant préparation</p>
       <div class="delivery-opts">
-        <div class="delivery-opt selected" onclick="selectDel(this,'livraison',300)"><i class="fas fa-motorcycle"></i>Livraison<br><small>300 DA</small></div>
-        <div class="delivery-opt" onclick="selectDel(this,'emporter',0)"><i class="fas fa-shopping-bag"></i>Emporter<br><small>Gratuit</small></div>
+        <button type="button" class="delivery-opt" data-mode="livraison"><i class="fas fa-motorcycle" aria-hidden="true"></i>Livraison<br><small id="feeOption">300 DA</small></button>
+        <button type="button" class="delivery-opt" data-mode="emporter"><i class="fas fa-shopping-bag" aria-hidden="true"></i>Emporter<br><small>Gratuit</small></button>
       </div>
       <div class="cart-items" id="cartItems">
         <div class="cart-empty" id="cartEmpty"><i class="fas fa-utensils"></i>Votre panier est vide</div>
@@ -381,43 +259,36 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
         <div class="cart-row"><span id="delLabel">Livraison</span><span id="delVal">300 DA</span></div>
         <div class="cart-row total"><span>Total</span><span id="totalVal">0 DA</span></div>
       </div>
-      <!-- CUSTOMER INFO FORM (shown when cart has items) -->
-      <div class="customer-form" id="customerForm">
-        <div class="customer-form-title"><i class="fas fa-user" style="color:var(--or)"></i> Vos coordonnées</div>
+      <form class="customer-form" id="customerForm" novalidate>
+        <div class="customer-form-title"><i class="fas fa-user" style="color:var(--or)" aria-hidden="true"></i> Vos coordonnées</div>
         <div class="form-group">
-          <label>Prénom <span class="req">*</span></label>
-          <input type="text" id="clientPrenom" placeholder="Votre prénom">
+          <label for="clientPrenom">Prénom <span class="req">*</span></label>
+          <input type="text" id="clientPrenom" autocomplete="given-name" maxlength="60" placeholder="Votre prénom">
         </div>
         <div class="form-group">
-          <label>Nom</label>
-          <input type="text" id="clientNom" placeholder="Votre nom">
+          <label for="clientNom">Nom</label>
+          <input type="text" id="clientNom" autocomplete="family-name" maxlength="60" placeholder="Votre nom">
         </div>
         <div class="form-group">
-          <label>Téléphone <span class="req">*</span></label>
-          <input type="tel" id="clientTel" placeholder="05 XX XX XX XX">
+          <label for="clientTel">Téléphone <span class="req">*</span></label>
+          <input type="tel" id="clientTel" autocomplete="tel" placeholder="05 XX XX XX XX">
         </div>
         <div class="addr-group" id="addrGroup">
-          <label>Adresse de livraison <span class="req">*</span></label>
-          <input type="text" id="clientAddr" placeholder="Rue, quartier, Tizi Ouzou">
+          <label for="clientAddr">Adresse de livraison <span class="req">*</span></label>
+          <input type="text" id="clientAddr" autocomplete="street-address" maxlength="200" placeholder="Rue, quartier, Tizi Ouzou">
         </div>
-      </div>
-
-      <button class="btn-order" id="orderBtn" disabled onclick="placeOrder()">Envoyer ma commande</button>
+        <div class="form-group">
+          <label for="clientNote">Instructions, allergies</label>
+          <textarea id="clientNote" rows="2" maxlength="300" placeholder="Sans oignon, étage, code…"></textarea>
+        </div>
+      </form>
+      <p class="order-notice" id="orderNotice" role="alert" tabindex="-1" hidden></p>
+      <button class="btn-order" id="orderBtn" type="submit" form="customerForm" disabled>Envoyer ma demande</button>
     </div>
   </div>
 </section>
-
-<!-- SUCCESS -->
-<div class="success-overlay" id="successOverlay">
-  <div class="success-box">
-    <div style="font-size:2.4rem;margin-bottom:24px;color:var(--or)"><i class="fas fa-circle-check"></i></div>
-    <h2>Commande reçue !</h2>
-    <p>Merci <strong id="successName" style="color:var(--or)"></strong> ! Votre commande a bien été enregistrée.<br><br>
-    Nous vous appelons au <strong id="successTel" style="color:var(--or)"></strong> dans les <strong style="color:var(--or)">10 minutes</strong> pour confirmer votre commande avant de commencer la préparation.</p>
-    <a id="waBtn" href="#" target="_blank" class="btn-back" style="background:#25d366;border-color:#25d366;margin-bottom:10px"><i class="fab fa-whatsapp"></i> Confirmer via WhatsApp</a>
-    <a href="index.html" class="btn-back" style="background:transparent;border:1px solid rgba(201,168,76,.3)"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
-  </div>
-</div>
+<button type="button" class="cart-bar" id="cartBar" hidden><span id="cartBarText"></span><strong id="cartBarTotal"></strong></button>
+<div class="sr-only" id="cartLive" aria-live="polite"></div>
 
 <footer>
   <div class="footer-logo">CAPRI <span style="font-size:.8rem;color:var(--muted);font-weight:300">& Amarenas</span></div>
@@ -433,234 +304,10 @@ function toggleNav(){
   document.body.style.overflow=isOpen?'hidden':'';
   document.documentElement.style.overflow=isOpen?'hidden':'';
 }
-function showCat(id,btn){
-  document.querySelectorAll('.item-panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.menu-nav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('cat-'+id).classList.add('active');
-  btn.classList.add('active');
-}
-let cart={};let delFee=300;let delMode='livraison';
-function addToCart(name,price,btn){
-  if(!cart[name])cart[name]={price,qty:0};
-  cart[name].qty++;
-  if(btn){
-    const card=btn.closest('.item-card');
-    card.classList.remove('adding');void card.offsetWidth;card.classList.add('adding');
-    btn.textContent='✓';btn.classList.add('done');
-    setTimeout(()=>{btn.textContent='+';btn.classList.remove('done');},700);
-  }
-  renderCart();
-}
-function changeQty(name,d){cart[name].qty+=d;if(cart[name].qty<=0)delete cart[name];renderCart();}
-function selectDel(el,mode,fee){
-  document.querySelectorAll('.delivery-opt').forEach(o=>o.classList.remove('selected'));
-  el.classList.add('selected');delFee=fee;delMode=mode;
-  document.getElementById('delLabel').textContent=mode==='livraison'?'Livraison':'Emporter';
-  document.getElementById('delVal').textContent=fee?fee+' DA':'Gratuit';
-  document.getElementById('addrGroup').classList.toggle('show',mode==='livraison');
-  renderCart();
-}
-function setStep(n){
-  for(let i=1;i<=4;i++) document.getElementById('step'+i).classList.toggle('active',i<=n);
-}
-function renderCart(){
-  const items=Object.entries(cart);
-  const container=document.getElementById('cartItems');
-  const summary=document.getElementById('cartSummary');
-  const btn=document.getElementById('orderBtn');
-  const form=document.getElementById('customerForm');
-  if(!items.length){
-    container.innerHTML='<div class="cart-empty"><i class="fas fa-utensils"></i>Votre panier est vide</div>';
-    summary.style.display='none';btn.disabled=true;
-    form.classList.remove('visible');
-    setStep(1);
-    return;
-  }
-  container.innerHTML=items.map(([name,{price,qty}])=>{const enc=encodeURIComponent(name);return`<div class="cart-item"><span class="cart-item-name">${name}</span><div class="cart-item-qty"><button class="qty-btn" onclick="changeQty(decodeURIComponent('${enc}'),-1)">−</button><span>${qty}</span><button class="qty-btn" onclick="changeQty(decodeURIComponent('${enc}'),1)">+</button></div><span class="cart-item-price">${(price*qty).toLocaleString()} DA</span></div>`}).join('');
-  const sub=items.reduce((s,[,{price,qty}])=>s+price*qty,0);
-  document.getElementById('subtotalVal').textContent=sub.toLocaleString()+' DA';
-  document.getElementById('totalVal').textContent=(sub+delFee).toLocaleString()+' DA';
-  summary.style.display='block';btn.disabled=false;
-  form.classList.add('visible');
-  document.getElementById('addrGroup').classList.toggle('show',delMode==='livraison');
-  setStep(2);
-}
-// --- Field restrictors ---
-document.addEventListener('DOMContentLoaded',()=>{
-  const telInput=document.getElementById('clientTel');
-  if(telInput){
-    telInput.addEventListener('input',function(){
-      this.value=this.value.replace(/\D/g,'').slice(0,10);
-    });
-  }
-  const prenomInput=document.getElementById('clientPrenom');
-  if(prenomInput){
-    prenomInput.addEventListener('input',function(){
-      this.value=this.value.replace(/[^a-zA-ZÀ-ÿ\s\-']/g,'');
-    });
-  }
-  const nomInput=document.getElementById('clientNom');
-  if(nomInput){
-    nomInput.addEventListener('input',function(){
-      this.value=this.value.replace(/[^a-zA-ZÀ-ÿ\s\-']/g,'');
-    });
-  }
-});
-
-function placeOrder(){
-  const prenom=document.getElementById('clientPrenom').value.trim();
-  const nom=(document.getElementById('clientNom')||{value:''}).value.trim();
-  const tel=document.getElementById('clientTel').value.replace(/\s/g,'');
-  const addr=document.getElementById('clientAddr').value.trim();
-  clearErrors();let ok=true;
-  if(prenom.length<2){showError('clientPrenom','Prénom requis (min 2 lettres)');ok=false;}
-  if(!tel){showError('clientTel','Votre numéro est requis pour confirmer la commande');ok=false;}
-  else if(!/^0[5-7]\d{8}$/.test(tel)){showError('clientTel','Numéro invalide — 10 chiffres : ex 0770 00 00 00');ok=false;}
-  if(delMode==='livraison'&&addr.length<5){showError('clientAddr','Adresse trop courte — précisez votre rue et quartier');ok=false;}
-  if(!ok) return;
-  saveOrder(prenom,nom,tel,addr);
-  setStep(3);
-  document.getElementById('successName').textContent=prenom;
-  document.getElementById('successTel').textContent=tel.replace(/(\d{4})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4');
-  buildWhatsApp(prenom,tel,addr);
-  document.getElementById('successOverlay').classList.add('show');
-}
-function saveOrder(prenom,nom,tel,addr){
-  try{
-    const orders=JSON.parse(localStorage.getItem('capri_orders')||'[]');
-    orders.unshift({
-      id:Date.now(),
-      date:new Date().toLocaleString('fr-DZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),
-      prenom,nom,tel,addr,mode:delMode,
-      items:Object.entries(cart).map(([name,{price,qty}])=>({name,price,qty})),
-      total:Object.values(cart).reduce((s,{price,qty})=>s+price*qty,0)+delFee,
-      status:'nouveau'
-    });
-    localStorage.setItem('capri_orders',JSON.stringify(orders));
-  }catch(e){}
-}
-function buildWhatsApp(prenom,tel,addr){
-  const lines=['🍽️ NOUVELLE COMMANDE — Capri & Amarenas',''];
-  lines.push('👤 '+prenom+' — '+tel);
-  if(delMode==='livraison') lines.push('📍 '+addr+' (Livraison +300 DA)');
-  else lines.push('🛍️ À emporter');
-  lines.push('');
-  Object.entries(cart).forEach(([name,{price,qty}])=>lines.push('• '+name+' x'+qty+' — '+(price*qty).toLocaleString()+' DA'));
-  const sub=Object.values(cart).reduce((s,{price,qty})=>s+price*qty,0);
-  lines.push('');lines.push('Total : '+(sub+delFee).toLocaleString()+' DA');
-  const wa=document.getElementById('waBtn');
-  if(wa) wa.href='https://wa.me/213773191233?text='+encodeURIComponent(lines.join('\n'));
-}
-function showError(id,msg){const el=document.getElementById(id);if(!el)return;el.style.borderColor='rgba(255,80,80,.5)';const e=document.createElement('span');e.className='field-error';e.textContent=msg;el.parentNode.appendChild(e);}
-function clearErrors(){document.querySelectorAll('.field-error').forEach(e=>e.remove());document.querySelectorAll('#customerForm input').forEach(i=>i.style.borderColor='');}
-(function initItemImages(){
-  const u=id=>'https://images.unsplash.com/'+id+'?w=144&h=144&fit=crop&auto=format';
-  const pools={
-    'entrees':[
-      u('photo-1512621776951-a57141f2eefd'),  // salade riz thon
-      u('photo-1486297678162-eb2a19b0a32d'),  // camembert chaud
-      u('photo-1562967914-608f82629710'),       // croquettes poulet
-      u('photo-1540420773420-3366772f4999'),  // salade paysanne
-      u('photo-1546069901-ba9599a7e63c'),       // salade fermière
-      u('photo-1565557623262-b51c2513a641'),  // crêpe crevettes
-      u('photo-1551248429-40975aa4de74'),       // avocat crevettes
-      u('photo-1559742811-822873691df8'),       // gratin crevettes
-    ],
-    'pizzas':[
-      u('photo-1565299624946-b28f40a0ae38'),  // végétarienne
-      u('photo-1513104890138-7c749659a591'),  // 3 fromages
-      u('photo-1571407970349-bc81e71e0edc'),  // chicken
-      u('photo-1574071318508-1cdbab80d002'),  // fermière
-      u('photo-1546069901-ba9599a7e63c'),       // nirvana
-      u('photo-1519708227418-c8fd9a32b7a2'),  // saumon fumé
-      u('photo-1476224203421-9ac39bcb3327'),  // capri
-    ],
-    'pates':[
-      u('photo-1548940740-204726a19be3'),       // pasta 3 fromages
-      u('photo-1551183053-bf91798d047c'),       // poulet champignons
-      'img/tagliatelle.jpg',                    // tagliatelles légumes
-      u('photo-1476224203421-9ac39bcb3327'),  // pasta saumon
-      u('photo-1467003909585-2f8a72700288'),  // lasagnes bolognaise
-    ],
-    'plats':[
-      u('photo-1532550907401-a500c9a57435'),  // poulet piccata
-      u('photo-1467003909585-2f8a72700288'),  // dinde dame blanche
-      u('photo-1486297678162-eb2a19b0a32d'),  // suprême 3 fromages
-      u('photo-1562967914-608f82629710'),       // poulet frit frites
-      u('photo-1476224203421-9ac39bcb3327'),  // butter chicken riz
-      u('photo-1544025162-d76538b2a681'),       // entrecôte charcutière
-      u('photo-1529692236671-f1f6cf9683ba'),  // émincé bœuf légumes
-      'img/plat-grillades.jpg',               // foie bœuf
-      u('photo-1529070538774-1843cb3265df'),  // tournedos bœuf
-    ],
-    'grillades':[
-      u('photo-1467003909585-2f8a72700288'),  // escalope dinde
-      u('photo-1532550907401-a500c9a57435'),  // escalope poulet
-      u('photo-1529070538774-1843cb3265df'),  // cuisse tandoori
-      'img/plat-grillades.jpg',               // brochette mixte
-      u('photo-1529692236671-f1f6cf9683ba'),  // noisettes agneau
-      u('photo-1544025162-d76538b2a681'),       // foie bœuf grillé
-      u('photo-1546069901-ba9599a7e63c'),       // entrecôte grillée
-      u('photo-1476224203421-9ac39bcb3327'),  // filet bœuf
-    ],
-    'desserts':[
-      u('photo-1511381939415-e44eaf3b8604'),  // fondant chocolat
-      u('photo-1571877227200-a0d98ea607e9'),  // tiramisu
-      u('photo-1488477181946-6428a0291777'),  // crème renversée
-      u('photo-1470124182917-cc6e71b22ecc'),  // crème brûlée
-      u('photo-1563729784474-d77dbb933a9e'),  // mousse chocolat
-      u('photo-1519676867240-f03562e64548'),  // crêpes nutella
-      u('photo-1621955511432-4e37c2f44ffe'),  // crumble
-      u('photo-1562376552-0d160a2f238d'),       // gaufre nutella
-      u('photo-1546069901-ba9599a7e63c'),       // crêpes maison
-      u('photo-1476224203421-9ac39bcb3327'),  // profiteroles
-      u('photo-1467003909585-2f8a72700288'),  // crêpes suzette
-      u('photo-1540420773420-3366772f4999'),  // tarte aux pommes
-    ],
-    'glacier':[
-      u('photo-1551024709-8f23befc6f87'),       // glace amarénas
-      u('photo-1587314168485-3236d6710814'),  // coupe gm style
-      u('photo-1570197788417-0e82375c9371'),  // coupe gm
-      u('photo-1565688526099-04b5e77a965b'),  // coupe médium style
-      u('photo-1470124182917-cc6e71b22ecc'),  // coupe médium
-      u('photo-1495474472287-4d71bcdd2085'),  // coupe pm style
-      u('photo-1621955511432-4e37c2f44ffe'),  // coupe pm
-      u('photo-1488477181946-6428a0291777'),  // banana split
-      u('photo-1511381939415-e44eaf3b8604'),  // chocolat liégeois
-      u('photo-1512621776951-a57141f2eefd'),  // yaourt fruits
-      u('photo-1562376552-0d160a2f238d'),       // gaufre fruits
-      u('photo-1519676867240-f03562e64548'),  // crêpe maison
-      u('photo-1563729784474-d77dbb933a9e'),  // fondant choco
-      u('photo-1571877227200-a0d98ea607e9'),  // tiramisu
-      u('photo-1437418747212-8d9709afab22'),  // sorbet citron
-    ],
-    'boissons':[
-      u('photo-1548839140-29a749e1cf4d'),       // eau pm
-      u('photo-1559742811-822873691df8'),       // eau gm
-      u('photo-1571091718767-18b5b1457add'),  // boisson gazeuse pm
-      u('photo-1540420773420-3366772f4999'),  // boisson gazeuse gm
-      u('photo-1437418747212-8d9709afab22'),  // jus pm
-      u('photo-1512621776951-a57141f2eefd'),  // jus gm
-      u('photo-1486297678162-eb2a19b0a32d'),  // jus pressé
-      u('photo-1544145945-f90425340c7e'),       // mojito
-      u('photo-1495474472287-4d71bcdd2085'),  // jus cocktail maison
-      u('photo-1529692236671-f1f6cf9683ba'),  // canette soda
-      u('photo-1532550907401-a500c9a57435'),  // canette importation
-      u('photo-1529070538774-1843cb3265df'),  // kibana
-    ],
-  };
-  document.querySelectorAll('.item-panel').forEach(panel=>{
-    const id=panel.id.replace('cat-','');
-    const pool=pools[id];if(!pool)return;
-    panel.querySelectorAll('.item-card').forEach((card,i)=>{
-      const src=pool[i];if(!src)return;
-      const body=document.createElement('div');body.className='item-card-body';
-      while(card.firstChild)body.appendChild(card.firstChild);
-      const img=document.createElement('img');img.src=src;img.className='item-img';img.alt='';img.loading='lazy';
-      card.appendChild(img);card.appendChild(body);
-    });
-  });
-})();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/commande.js"></script>
 </body>
 </html>

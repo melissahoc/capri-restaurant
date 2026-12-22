@@ -61,7 +61,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);min
 .policy-box{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.12);padding:20px;font-size:.78rem;color:var(--muted);line-height:1.75}
 .policy-box strong{color:var(--cream);display:block;margin-bottom:6px}
 
-.success-overlay{position:fixed;inset:0;background:rgba(10,8,5,.92);z-index:9999;display:none;align-items:center;justify-content:center;text-align:center}
+.success-overlay{position:fixed;inset:0;background:rgba(10,8,5,.98);z-index:9999;display:none;align-items:center;justify-content:center;text-align:center}
 .success-overlay.show{display:flex}
 .success-box{max-width:460px;padding:60px 40px}
 .success-icon{font-size:3rem;margin-bottom:24px}
@@ -69,6 +69,12 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);min
 .success-box p{font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:32px}
 .btn-back{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,168,76,.4);color:var(--or);text-decoration:none;padding:13px 28px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;transition:all .3s}
 .btn-back:hover{background:var(--or);color:var(--noir)}
+.send-actions{display:flex;flex-direction:column;gap:10px}
+.send-actions .btn-back{justify-content:center;background:transparent;font-family:'Jost',sans-serif;cursor:pointer}
+.send-actions .btn-back:hover{background:var(--or)}
+.send-actions .btn-wa-send,.send-actions .btn-wa-send:hover{background:#25d366;border-color:#25d366;color:var(--noir);font-weight:600}
+.success-overlay{overflow-y:auto}
+.field-error{font-size:.78rem;color:#ff8f8f;display:block;margin-top:6px}
 
 footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,168,76,.1);display:flex;justify-content:space-between;align-items:center}
 .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--or);letter-spacing:.15em}
@@ -97,7 +103,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <div class="page-hero-content">
     <div class="page-hero-eyebrow">Réservation en ligne</div>
     <h1>Réservez votre <em>table</em></h1>
-    <p>Réservation confirmée en moins de 2 minutes</p>
+    <p>Envoyez votre demande par WhatsApp, le restaurant vous répond</p>
   </div>
 </div>
 
@@ -105,19 +111,19 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <div class="resa-inner">
     <div class="form-card">
       <h2>Votre réservation</h2>
-      <p>Remplissez le formulaire ci-dessous. Nous vous confirmons votre table par SMS dans l'heure.</p>
-      <form id="resaForm" onsubmit="submitResa(event)">
+      <p>Remplissez le formulaire : il prépare votre message WhatsApp. Votre table est réservée une fois que le restaurant vous a répondu.</p>
+      <form id="resaForm" onsubmit="submitResa(event)" novalidate>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" type="text" placeholder="Votre prénom" required></div>
-          <div class="form-group"><label class="form-label">Nom</label><input class="form-input" type="text" placeholder="Votre nom" required></div>
+          <div class="form-group"><label class="form-label" for="resaPrenom">Prénom</label><input id="resaPrenom" class="form-input" type="text" placeholder="Votre prénom" autocomplete="given-name" required></div>
+          <div class="form-group"><label class="form-label" for="resaNom">Nom</label><input id="resaNom" class="form-input" type="text" placeholder="Votre nom" autocomplete="family-name" required></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Téléphone</label><input class="form-input" type="tel" placeholder="+213 06X XXX XXX" required></div>
-          <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="votre@email.com"></div>
+          <div class="form-group"><label class="form-label" for="resaTel">Téléphone</label><input id="resaTel" class="form-input" type="tel" placeholder="06 XX XX XX XX" autocomplete="tel" required></div>
+          <div class="form-group"><label class="form-label" for="resaEmail">Email</label><input id="resaEmail" autocomplete="email" class="form-input" type="email" placeholder="votre@email.com"></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" id="resaDate" required></div>
-          <div class="form-group"><label class="form-label">Heure</label><select class="form-select" required><option value="">Choisir...</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></div>
+          <div class="form-group"><label class="form-label" for="resaDate">Date</label><input class="form-input" type="date" id="resaDate" required></div>
+          <div class="form-group"><label class="form-label" for="resaHeure">Heure</label><select class="form-select" id="resaHeure" required><option value="">Choisir...</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></div>
         </div>
         <div class="form-group">
           <label class="form-label">Nombre de couverts</label>
@@ -130,16 +136,16 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
           </div>
           <input type="hidden" id="guestsVal" value="1">
         </div>
-        <div class="form-group"><label class="form-label">Occasion spéciale</label><select class="form-select"><option value="">Aucune occasion particulière</option><option>Anniversaire</option><option>Demande en mariage</option><option>Repas d'affaires</option><option>Dîner romantique</option><option>Réunion de famille</option></select></div>
-        <div class="form-group"><label class="form-label">Message / Demande particulière</label><textarea class="form-textarea" placeholder="Allergies, préférences de placement, décoration spéciale..."></textarea></div>
-        <button type="submit" class="btn-resa"><i class="fas fa-calendar-check"></i> &nbsp;Confirmer ma réservation</button>
+        <div class="form-group"><label class="form-label" for="resaOccasion">Occasion spéciale</label><select class="form-select" id="resaOccasion"><option value="">Aucune occasion particulière</option><option>Anniversaire</option><option>Demande en mariage</option><option>Repas d'affaires</option><option>Dîner romantique</option><option>Réunion de famille</option></select></div>
+        <div class="form-group"><label class="form-label" for="resaMessage">Message / Demande particulière</label><textarea class="form-textarea" id="resaMessage" placeholder="Allergies, préférences de placement, décoration spéciale..."></textarea></div>
+        <button type="submit" class="btn-resa"><i class="fas fa-calendar-check"></i> &nbsp;Préparer ma demande</button>
       </form>
     </div>
     <div class="resa-info">
       <div class="info-block">
         <h3>Informations pratiques</h3>
         <ul>
-          <li>Confirmation par SMS sous 1h</li>
+          <li>Confirmation par le restaurant</li>
           <li>Table garantie 15 min après l'heure</li>
           <li>Annulation jusqu'à 2h avant</li>
           <li>Groupe de 10+ : nous appeler</li>
@@ -148,23 +154,27 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
       <div class="divider"></div>
       <div class="info-block">
         <h3>Horaires</h3>
-        <p>Lun–Jeu : 12h – 22h30<br>Ven : 12h – 23h30<br>Sam : 11h – 23h30<br>Dim : 11h – 22h00</p>
+        <p>Lun–Jeu, Sam–Dim : 11h30 – 22h00<br>Vendredi : fermé</p>
       </div>
       <div class="divider"></div>
       <div class="policy-box">
         <strong>Réservation pour groupe & événements</strong>
-        Pour privatiser la salle ou organiser un événement pour plus de 10 personnes, contactez-nous directement au <strong style="color:var(--or)">+213 (0) 26 XX XX XX</strong>
+        Pour privatiser la salle ou organiser un événement pour plus de 10 personnes, contactez-nous directement au <a href="tel:+213773191233" style="color:var(--or);white-space:nowrap">0773 19 12 33</a>
       </div>
     </div>
   </div>
 </section>
 
-<div class="success-overlay" id="successOverlay">
+<div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="sendTitle">
   <div class="success-box">
-    <div class="success-icon">🕯️</div>
-    <h2>Réservation confirmée !</h2>
-    <p>Merci pour votre réservation. Nous vous confirmons votre table par SMS dans l'heure. Nous avons hâte de vous accueillir chez Capri.</p>
-    <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    <div class="success-icon" style="color:var(--or)"><i class="fab fa-whatsapp" aria-hidden="true"></i></div>
+    <h2 id="sendTitle" tabindex="-1" style="outline:none">Dernière étape</h2>
+    <p id="sendText" aria-live="polite"></p>
+    <div class="send-actions">
+      <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn-back btn-wa-send"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span id="waLabel">Envoyer via WhatsApp</span></a>
+      <a href="tel:+213773191233" class="btn-back"><i class="fas fa-phone" aria-hidden="true"></i> Réserver par téléphone</a>
+      <button type="button" class="btn-back" onclick="closeSend()">Modifier ma demande</button>
+    </div>
   </div>
 </div>
 
@@ -176,8 +186,55 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 <script>
 function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
 function selectGuests(btn,val){document.querySelectorAll('.guest-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');document.getElementById('guestsVal').value=val}
-document.getElementById('resaDate').min=new Date().toISOString().split('T')[0];
-function submitResa(e){e.preventDefault();document.getElementById('successOverlay').classList.add('show')}
+const $=id=>document.getElementById(id);
+const now=new Date();
+const isoLocal=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('resaDate').min=isoLocal(now);
+function showError(id,msg){
+  const el=$(id),e=document.createElement('span');
+  e.className='field-error';e.id=id+'Err';e.textContent=msg;
+  el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',e.id);
+  el.parentNode.appendChild(e);
+}
+function clearErrors(){
+  document.querySelectorAll('.field-error').forEach(e=>e.remove());
+  document.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')});
+}
+function submitResa(e){
+  e.preventDefault();clearErrors();
+  const v=id=>$(id).value.trim();
+  const tel=v('resaTel').replace(/[\s.\-()]/g,'').replace(/^(\+|00)2130?/,'0');
+  const date=v('resaDate'),heure=v('resaHeure');
+  if(v('resaPrenom').length<2) showError('resaPrenom','Indiquez votre prénom');
+  if(v('resaNom').length<2) showError('resaNom','Indiquez votre nom');
+  if(!/^0[5-7]\d{8}$/.test(tel)) showError('resaTel','Numéro invalide : 10 chiffres, ex. 0770 00 00 00');
+  if(v('resaEmail')&&!$('resaEmail').checkValidity()) showError('resaEmail','Adresse email invalide');
+  const jour=date?new Date(date+'T12:00:00'):null;
+  if(!jour) showError('resaDate','Choisissez une date');
+  else if(date<isoLocal(new Date())) showError('resaDate','Cette date est déjà passée');
+  else if(jour.getDay()===5) showError('resaDate','Le restaurant est fermé le vendredi, choisissez un autre jour');
+  if(!heure) showError('resaHeure','Choisissez une heure');
+  else if(date&&new Date(date+'T'+heure)<new Date()&&date===isoLocal(new Date())) showError('resaHeure','Cette heure est déjà passée');
+  const first=document.querySelector('[aria-invalid]');
+  if(first){first.focus();return;}
+  const dateTxt=jour.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const lines=['📅 DEMANDE DE RÉSERVATION — Capri & Amarenas','',
+    '👤 '+v('resaPrenom')+' '+v('resaNom')+' — '+tel,
+    '🗓️ '+dateTxt+' à '+heure,'🍽️ Couverts : '+$('guestsVal').value];
+  if(v('resaEmail')) lines.push('✉️ '+v('resaEmail'));
+  if(v('resaOccasion')) lines.push('Occasion : '+v('resaOccasion'));
+  if(v('resaMessage')) lines.push('Message : '+v('resaMessage'));
+  $('waBtn').href='https://wa.me/213773191233?text='+encodeURIComponent(lines.join('\n'));
+  $('waLabel').textContent='Envoyer via WhatsApp';
+  $('sendText').innerHTML='<strong>Votre demande n\'est pas encore envoyée.</strong><br><br>Ouvrez WhatsApp puis appuyez sur <strong>Envoyer</strong> : le message est déjà rédigé. Votre table sera réservée quand le restaurant vous aura répondu.';
+  $('waBtn').onclick=()=>{
+    $('sendText').innerHTML='<strong>Avez-vous appuyé sur Envoyer dans WhatsApp ?</strong><br><br>Si oui, attendez la réponse du restaurant : elle confirme votre table. Sinon, rouvrez WhatsApp ou appelez le 0773 19 12 33.';
+    $('waLabel').textContent='Rouvrir WhatsApp';
+  };
+  $('successOverlay').classList.add('show');
+  $('sendTitle').focus();
+}
+function closeSend(){$('successOverlay').classList.remove('show');document.querySelector('.btn-resa').focus()}
 </script>
 </body>
 </html>

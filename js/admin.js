@@ -1,0 +1,302 @@
+(() => {
+  const { client, cfg, h, icon, da, telLisible, call, CATEGORIES } = Capri;
+  const $ = id => document.getElementById(id);
+  const dlg = $('dlg');
+  let state = null, orders = [], hist = null, view = 'live', timer, channel, live = false, running = false, loaded = false;
+  const handled = new Set(); // commandes déjà vues sur cet appareil : la sonnerie s'arrête
+
+  const STATUS = o => ({ nouveau: 'À appeler', en_preparation: 'En préparation', prete: 'Prête', en_livraison: 'En livraison',
+    livree: o.mode === 'livraison' ? 'Livrée' : 'Récupérée', annulee: 'Annulée' }[o.status]);
+  const REASONS = { pas_de_reponse: 'Le client ne répond pas', client_annule: 'Le client annule', fausse_commande: 'Fausse commande', autre: 'Autre motif' };
+  const hour = t => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Algiers' });
+  const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Algiers' }).format(new Date());
+  const ago = t => {
+    const m = Math.max(0, Math.floor((Date.now() - new Date(t)) / 60000));
+    return m < 1 ? 'à l\'instant' : m < 60 ? `il y a ${m} min` : `il y a ${Math.floor(m / 60)} h ${m % 60} min`;
+  };
+
+  let toastTimer;
+  function toast(msg) {
+    $('toast').textContent = msg; $('toast').hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, 6000);
+  }
+
+  // ---------- Sonnerie ----------
+  let audio;
+  function unlock() {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    return audio.resume().then(soundBar);
+  }
+  function soundBar() { $('soundBar').hidden = audio?.state === 'running'; }
+  function ring() {
+    if (audio?.state !== 'running') return soundBar();
+    [0, .22, .44].forEach((d, i) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + d;
+      o.frequency.value = [880, 1109, 1319][i]; o.connect(g).connect(audio.destination);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .4);
+      o.start(t); o.stop(t + .42);
+    });
+  }
+  const waiting = () => orders.filter(o => o.status === 'nouveau' && !o.missed_calls && !handled.has(o.id));
+  setInterval(() => { if (running && waiting().length) ring(); }, 7000);
+
+  // Garde l'écran de la tablette allumé quand le navigateur le permet.
+  const keepAwake = () => navigator.wakeLock?.request('screen').catch(() => {});
+
+  // ---------- Chargement ----------
+  let loading = null, again = false;
+  function refresh() {
+    if (loading) { again = true; return loading; }
+    return loading = load().finally(() => { loading = null; if (again) { again = false; refresh(); } });
+  }
+  async function load() {
+    clearTimeout(timer);
+    try {
+      const [s, r] = await Promise.all([call('admin_state'), call('admin_orders')]);
+      if (!running) return;
+      const known = new Set(orders.map(o => o.id));
+      const changed = JSON.stringify([s, r.orders]) !== JSON.stringify([state, orders]);
+      state = s; orders = r.orders; $('net').hidden = true;
+      if (changed || !loaded) { renderShell(); renderLive(); if (view === 'menu') renderMenu(); }
+      else renderAges();
+      if (waiting().some(o => !known.has(o.id))) ring();
+      loaded = true;
+    } catch (e) {
+      if (e.denied) return leave(e.message);
+      $('net').hidden = false;
+    }
+    if (running) timer = setTimeout(refresh, live && $('net').hidden ? 30000 : 5000);
+  }
+  function listen() {
+    channel = client.channel('commandes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => refresh())
+      .subscribe(s => { const was = live; live = s === 'SUBSCRIBED'; if (live && !was) refresh(); });
+  }
+
+  // ---------- Actions ----------
+  async function act(btn, fn, args, ok) {
+    if (btn) btn.disabled = true;
+    try { await call(fn, args); if (ok) toast(ok); return true; }
+    catch (e) { if (e.denied) leave(e.message); else toast(e.message); return false; }
+    finally { if (btn) btn.disabled = false; if (running) { await refresh(); if (view === 'history') loadHistory(); } }
+  }
+  const setStatus = (o, to) => e => act(e.currentTarget, 'admin_set_status', { p_id: o.id, p_from: o.status, p_to: to, p_reason: '' });
+  const callLink = (o, cls) => h('a', { class: 'btn ' + cls, href: 'tel:+213' + o.tel.slice(1),
+    onclick: () => { handled.add(o.id); setTimeout(renderLive); } }, icon('phone'), 'Appeler ' + telLisible(o.tel));
+  function waLink(o) {
+    const text = `Bonjour ${o.prenom}, ici le restaurant Capri. Nous avons bien reçu votre commande n° ${o.number} (${da(o.total)}). Pouvez-vous la confirmer ?`;
+    return h('a', { class: 'btn', target: '_blank', rel: 'noopener', href: `https://wa.me/213${o.tel.slice(1)}?text=${encodeURIComponent(text)}` },
+      h('i', { class: 'fab fa-whatsapp', 'aria-hidden': 'true' }), 'WhatsApp');
+  }
+
+  function openDialog(title, ...content) {
+    dlg.replaceChildren(h('h2', { id: 'dlgTitle' }, title), ...content);
+    if (!dlg.open) dlg.showModal();
+  }
+  const closeBtn = label => h('button', { type: 'button', class: 'btn', onclick: () => dlg.close() }, label);
+
+  function cancelDialog(o) {
+    const choose = reason => async e => {
+      const args = { p_id: o.id, p_from: o.status, p_to: 'annulee', p_reason: reason };
+      await act(e.currentTarget, 'admin_set_status', args, `Commande n° ${o.number} annulée`);
+      dlg.close();
+    };
+    openDialog(`Annuler la commande n° ${o.number} ?`, h('p', {}, 'Choisissez le motif. L\'annulation est définitive.'),
+      h('div', { class: 'stack' }, Object.entries(REASONS).map(([k, label]) => h('button', { type: 'button', class: 'btn danger', onclick: choose(k) }, label))),
+      h('div', { class: 'dlg-acts' }, closeBtn('Garder la commande')));
+  }
+
+  function editDialog(o) {
+    let mode = o.mode;
+    const items = new Map(o.items.map(i => [i.product_id, { name: i.name, price: i.unit_price, qty: i.qty }]));
+    const list = h('div'), total = h('div'), err = h('p', { class: 'err', role: 'alert' });
+    const addr = h('input', { id: 'eAddr', maxlength: 200, value: o.addr }), note = h('textarea', { id: 'eNote', rows: 2, maxlength: 300 }, o.note);
+    const addrField = h('div', { class: 'field' }, h('label', { for: 'eAddr' }, 'Adresse de livraison'), addr);
+    const modeSel = h('select', { id: 'eMode', onchange: e => { mode = e.target.value; draw(); } },
+      h('option', { value: 'livraison', selected: mode === 'livraison' }, 'Livraison'),
+      h('option', { value: 'emporter', selected: mode === 'emporter' }, 'À emporter'));
+    const addSel = h('select', { id: 'eAdd', onchange: e => {
+      const p = state.menu.products.find(x => x.id === e.target.value);
+      e.target.value = '';
+      if (!p) return;
+      if (items.has(p.id)) items.get(p.id).qty++; else items.set(p.id, { name: p.name, price: p.price, qty: 1 });
+      draw();
+    } }, h('option', { value: '' }, 'Choisir un plat…'), Object.entries(CATEGORIES).map(([c, [label]]) =>
+      h('optgroup', { label }, state.menu.products.filter(p => p.category === c && p.available).map(p => h('option', { value: p.id }, `${p.name}, ${da(p.price)}`)))));
+    const step = (id, d) => () => {
+      const i = items.get(id);
+      i.qty = Math.min(50, i.qty + d);
+      if (i.qty < 1) items.delete(id);
+      draw();
+    };
+    const save = h('button', { type: 'button', class: 'btn main', onclick: async () => {
+      save.disabled = true; err.textContent = '';
+      const p = { mode, addr: addr.value, note: note.value, items: [...items].map(([id, i]) => ({ id, qty: i.qty })) };
+      try {
+        await call('admin_edit_order', { p_id: o.id, p_from: o.status, p });
+        dlg.close(); toast(`Commande n° ${o.number} modifiée`); refresh();
+      } catch (e) { err.textContent = e.message; save.disabled = false; }
+    } }, 'Enregistrer');
+    function draw() {
+      list.replaceChildren(...[...items].map(([id, i]) => h('div', { class: 'edit-row' },
+        h('span', {}, i.name, h('br'), h('small', {}, da(i.price * i.qty))),
+        h('div', { class: 'qty' },
+          h('button', { type: 'button', class: 'btn', 'aria-label': 'Retirer un ' + i.name, onclick: step(id, -1) }, '−'), h('b', {}, String(i.qty)),
+          h('button', { type: 'button', class: 'btn', 'aria-label': 'Ajouter un ' + i.name, onclick: step(id, 1) }, '+')))));
+      addrField.hidden = mode !== 'livraison';
+      const fee = mode === 'emporter' ? 0 : o.mode === 'livraison' ? o.delivery_fee : state.menu.delivery_fee;
+      const sub = [...items.values()].reduce((s, i) => s + i.price * i.qty, 0);
+      total.replaceChildren(...[fee && h('div', { class: 'row' }, h('span', {}, 'Livraison'), h('span', {}, da(fee))),
+        h('div', { class: 'row total' }, h('span', {}, 'Nouveau total'), h('b', {}, da(sub + fee)))].filter(Boolean));
+      save.disabled = !items.size;
+    }
+    openDialog(`Modifier la commande n° ${o.number}`, list,
+      h('div', { class: 'field' }, h('label', { for: 'eAdd' }, 'Ajouter un plat'), addSel),
+      h('div', { class: 'field' }, h('label', { for: 'eMode' }, 'Mode'), modeSel), addrField,
+      h('div', { class: 'field' }, h('label', { for: 'eNote' }, 'Instructions'), note),
+      total, err, h('div', { class: 'dlg-acts' }, closeBtn('Ne rien changer'), save));
+    draw();
+  }
+
+  // ---------- Affichage ----------
+  function actions(o) {
+    const b = (label, ic, fn, cls = '') => h('button', { type: 'button', class: 'btn ' + cls, onclick: fn }, icon(ic), label);
+    const cancel = b('Annuler', 'xmark', () => cancelDialog(o), 'danger'), edit = b('Modifier', 'pen', () => editDialog(o));
+    switch (o.status) {
+      case 'nouveau': return [callLink(o, 'main wide'), b('Client d\'accord, préparer', 'check', setStatus(o, 'en_preparation'), 'wide'), edit,
+        b('Pas de réponse', 'phone-slash', e => act(e.currentTarget, 'admin_missed_call', { p_id: o.id }, 'Appel sans réponse noté')), waLink(o), cancel];
+      case 'en_preparation': return [b('Commande prête', 'bell-concierge', setStatus(o, 'prete'), 'main wide'), edit, callLink(o, ''), cancel];
+      case 'prete': return [o.mode === 'livraison' ? b('Partie en livraison', 'motorcycle', setStatus(o, 'en_livraison'), 'main wide')
+        : b('Récupérée et payée', 'check', setStatus(o, 'livree'), 'main wide'), callLink(o, ''), cancel];
+      case 'en_livraison': return [b('Livrée et payée', 'check', setStatus(o, 'livree'), 'main wide'), callLink(o, ''), cancel];
+      default: return [callLink(o, ''), waLink(o)];
+    }
+  }
+  function card(o, past) {
+    const blocked = state.blocked.includes(o.tel), s = n => n > 1 ? 's' : '';
+    const when = past
+      ? h('span', { class: 'ago' }, new Date(o.created_at).toLocaleDateString('fr-FR', { timeZone: 'Africa/Algiers' }) + ' ' + hour(o.created_at))
+      : h('span', { class: 'ago', 'data-at': o.created_at }, ago(o.created_at));
+    return h('article', { class: 'card' + (!past && waiting().includes(o) ? ' fresh' : ''), 'data-no': o.number },
+      h('div', { class: 'top' }, h('span', { class: 'no' }, 'n° ' + o.number), h('span', { class: 'name' }, `${o.prenom} ${o.nom}`.trim()), when),
+      h('div', { class: 'meta' }, h('strong', {}, o.mode === 'livraison' ? 'Livraison' : 'À emporter'), o.addr && ` : ${o.addr}`,
+        (past || o.status !== 'nouveau') && h('span', { class: 'soft' }, ` (${STATUS(o)}${o.cancel_reason ? ', ' + REASONS[o.cancel_reason].toLowerCase() : ''})`),
+        o.missed_calls > 0 && o.status === 'nouveau' && h('span', { class: 'flag' }, `${o.missed_calls} appel${s(o.missed_calls)} sans réponse, dernier à ${hour(o.last_call_at)}`),
+        o.bad_orders > 0 && h('span', { class: 'flag' }, `Attention : ${o.bad_orders} commande${s(o.bad_orders)} non confirmée${s(o.bad_orders)} auparavant avec ce numéro`)),
+      o.note && h('p', { class: 'note' }, o.note),
+      o.items.map(i => h('div', { class: 'row' }, h('span', {}, h('b', {}, i.qty + ' × '), i.name), h('span', {}, da(i.unit_price * i.qty)))),
+      o.delivery_fee > 0 && h('div', { class: 'row' }, h('span', {}, 'Livraison'), h('span', {}, da(o.delivery_fee))),
+      h('div', { class: 'row total' }, h('span', {}, 'Total'), h('b', {}, da(o.total))),
+      h('div', { class: 'acts' }, actions(o)),
+      h('details', {}, h('summary', {}, 'Détail des étapes'), (o.events || []).map(e => h('div', {}, hour(e.at) + ' : ' + e.label)),
+        state.role === 'responsable' && h('button', { type: 'button', class: 'btn danger', onclick: e => blockPhone(e.currentTarget, o.tel, !blocked) },
+          blocked ? 'Débloquer ce numéro' : 'Bloquer ce numéro')));
+  }
+  const blockPhone = (btn, tel, on) => act(btn, 'admin_block_phone', { p_tel: tel, p_blocked: on }, on ? 'Numéro bloqué pour les commandes en ligne' : 'Numéro débloqué');
+  const fill = (el, cards, empty) => el.replaceChildren(...(cards.length ? cards : [h('p', { class: 'empty' }, empty)]));
+  function renderAges() { document.querySelectorAll('[data-at]').forEach(e => { e.textContent = ago(e.dataset.at); }); }
+  function renderLive() {
+    const neu = orders.filter(o => o.status === 'nouveau'), run = orders.filter(o => o.status !== 'nouveau');
+    $('nNew').textContent = neu.length || ''; $('nRun').textContent = run.length || '';
+    fill($('listNew'), neu.map(o => card(o)), 'Aucune demande en attente. Une sonnerie retentit dès qu\'une commande arrive.');
+    fill($('listRun'), run.map(o => card(o)), 'Rien en préparation.');
+    document.title = (neu.length ? `(${neu.length}) À appeler — ` : 'Commandes — ') + 'Capri';
+  }
+  function suspendDialog() {
+    openDialog('Suspendre les commandes ?', h('p', {}, 'Les clients ne pourront plus commander en ligne jusqu\'à la réouverture.'),
+      h('div', { class: 'dlg-acts' }, closeBtn('Rester ouvert'), h('button', { type: 'button', class: 'btn danger',
+        onclick: async e => { await act(e.currentTarget, 'admin_set_open', { p_open: false }, 'Commandes suspendues'); dlg.close(); } }, 'Suspendre')));
+  }
+  function renderShell() {
+    const open = state.menu.orders_open, btn = $('openBtn');
+    $('closedBar').hidden = open;
+    btn.hidden = state.role !== 'responsable';
+    btn.textContent = open ? 'Suspendre les commandes' : 'Rouvrir les commandes';
+    btn.onclick = open ? suspendDialog : () => act(btn, 'admin_set_open', { p_open: true }, 'Commandes rouvertes');
+  }
+  function renderMenu() {
+    if (!state) return;
+    $('menuList').replaceChildren(...Object.entries(CATEGORIES).flatMap(([c, [label]]) => [h('h3', {}, label),
+      ...state.menu.products.filter(p => p.category === c).map(p => h('div', { class: 'menu-row' + (p.available ? '' : ' off') },
+        h('span', {}, `${p.name}, ${da(p.price)}`),
+        h('button', { type: 'button', class: 'btn', 'aria-label': (p.available ? 'Marquer épuisé : ' : 'Remettre en vente : ') + p.name,
+          onclick: e => act(e.currentTarget, 'admin_set_available', { p_product: p.id, p_available: !p.available }) }, p.available ? 'Disponible' : 'Épuisé')))]));
+    const blocked = state.role === 'responsable' ? state.blocked : [];
+    $('blockedBox').replaceChildren(...(blocked.length ? [h('h3', {}, 'Numéros bloqués')] : []), ...blocked.map(t => h('div', { class: 'menu-row' },
+      h('span', {}, telLisible(t)), h('button', { type: 'button', class: 'btn', onclick: e => blockPhone(e.currentTarget, t, false) }, 'Débloquer'))));
+  }
+
+  let histRun = 0;
+  async function loadHistory() {
+    const run = ++histRun, from = $('from').value, to = $('to').value;
+    if (!from || !to) return;
+    try {
+      const r = await call('admin_orders', { p_from: from, p_to: to < from ? from : to });
+      if (run === histRun && running) { hist = r; renderHistory(); }
+    } catch (e) { if (e.denied) leave(e.message); else toast(e.message); }
+  }
+  function renderHistory() {
+    if (!hist) return;
+    const st = $('fStatus').value, q = $('q').value.trim().toLowerCase(), digits = q.replace(/\D/g, '');
+    const okStatus = o => !st || (st === 'cours' ? !['livree', 'annulee'].includes(o.status) : o.status === st);
+    const okText = o => !q || `${o.prenom} ${o.nom}`.toLowerCase().includes(q) || String(o.number) === digits || (digits.length > 2 && o.tel.includes(digits));
+    const list = hist.orders.filter(o => okStatus(o) && okText(o)).reverse();
+    $('sum').replaceChildren(h('b', {}, String(hist.count)), ` commande${hist.count > 1 ? 's' : ''} sur la période, dont `,
+      h('b', {}, String(hist.delivered)), ` terminée${hist.delivered > 1 ? 's' : ''} pour `, h('b', {}, da(hist.revenue)),
+      hist.count > hist.orders.length ? '. Seules les 500 dernières sont affichées, réduisez la période.' : '.');
+    fill($('listHist'), list.map(o => card(o, true)), 'Aucune commande ne correspond.');
+  }
+  function show(v) {
+    view = v;
+    for (const id of ['live', 'history', 'menu']) $(id).hidden = id !== v;
+    document.querySelectorAll('nav button').forEach(b => b.dataset.view === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    if (v === 'history') loadHistory();
+    if (v === 'menu') renderMenu();
+  }
+
+  // ---------- Session ----------
+  async function enter() {
+    try { await call('admin_state'); } catch (e) { if (e.denied) return leave('Ce compte n\'a pas accès aux commandes.'); }
+    running = true; loaded = false;
+    $('login').hidden = true; $('app').hidden = false;
+    $('from').value = $('to').value = today();
+    show('live'); soundBar(); keepAwake(); listen(); refresh();
+  }
+  async function leave(msg = '') {
+    running = false; live = false; clearTimeout(timer);
+    if (channel) { client.removeChannel(channel); channel = null; }
+    if (dlg.open) dlg.close();
+    await client.auth.signOut({ scope: 'local' }).catch(() => {});
+    orders = []; state = null; hist = null;
+    for (const id of ['listNew', 'listRun', 'listHist', 'menuList', 'blockedBox']) $(id).replaceChildren();
+    document.title = 'Commandes — Capri';
+    $('app').hidden = true; $('login').hidden = false; $('loginErr').textContent = msg;
+  }
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    unlock();
+    $('loginBtn').disabled = true; $('loginErr').textContent = '';
+    try {
+      const { error } = await client.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pwd').value });
+      if (error) $('loginErr').textContent = error.status === 400 ? 'Email ou mot de passe incorrect.' : 'Connexion impossible. Vérifiez votre réseau.';
+      else { $('pwd').value = ''; await enter(); }
+    } finally { $('loginBtn').disabled = false; }
+  });
+  $('logout').addEventListener('click', () => leave());
+  $('soundBtn').addEventListener('click', () => unlock().then(ring));
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+  $('filters').addEventListener('submit', e => e.preventDefault());
+  $('from').addEventListener('change', loadHistory); $('to').addEventListener('change', loadHistory);
+  $('fStatus').addEventListener('change', renderHistory); $('q').addEventListener('input', renderHistory);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && running) { keepAwake(); refresh(); } });
+  addEventListener('offline', () => { if (running) $('net').hidden = false; });
+  addEventListener('online', () => { if (running) refresh(); });
+
+  if (!client) {
+    $('login').hidden = false; $('loginBtn').disabled = true;
+    $('loginErr').textContent = 'La base de données n\'est pas encore branchée (js/config.js).';
+    return;
+  }
+  if (cfg.demo) { $('email').value = cfg.demo.email; $('pwd').value = cfg.demo.password; }
+  client.auth.getSession().then(({ data }) => data.session ? enter() : ($('login').hidden = false));
+})();

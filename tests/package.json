@@ -1,0 +1,10 @@
+{
+  "name": "capri-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test base.test.mjs",
+    "demo": "node serveur-local.mjs"
+  },
+  "dependencies": { "pg": "^8.13.0" }
+}
