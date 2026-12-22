@@ -77,3 +77,13 @@ test('visiteur et compte inconnu : gestion toujours fermée', async () => {
     await assert.rejects(db.as(u, 'select public.' + q), e => e.code === '42501', q);
   await assert.rejects(db.as(null, 'select * from public.orders'), /permission denied/);
 });
+test('les deux versions ensemble : la complète garde les coordonnées et n’expire pas', async () => {
+  const n = await commander();
+  const c = (await db.as(null, 'select public.create_order_complete($1) r', [demande({ prenom: 'Amina', tel: '0550000000', addr: 'Rue du test' })]))[0].r;
+  await vieillir(c.id, 60);
+  const l = (await admin('select public.admin_orders() r')).r.orders;
+  assert.deepEqual(l.map(o => [o.number, o.tel, o.addr]).sort((a, b) => a[0] - b[0]), [[n.number, null, ''], [c.number, '0550000000', 'Rue du test']]);
+  await assert.rejects(db.as(null, 'select public.create_order_complete($1) r', [demande()]), /prénom/);
+  await admin('select public.admin_set_open(false)');
+  await assert.rejects(db.as(null, 'select public.create_order_complete($1) r', [demande({ prenom: 'Amina', tel: '0550000000', addr: 'Rue du test' })]), /suspendues/);
+});

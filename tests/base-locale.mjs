@@ -59,6 +59,8 @@ async function init(port, ctx, version) {
   await pool.query(sql('04_prix.sql')); // relancé par erreur : doit rester sans effet
   await pool.query(sql('05_numero.sql'));
   await pool.query(sql('05_numero.sql'));
+  await pool.query(sql('06_les_deux_versions.sql'));
+  await pool.query(sql('06_les_deux_versions.sql'));
   if (version === 'complete') await pool.query(sql('retour-version-complete.sql'));
   await pool.query(`insert into auth.users values ('${IDS.hassan}','hassan@capri.test'),('${IDS.serveur}','serveur@capri.test'),('${IDS.inconnu}','inconnu@capri.test')`);
   await pool.query(`insert into public.staff values ('${IDS.hassan}','responsable'),('${IDS.serveur}','personnel')`);
