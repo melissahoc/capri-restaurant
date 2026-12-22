@@ -54,24 +54,18 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 .float-cta:hover{background:var(--or-light)}
 
 /* HERO */
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.duo{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh;padding:0}
-.lieu{position:relative;display:flex;align-items:flex-end;overflow:hidden;min-width:0}
-.lieu>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lieu::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,5,.94) 8%,rgba(10,8,5,.55) 48%,rgba(10,8,5,.3))}
-.lieu-amarenas::after{background:linear-gradient(to top,rgba(66,14,38,.96) 8%,rgba(90,22,54,.58) 48%,rgba(60,14,36,.25))}
-.lieu-content{position:relative;z-index:1;padding:110px 60px 72px;max-width:640px}
-.lieu h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(3.4rem,7.4vw,7.4rem);line-height:.95;color:var(--or-light)}
-.lieu-amarenas h2{color:#ffc4da}
-.lieu p{font-size:1.1rem;line-height:1.55;margin:14px 0 28px;max-width:34ch}
-.lieu-btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn-lieu{display:inline-flex;align-items:center;min-height:50px;padding:12px 28px;background:var(--or);color:var(--noir);text-decoration:none;font-size:1rem;font-weight:600;transition:background .2s}
-.btn-lieu:hover{background:var(--or-light)}
-.lieu-amarenas .btn-lieu{background:var(--glace)}
-.lieu-amarenas .btn-lieu:hover{background:#ffc4da}
-.lieu .btn-lieu-2{background:rgba(10,8,5,.45);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(245,239,230,.5)}
-.lieu .btn-lieu-2:hover{background:rgba(10,8,5,.75)}
-.btn-lieu:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&auto=format&fit=crop&q=85') center/cover no-repeat;transform:scale(1.06);transition:transform 10s ease}
+.hero:hover .hero-bg{transform:scale(1.02)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,8,5,.58) 0%,rgba(10,8,5,.22) 45%,rgba(10,8,5,.62) 100%)}
+.hero-content{position:relative;z-index:1;text-align:center;padding:0 20px;max-width:800px}
+.hero-eyebrow{font-size:.65rem;letter-spacing:.45em;text-transform:uppercase;color:var(--or);margin-bottom:28px;display:flex;align-items:center;justify-content:center;gap:16px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:48px;height:1px;background:var(--or);opacity:.5}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4.5rem,11vw,10rem);font-weight:300;line-height:.88;letter-spacing:.04em;margin-bottom:4px;text-shadow:0 2px 24px rgba(10,8,5,.55)}
+.hero-title em{font-style:italic;color:var(--or)}
+.hero-amarenas{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:300;font-style:italic;color:rgba(184,224,247,.85);letter-spacing:.18em;margin-bottom:20px}
+.hero-sub{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:52px}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:var(--noir);text-decoration:none;padding:16px 40px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:all .3s;border-radius:1px}
 .btn-primary:hover{background:var(--or-light);transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,.25)}
 .btn-outline{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(245,239,230,.3);color:var(--cream);text-decoration:none;padding:16px 40px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;transition:all .3s;border-radius:1px}
@@ -264,12 +258,6 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
   .nav-links{display:none}
   .hamburger{display:flex}
   section{padding:72px 24px}
-  .duo{grid-template-columns:minmax(0,1fr);padding:0}
-  .lieu{min-height:50vh;min-height:max(50svh,330px)}
-  .lieu-content{padding:96px 24px 30px}
-  .lieu-amarenas .lieu-content{padding-top:40px}
-  .lieu p{margin:8px 0 18px;font-size:1rem}
-  .btn-lieu{padding:12px 22px}
   .about-inner,.glacier-inner,.infos-inner{grid-template-columns:minmax(0,1fr);gap:48px}
   .about-stats{flex-wrap:wrap}
   .about-imgs{height:380px}
@@ -323,31 +311,21 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
   </div>
 </div>
 
-<!-- HERO : deux adresses voisines, à parts égales -->
-<section class="duo">
-  <h1 class="sr-only">Capri, restaurant, et Amarenas, glacier, à Tizi Ouzou</h1>
-  <div class="lieu lieu-capri">
-    <img src="img/tagliatelle.jpg" alt="" fetchpriority="high">
-    <div class="lieu-content">
-      <h2>Capri</h2>
-      <p>Le restaurant. Pizzas, pâtes et grillades, depuis juin 2008.</p>
-      <div class="lieu-btns">
-        <a href="commande.html?lieu=capri" class="btn-lieu">Commander</a>
-        <a href="menu.html#capri" class="btn-lieu btn-lieu-2">Voir la carte</a>
-      </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Tizi Ouzou · Algérie · Depuis 2008</div>
+    <h1 class="hero-title">CAPRI</h1>
+    <div class="hero-amarenas">&amp; Amarenas</div>
+    <p class="hero-sub">Ristorante · Glacier Artisanal · Viandes Maturées</p>
+    <div class="hero-btns">
+      <a href="commande.html" class="btn-primary"><i class="fa-solid fa-bag-shopping"></i> Commander en ligne</a>
+      <a href="menu.html" class="btn-outline"><i class="fa-solid fa-utensils"></i> Voir le menu</a>
     </div>
   </div>
-  <div class="lieu lieu-amarenas">
-    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=1400&amp;auto=format&amp;fit=crop" alt="" fetchpriority="high">
-    <div class="lieu-content">
-      <h2>Amarenas</h2>
-      <p>Le glacier, juste à côté. Coupes, sundaes, crêpes et gaufres.</p>
-      <div class="lieu-btns">
-        <a href="commande.html?lieu=amarenas" class="btn-lieu">Commander</a>
-        <a href="menu.html#amarenas" class="btn-lieu btn-lieu-2">Voir la carte</a>
-      </div>
-    </div>
-  </div>
+  <div class="hero-scroll"><span class="scroll-line"></span><span>Défiler</span></div>
 </section>
 
 <!-- MARQUEE -->
@@ -724,6 +702,12 @@ const observer=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Parallax hero
+window.addEventListener('scroll',()=>{
+  const bg=document.getElementById('heroBg');
+  if(bg)bg.style.transform=`scale(1.06) translateY(${window.scrollY*0.3}px)`;
+});
 </script>
 
 <a class="float-cta" id="floatCta" href="commande.html">
