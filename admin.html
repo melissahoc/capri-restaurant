@@ -52,6 +52,7 @@ h2 b{color:var(--or);font-weight:600}
 .card.fresh{border-color:var(--or);box-shadow:0 0 0 3px rgba(201,168,76,.2)}
 .top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
 .top .no{color:var(--or);font-weight:600}
+.top .big{font-size:1.9rem;line-height:1.1}
 .top .name{font:600 1.45rem 'Cormorant Garamond',serif;overflow-wrap:anywhere}
 .top .ago{margin-left:auto;color:var(--muted)}
 .meta{margin:4px 0 10px;overflow-wrap:anywhere}
@@ -148,7 +149,7 @@ dialog .field{margin:14px 0}
   <div class="bar warn" id="closedBar" hidden>Les commandes en ligne sont suspendues : les clients ne peuvent plus commander.</div>
   <main>
     <section id="live" class="board">
-      <div><h2>À appeler <b id="nNew"></b></h2><div class="list" id="listNew"></div></div>
+      <div><h2>En attente d'appel <b id="nNew"></b></h2><div class="list" id="listNew"></div></div>
       <div><h2>En cours <b id="nRun"></b></h2><div class="list" id="listRun"></div></div>
       <p class="ring-test"><button type="button" class="btn" id="ringTest"><i class="fa-solid fa-bell" aria-hidden="true"></i>Tester la sonnerie</button> Montez aussi le volume de l'appareil.</p>
     </section>
@@ -158,7 +159,7 @@ dialog .field{margin:14px 0}
         <div><label for="from">Du</label><input type="date" id="from" required></div>
         <div><label for="to">Au</label><input type="date" id="to" required></div>
         <div><label for="fStatus">Statut</label><select id="fStatus"><option value="">Tous</option><option value="livree">Livrées ou récupérées</option><option value="annulee">Annulées</option><option value="cours">En cours</option></select></div>
-        <div><label for="q">Nom, téléphone ou numéro</label><input type="search" id="q" autocomplete="off"></div>
+        <div><label for="q">Numéro de commande</label><input type="search" id="q" autocomplete="off"></div>
       </form>
       <p class="sum" id="sum"></p>
       <div class="list" id="listHist"></div>

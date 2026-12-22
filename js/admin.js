@@ -5,9 +5,10 @@
   let state = null, orders = [], hist = null, view = 'live', timer, channel, live = false, running = false, loaded = false;
   const handled = new Set(); // commandes déjà vues sur cet appareil : la sonnerie s'arrête
 
-  const STATUS = o => ({ nouveau: 'À appeler', en_preparation: 'En préparation', prete: 'Prête', en_livraison: 'En livraison',
+  const STATUS = o => ({ nouveau: 'En attente d\'appel', en_preparation: 'En préparation', prete: 'Prête', en_livraison: 'En livraison',
     livree: o.mode === 'livraison' ? 'Livrée' : 'Récupérée', annulee: 'Annulée' }[o.status]);
   const REASONS = { pas_de_reponse: 'Le client ne répond pas', client_annule: 'Le client annule', fausse_commande: 'Fausse commande', autre: 'Autre motif' };
+  const MOTIFS = { ...REASONS, expiree: 'Pas d\'appel du client' };
   const hour = t => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Algiers' });
   const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Algiers' }).format(new Date());
   const ago = t => {
@@ -81,9 +82,10 @@
     finally { if (btn) btn.disabled = false; if (running) { await refresh(); if (view === 'history') loadHistory(); } }
   }
   const setStatus = (o, to) => e => act(e.currentTarget, 'admin_set_status', { p_id: o.id, p_from: o.status, p_to: to, p_reason: '' });
-  const callLink = (o, cls) => h('a', { class: 'btn ' + cls, href: 'tel:+213' + o.tel.slice(1),
+  const callLink = (o, cls) => o.tel && h('a', { class: 'btn ' + cls, href: 'tel:+213' + o.tel.slice(1),
     onclick: () => { handled.add(o.id); setTimeout(renderLive); } }, icon('phone'), 'Appeler ' + telLisible(o.tel));
   function waLink(o) {
+    if (!o.tel) return null;
     const text = `Bonjour ${o.prenom}, ici le restaurant Capri. Nous avons bien reçu votre commande n° ${o.number} (${da(o.total)}). Pouvez-vous la confirmer ?`;
     return h('a', { class: 'btn', target: '_blank', rel: 'noopener', href: `https://wa.me/213${o.tel.slice(1)}?text=${encodeURIComponent(text)}` },
       h('i', { class: 'fab fa-whatsapp', 'aria-hidden': 'true' }), 'WhatsApp');
@@ -110,8 +112,6 @@
     let mode = o.mode;
     const items = new Map(o.items.map(i => [i.product_id, { name: i.name, price: i.unit_price, qty: i.qty, place: i.place }]));
     const list = h('div'), total = h('div'), err = h('p', { class: 'err', role: 'alert' });
-    const addr = h('input', { id: 'eAddr', maxlength: 200, value: o.addr }), note = h('textarea', { id: 'eNote', rows: 2, maxlength: 300 }, o.note);
-    const addrField = h('div', { class: 'field' }, h('label', { for: 'eAddr' }, 'Adresse de livraison'), addr);
     const modeSel = h('select', { id: 'eMode', onchange: e => { mode = e.target.value; draw(); } },
       h('option', { value: 'livraison', selected: mode === 'livraison' }, 'Livraison'),
       h('option', { value: 'emporter', selected: mode === 'emporter' }, 'À emporter'));
@@ -131,7 +131,7 @@
     };
     const save = h('button', { type: 'button', class: 'btn main', onclick: async () => {
       save.disabled = true; err.textContent = '';
-      const p = { mode, addr: addr.value, note: note.value, items: [...items].map(([id, i]) => ({ id, qty: i.qty })) };
+      const p = { mode, items: [...items].map(([id, i]) => ({ id, qty: i.qty })) };
       try {
         await call('admin_edit_order', { p_id: o.id, p_from: o.status, p });
         dlg.close(); toast(`Commande n° ${o.number} modifiée`); refresh();
@@ -143,7 +143,6 @@
         h('div', { class: 'qty' },
           h('button', { type: 'button', class: 'btn', 'aria-label': 'Retirer un ' + i.name, onclick: step(id, -1) }, '−'), h('b', {}, String(i.qty)),
           h('button', { type: 'button', class: 'btn', 'aria-label': 'Ajouter un ' + i.name, onclick: step(id, 1) }, '+')))));
-      addrField.hidden = mode !== 'livraison';
       const fee = mode === 'emporter' ? 0 : o.mode === 'livraison' ? o.delivery_fee : state.menu.delivery_fee;
       const sub = [...items.values()].reduce((s, i) => s + i.price * i.qty, 0);
       total.replaceChildren(...[fee && h('div', { class: 'row' }, h('span', {}, 'Livraison'), h('span', {}, da(fee))),
@@ -152,8 +151,8 @@
     }
     openDialog(`Modifier la commande n° ${o.number}`, list,
       h('div', { class: 'field' }, h('label', { for: 'eAdd' }, 'Ajouter un plat'), addSel),
-      h('div', { class: 'field' }, h('label', { for: 'eMode' }, 'Mode'), modeSel), addrField,
-      h('div', { class: 'field' }, h('label', { for: 'eNote' }, 'Instructions'), note),
+      h('div', { class: 'field' }, h('label', { for: 'eMode' }, 'Mode'), modeSel),
+      h('p', {}, 'Notez l\'adresse et les demandes du client sur papier.'),
       total, err, h('div', { class: 'dlg-acts' }, closeBtn('Ne rien changer'), save));
     draw();
   }
@@ -163,7 +162,9 @@
     const b = (label, ic, fn, cls = '') => h('button', { type: 'button', class: 'btn ' + cls, onclick: fn }, icon(ic), label);
     const cancel = b('Annuler', 'xmark', () => cancelDialog(o), 'danger'), edit = b('Modifier', 'pen', () => editDialog(o));
     switch (o.status) {
-      case 'nouveau': return [callLink(o, 'main wide'), b('Client d\'accord, préparer', 'check', setStatus(o, 'en_preparation'), 'wide'), edit,
+      case 'nouveau': if (!o.tel) return [b('Client d\'accord, préparer', 'check', setStatus(o, 'en_preparation'), 'main wide'),
+        waiting().includes(o) && b('Vu, j\'attends son appel', 'bell-slash', () => { handled.add(o.id); renderLive(); }, 'wide'), edit, cancel];
+        return [callLink(o, 'main wide'), b('Client d\'accord, préparer', 'check', setStatus(o, 'en_preparation'), 'wide'), edit,
         b('Pas de réponse', 'phone-slash', e => act(e.currentTarget, 'admin_missed_call', { p_id: o.id }, 'Appel sans réponse noté')), waLink(o), cancel];
       case 'en_preparation': return [b('Commande prête', 'bell-concierge', setStatus(o, 'prete'), 'main wide'), edit, callLink(o, ''), cancel];
       case 'prete': return [o.mode === 'livraison' ? b('Partie en livraison', 'motorcycle', setStatus(o, 'en_livraison'), 'main wide')
@@ -173,14 +174,15 @@
     }
   }
   function card(o, past) {
-    const blocked = state.blocked.includes(o.tel), s = n => n > 1 ? 's' : '';
+    const blocked = o.tel && state.blocked.includes(o.tel), s = n => n > 1 ? 's' : '';
     const when = past
       ? h('span', { class: 'ago' }, new Date(o.created_at).toLocaleDateString('fr-FR', { timeZone: 'Africa/Algiers' }) + ' ' + hour(o.created_at))
       : h('span', { class: 'ago', 'data-at': o.created_at }, ago(o.created_at));
     return h('article', { class: 'card' + (!past && waiting().includes(o) ? ' fresh' : ''), 'data-no': o.number },
-      h('div', { class: 'top' }, h('span', { class: 'no' }, 'n° ' + o.number), h('span', { class: 'name' }, `${o.prenom} ${o.nom}`.trim()), when),
+      h('div', { class: 'top' }, o.tel ? [h('span', { class: 'no' }, 'n° ' + o.number), h('span', { class: 'name' }, `${o.prenom} ${o.nom}`.trim())] : h('span', { class: 'no big' }, 'n° ' + o.number), when),
       h('div', { class: 'meta' }, h('strong', {}, o.mode === 'livraison' ? 'Livraison' : 'À emporter'), o.addr && ` : ${o.addr}`,
-        (past || o.status !== 'nouveau') && h('span', { class: 'soft' }, ` (${STATUS(o)}${o.cancel_reason ? ', ' + REASONS[o.cancel_reason].toLowerCase() : ''})`),
+        (past || o.status !== 'nouveau') && h('span', { class: 'soft' }, ` (${STATUS(o)}${o.cancel_reason ? ', ' + MOTIFS[o.cancel_reason].toLowerCase() : ''})`),
+        !past && !o.tel && o.status === 'nouveau' && h('span', { class: 'soft' }, ` (s'annule seule à ${hour(+new Date(o.created_at) + 30 * 60000)} sans appel)`),
         o.missed_calls > 0 && o.status === 'nouveau' && h('span', { class: 'flag' }, `${o.missed_calls} appel${s(o.missed_calls)} sans réponse, dernier à ${hour(o.last_call_at)}`),
         o.bad_orders > 0 && h('span', { class: 'flag' }, `Attention : ${o.bad_orders} commande${s(o.bad_orders)} non confirmée${s(o.bad_orders)} auparavant avec ce numéro`)),
       o.note && h('p', { class: 'note' }, o.note),
@@ -190,7 +192,7 @@
       h('div', { class: 'row total' }, h('span', {}, 'Total'), h('b', {}, da(o.total))),
       h('div', { class: 'acts' }, actions(o)),
       h('details', {}, h('summary', {}, 'Détail des étapes'), (o.events || []).map(e => h('div', {}, hour(e.at) + ' : ' + e.label)),
-        state.role === 'responsable' && h('button', { type: 'button', class: 'btn danger', onclick: e => blockPhone(e.currentTarget, o.tel, !blocked) },
+        state.role === 'responsable' && o.tel && h('button', { type: 'button', class: 'btn danger', onclick: e => blockPhone(e.currentTarget, o.tel, !blocked) },
           blocked ? 'Débloquer ce numéro' : 'Bloquer ce numéro')));
   }
   const blockPhone = (btn, tel, on) => act(btn, 'admin_block_phone', { p_tel: tel, p_blocked: on }, on ? 'Numéro bloqué pour les commandes en ligne' : 'Numéro débloqué');
@@ -201,7 +203,7 @@
     $('nNew').textContent = neu.length || ''; $('nRun').textContent = run.length || '';
     fill($('listNew'), neu.map(o => card(o)), 'Aucune demande en attente. Une sonnerie retentit dès qu\'une commande arrive.');
     fill($('listRun'), run.map(o => card(o)), 'Rien en préparation.');
-    document.title = (neu.length ? `(${neu.length}) À appeler — ` : 'Commandes — ') + 'Capri';
+    document.title = (neu.length ? `(${neu.length}) En attente — ` : 'Commandes — ') + 'Capri';
   }
   function suspendDialog() {
     openDialog('Suspendre les commandes ?', h('p', {}, 'Les clients ne pourront plus commander en ligne jusqu\'à la réouverture.'),
@@ -295,7 +297,7 @@
     if (!hist) return;
     const st = $('fStatus').value, q = $('q').value.trim().toLowerCase(), digits = q.replace(/\D/g, '');
     const okStatus = o => !st || (st === 'cours' ? !['livree', 'annulee'].includes(o.status) : o.status === st);
-    const okText = o => !q || `${o.prenom} ${o.nom}`.toLowerCase().includes(q) || String(o.number) === digits || (digits.length > 2 && o.tel.includes(digits));
+    const okText = o => !q || `${o.prenom} ${o.nom}`.toLowerCase().includes(q) || String(o.number) === digits || (digits.length > 2 && (o.tel || '').includes(digits));
     const list = hist.orders.filter(o => okStatus(o) && okText(o)).reverse();
     $('sum').replaceChildren(h('b', {}, String(hist.count)), ` commande${hist.count > 1 ? 's' : ''} sur la période, dont `,
       h('b', {}, String(hist.delivered)), ` terminée${hist.delivered > 1 ? 's' : ''} pour `, h('b', {}, da(hist.revenue)),

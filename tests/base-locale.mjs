@@ -19,13 +19,14 @@ const freePort = () => new Promise((ok, ko) => {
   const s = createServer().once('error', ko).listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); });
 });
 
-export async function startDb() {
+// version : 'numero' (en service) ou 'complete' (après le script de retour).
+export async function startDb(version = 'numero') {
   const ctx = {};
-  try { return await init(await freePort(), ctx); }
+  try { return await init(await freePort(), ctx, version); }
   catch (e) { await ctx.stop?.(); throw e; } // ne jamais laisser un PostgreSQL de test derrière soi
 }
 
-async function init(port, ctx) {
+async function init(port, ctx, version) {
   const dir = mkdtempSync(join(tmpdir(), 'capri-pg-'));
   execFileSync(bin('initdb'), ['-D', dir, '-U', 'postgres', '-A', 'trust', '-E', 'UTF8', '--no-locale', '-N'], { stdio: 'ignore' });
   const proc = spawn(bin('postgres'), ['-D', dir, '-p', String(port), '-c', 'listen_addresses=127.0.0.1', '-c', 'fsync=off'], { stdio: 'ignore' });
@@ -56,6 +57,9 @@ async function init(port, ctx) {
   await pool.query(sql('03_deux_lieux.sql'));
   await pool.query(sql('04_prix.sql'));
   await pool.query(sql('04_prix.sql')); // relancé par erreur : doit rester sans effet
+  await pool.query(sql('05_numero.sql'));
+  await pool.query(sql('05_numero.sql'));
+  if (version === 'complete') await pool.query(sql('retour-version-complete.sql'));
   await pool.query(`insert into auth.users values ('${IDS.hassan}','hassan@capri.test'),('${IDS.serveur}','serveur@capri.test'),('${IDS.inconnu}','inconnu@capri.test')`);
   await pool.query(`insert into public.staff values ('${IDS.hassan}','responsable'),('${IDS.serveur}','personnel')`);
   // Ouvert jour et nuit pour que les essais ne dépendent pas de l'heure.

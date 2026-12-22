@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { IDS, startDb } from './base-locale.mjs';
 
 let db;
-before(async () => { db = await startDb(); });
+before(async () => { db = await startDb('complete'); });
 after(() => db?.stop());
 beforeEach(() => db.pool.query(`truncate public.orders, public.blocked_phones, private.attempts cascade;
   update public.settings set orders_open = true, delivery_fee = 300; update public.products set available = true;

@@ -10,8 +10,8 @@ with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
         nom, data = f.relative_to(racine).as_posix(), f.read_bytes()
         if nom == 'confidentialite.html':
             # Hors de GitHub Pages, GitHub ne reçoit plus rien.
-            assert data.count(b'(GitHub, Google') == 1
-            data = data.replace(b'(GitHub, Google', b'(Google')
+            assert data.count(b': GitHub, Google') == 1
+            data = data.replace(b': GitHub, Google', b': Google')
         if re.search(rb'service_role|sb_secret_', data): sys.exit(f'Clé secrète dans {nom} : arrêt.')
         n = data.count(b'class="todo"'); restes += n
         if n: print(f'{nom} : {n} information(s) à compléter')

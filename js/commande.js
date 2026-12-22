@@ -81,10 +81,8 @@
     $('delLabel').textContent = mode === 'livraison' ? 'Livraison' : 'À emporter';
     $('delVal').textContent = fee ? da(fee) : 'Gratuit';
     $('totalVal').textContent = da(sub + fee);
-    $('customerForm').classList.toggle('visible', n > 0);
-    $('addrGroup').classList.toggle('show', mode === 'livraison');
     $('orderBtn').disabled = !n || sending || !canOrder();
-    $('orderBtn').textContent = sending ? 'Envoi en cours…' : 'Envoyer ma demande';
+    $('orderBtn').textContent = sending ? 'Envoi en cours…' : 'Envoyer ma commande';
     $('cartBar').hidden = !n;
     $('cartBarText').textContent = `Voir mon panier (${n})`;
     $('cartBarTotal').textContent = da(sub + fee);
@@ -92,16 +90,6 @@
   }
 
   // ---------- Envoi ----------
-  const FIELDS = { clientPrenom: 'prenom', clientNom: 'nom', clientTel: 'tel', clientAddr: 'addr', clientNote: 'note' };
-  function clearErrors() {
-    document.querySelectorAll('.field-error').forEach(e => e.remove());
-    document.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
-  }
-  function fieldError(id, msg) {
-    const el = $(id);
-    el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id + 'Err');
-    el.parentNode.append(h('span', { class: 'field-error', id: id + 'Err' }, msg));
-  }
   // La même demande garde la même clé : après une coupure réseau, la renvoyer ne crée pas de doublon.
   function clientKey(body) {
     const sig = JSON.stringify(body), prev = store.get('capri_envoi', null);
@@ -110,22 +98,13 @@
     store.set('capri_envoi', { sig, key });
     return key;
   }
-  async function send(e) {
-    e.preventDefault();
+  async function send() {
     if (sending) return;
-    clearErrors(); notice('');
-    const v = Object.fromEntries(Object.entries(FIELDS).map(([id, k]) => [k, $(id).value.trim()]));
-    v.tel = v.tel.replace(/[^\d+]/g, '').replace(/^(\+|00)2130?/, '0');
-    if (v.prenom.length < 2) fieldError('clientPrenom', 'Indiquez votre prénom');
-    if (!/^0[5-7]\d{8}$/.test(v.tel)) fieldError('clientTel', 'Numéro invalide : 10 chiffres, ex. 0770 00 00 00');
-    if (mode === 'livraison' && v.addr.length < 5) fieldError('clientAddr', 'Précisez votre rue et votre quartier');
-    if (!$('clientAccord').checked) fieldError('clientAccord', 'Cochez cette case pour envoyer votre demande');
-    const bad = document.querySelector('[aria-invalid]');
-    if (bad) return bad.focus();
-    const body = { ...v, mode, addr: mode === 'livraison' ? v.addr : '', items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
+    notice('');
+    const body = { mode, items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
     sending = true; renderCart();
     try {
-      // Un prix ou une disponibilité a pu changer pendant que le client remplissait le formulaire.
+      // Un prix ou une disponibilité a pu changer pendant que le client choisissait.
       if (await load()) { sending = false; renderCart(); $('orderNotice').focus(); return; }
       const o = await call('create_order', { p: { ...body, client_key: clientKey(body) } });
       store.del('capri_panier'); store.del('capri_envoi'); store.set('capri_suivi', o.id);
@@ -159,8 +138,7 @@
   }
   const reload = () => { if (menu && !sending && !document.hidden) load().catch(() => {}); };
 
-  $('customerForm').addEventListener('submit', send);
-  $('clientTel').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+ ]/g, '').slice(0, 17); });
+  $('orderBtn').addEventListener('click', send);
   document.querySelectorAll('.delivery-opt').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; if (menu) renderCart(); }));
   $('cartBar').addEventListener('click', () => $('cartPanel').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   new IntersectionObserver(([e]) => $('cartBar').classList.toggle('off', e.isIntersecting)).observe($('cartPanel'));
