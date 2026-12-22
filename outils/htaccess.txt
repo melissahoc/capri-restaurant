@@ -1,0 +1,27 @@
+AddDefaultCharset UTF-8
+AddType image/webp .webp
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.(html|js|css)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(jpg|webp)$">
+Header set Cache-Control "max-age=604800"
+</FilesMatch>
+<FilesMatch "^admin\.html$">
+Header always set X-Robots-Tag "noindex"
+</FilesMatch>
+</IfModule>

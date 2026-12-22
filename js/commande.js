@@ -119,6 +119,7 @@
     if (v.prenom.length < 2) fieldError('clientPrenom', 'Indiquez votre prénom');
     if (!/^0[5-7]\d{8}$/.test(v.tel)) fieldError('clientTel', 'Numéro invalide : 10 chiffres, ex. 0770 00 00 00');
     if (mode === 'livraison' && v.addr.length < 5) fieldError('clientAddr', 'Précisez votre rue et votre quartier');
+    if (!$('clientAccord').checked) fieldError('clientAccord', 'Cochez cette case pour envoyer votre demande');
     const bad = document.querySelector('[aria-invalid]');
     if (bad) return bad.focus();
     const body = { ...v, mode, addr: mode === 'livraison' ? v.addr : '', items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };

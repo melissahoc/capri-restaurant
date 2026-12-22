@@ -75,6 +75,10 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--or)}
 .form-select option{background:var(--noir2)}
 .form-textarea{resize:vertical;min-height:120px;line-height:1.6}
+.consent{display:grid;grid-template-columns:22px 1fr;gap:4px 12px;align-items:start;margin:18px 0 0;font-size:.92rem;line-height:1.5;color:var(--cream)}
+.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--or)}
+.consent a{color:var(--or-light)}
+.consent .field-error{grid-column:1/-1}
 .btn-submit{width:100%;padding:16px;background:var(--or);color:var(--noir);border:none;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .3s;display:flex;align-items:center;justify-content:center;gap:10px}
 .btn-submit:hover{background:var(--or-light)}
 .success-msg{display:none;padding:14px 18px;border:1px solid rgba(201,168,76,.3);background:rgba(201,168,76,.06);color:var(--or);font-size:.82rem;margin-top:14px;text-align:center}
@@ -158,6 +162,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
         <div class="form-group"><label class="form-label">Téléphone</label><input class="form-input" type="tel" name="telephone" placeholder="+213 06X XXX XXX"></div>
         <div class="form-group"><label class="form-label">Sujet</label><select class="form-select" name="sujet"><option>Question générale</option><option>Réservation de groupe</option><option>Événement privatisé</option><option>Partenariat / Presse</option><option>Réclamation / Suggestion</option></select></div>
         <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" name="message" placeholder="Votre message..." required></textarea></div>
+        <div class="consent" style="margin-bottom:22px"><input type="checkbox" id="contactAccord" required><label for="contactAccord">J'accepte que mon message et mes coordonnées soient transmis au restaurant par un service situé à l'étranger. <a href="confidentialite.html" target="_blank" rel="noopener">En savoir plus</a></label></div>
         <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
         <div class="success-msg" id="successMsg"><i class="fas fa-check"></i> Message envoyé ! Nous vous répondrons sous 24h.</div>
         <div class="success-msg" id="errorMsg" style="border-color:rgba(224,85,85,.3);background:rgba(224,85,85,.06);color:#fca5a5;display:none"><i class="fas fa-triangle-exclamation"></i> Erreur d'envoi. Appelez-nous au 0773 19 12 33.</div>
@@ -168,6 +173,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 
 <footer>
   <div class="footer-logo">CAPRI <span style="font-size:.8rem;color:var(--muted);font-weight:300">& Amarenas</span></div>
+  <div class="footer-copy"><a href="conditions.html" style="color:inherit">Conditions de vente</a> · <a href="confidentialite.html" style="color:inherit">Données personnelles</a></div>
   <div class="footer-copy">© 2026 Capri & Amarenas · Tizi Ouzou, Algérie</div>
 </footer>
 <script>

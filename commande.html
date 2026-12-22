@@ -133,6 +133,12 @@ button.delivery-opt{background:none;color:inherit;font-family:inherit}
 .delivery-opt{flex:1;padding:10px;border:1px solid rgba(201,168,76,.2);text-align:center;cursor:pointer;transition:all .3s;font-size:.72rem}
 .delivery-opt.selected{border-color:var(--or);background:rgba(201,168,76,.08);color:var(--or)}
 .delivery-opt i{display:block;font-size:1.1rem;margin-bottom:4px}
+.consent{display:grid;grid-template-columns:22px 1fr;gap:4px 12px;align-items:start;margin:18px 0 0;font-size:.92rem;line-height:1.5;color:var(--cream)}
+.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--or)}
+.consent a{color:var(--or-light)}
+.consent .field-error{grid-column:1/-1}
+.order-terms{margin-top:12px;font-size:.88rem;line-height:1.5;color:var(--muted)}
+.order-terms a{color:var(--or-light)}
 .btn-order{width:100%;padding:16px;background:var(--or);color:var(--noir);border:none;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .3s;margin-top:14px}
 .btn-order:hover{background:var(--or-light)}
 .btn-order:disabled{opacity:.4;cursor:not-allowed}
@@ -293,12 +299,18 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
           <input type="text" id="clientAddr" autocomplete="street-address" maxlength="200" placeholder="Rue, quartier, Tizi Ouzou">
         </div>
         <div class="form-group">
-          <label for="clientNote">Instructions, allergies</label>
+          <label for="clientNote">Instructions</label>
           <textarea id="clientNote" rows="2" maxlength="300" placeholder="Sans oignon, étage, code…"></textarea>
+          <small style="color:var(--muted);font-size:.85rem">Une allergie ? Dites-le pendant l'appel de confirmation.</small>
+        </div>
+        <div class="consent">
+          <input type="checkbox" id="clientAccord" aria-required="true">
+          <label for="clientAccord">J'accepte que mes coordonnées soient enregistrées pour traiter ma commande, sur des serveurs situés à l'étranger (Londres). <a href="confidentialite.html" target="_blank" rel="noopener">En savoir plus</a></label>
         </div>
       </form>
       <p class="order-notice" id="orderNotice" role="alert" tabindex="-1" hidden></p>
       <button class="btn-order" id="orderBtn" type="submit" form="customerForm" disabled>Envoyer ma demande</button>
+      <p class="order-terms">En envoyant votre demande, vous acceptez les <a href="conditions.html" target="_blank" rel="noopener">conditions de vente</a>. Rien n'est préparé avant notre appel.</p>
     </div>
   </div>
 </section>
@@ -307,6 +319,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 
 <footer>
   <div class="footer-logo">CAPRI <span style="font-size:.8rem;color:var(--muted);font-weight:300">& Amarenas</span></div>
+  <div class="footer-copy"><a href="conditions.html" style="color:inherit">Conditions de vente</a> · <a href="confidentialite.html" style="color:inherit">Données personnelles</a></div>
   <div class="footer-copy">© 2026 Capri & Amarenas · Tizi Ouzou, Algérie</div>
 </footer>
 
