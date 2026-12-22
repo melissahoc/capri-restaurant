@@ -73,8 +73,11 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .item-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
 .item-price{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--or)}
 .item-price-glace{color:var(--glace)!important}
-.btn-add{width:30px;height:30px;background:var(--or);border:none;color:var(--noir);cursor:pointer;font-size:1.1rem;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .3s;flex-shrink:0}
+.btn-add{width:30px;height:30px;background:var(--or);border:none;color:var(--noir);cursor:pointer;font-size:1.1rem;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .3s,transform .15s;flex-shrink:0}
 .btn-add:hover{background:var(--or-light)}
+.btn-add.done{background:#2d6a4f;color:#fff}
+@keyframes addPulse{0%{box-shadow:0 0 0 0 rgba(201,168,76,0)}30%{box-shadow:0 0 0 6px rgba(201,168,76,.22);border-color:rgba(201,168,76,.55)}100%{box-shadow:0 0 0 0 rgba(201,168,76,0);border-color:rgba(201,168,76,.1)}}
+.item-card.adding{animation:addPulse .6s ease-out}
 .btn-add-glace{background:var(--glace)!important}
 .btn-add-glace:hover{background:#d6eef9!important}
 .item-panel{display:none}.item-panel.active{display:block}
@@ -240,124 +243,124 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
       <!-- ENTRÉES -->
       <div class="item-panel active" id="cat-entrees">
         <div class="items-grid">
-          <div class="item-card"><div class="item-name">Salade de Riz au Thon</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Salade Riz au Thon',900)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Camembert Chaud aux Légumes Grillés</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Camembert Chaud',800)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Croquettes de Poulet Sauce Raïta</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Croquettes Poulet',900)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Salade Paysanne</div><div class="item-footer"><div class="item-price">850 DA</div><button class="btn-add" onclick="addToCart('Salade Paysanne',850)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Salade Fermière</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Salade Fermière',1000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crêpe Panée aux Crevettes</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Crêpe aux Crevettes',1000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Avocat aux Crevettes</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Avocat Crevettes',1200)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Gratin aux Crevettes</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Gratin Crevettes',1200)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Salade de Riz au Thon</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Salade Riz au Thon',900,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Camembert Chaud aux Légumes Grillés</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Camembert Chaud',800,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Croquettes de Poulet Sauce Raïta</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Croquettes Poulet',900,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Salade Paysanne</div><div class="item-footer"><div class="item-price">850 DA</div><button class="btn-add" onclick="addToCart('Salade Paysanne',850,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Salade Fermière</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Salade Fermière',1000,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Crêpe Panée aux Crevettes</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Crêpe aux Crevettes',1000,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Avocat aux Crevettes</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Avocat Crevettes',1200,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Gratin aux Crevettes</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Gratin Crevettes',1200,this)">+</button></div></div>
         </div>
       </div>
 
       <!-- PIZZAS -->
       <div class="item-panel" id="cat-pizzas">
         <div class="items-grid">
-          <div class="item-card"><div class="item-name">Végétarienne</div><div class="item-desc">Sauce tomate, fromage, poivron, oignons, aubergine, maïs, champignons</div><div class="item-footer"><div class="item-price">850 DA</div><button class="btn-add" onclick="addToCart('Pizza Végétarienne',850)">+</button></div></div>
-          <div class="item-card"><div class="item-name">3 Fromages</div><div class="item-desc">Sauce tomate, Gruyère, fromage fondu, édam, mozzarella</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Pizza 3 Fromages',900)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Chicken</div><div class="item-desc">Sauce tomate, poulet, fromage, poivron, champignons</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pizza Chicken',1000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Fermière</div><div class="item-desc">Sauce tomate, viande hachée, saucisse, fromage, poivron</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pizza Fermière',1000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Nirvana</div><div class="item-desc">Sauce tomate, poulet, viande hachée, saucisse, fromage, champignons</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Pizza Nirvana',1200)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Saumon Fumé</div><div class="item-desc">Sauce blanche, saumon fumé, fromage</div><div class="item-footer"><div class="item-price">1 400 DA</div><button class="btn-add" onclick="addToCart('Pizza Saumon Fumé',1400)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Pizza Capri ✦</div><div class="item-desc">Sauce tomate, poulet, 3 fromages, poivron, champignons, viande hachée, saucisse, fruits de mer, crevettes</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Pizza Capri',1500)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Végétarienne</div><div class="item-desc">Sauce tomate, fromage, poivron, oignons, aubergine, maïs, champignons</div><div class="item-footer"><div class="item-price">850 DA</div><button class="btn-add" onclick="addToCart('Pizza Végétarienne',850,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">3 Fromages</div><div class="item-desc">Sauce tomate, Gruyère, fromage fondu, édam, mozzarella</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Pizza 3 Fromages',900,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Chicken</div><div class="item-desc">Sauce tomate, poulet, fromage, poivron, champignons</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pizza Chicken',1000,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Fermière</div><div class="item-desc">Sauce tomate, viande hachée, saucisse, fromage, poivron</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pizza Fermière',1000,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Nirvana</div><div class="item-desc">Sauce tomate, poulet, viande hachée, saucisse, fromage, champignons</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Pizza Nirvana',1200,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Saumon Fumé</div><div class="item-desc">Sauce blanche, saumon fumé, fromage</div><div class="item-footer"><div class="item-price">1 400 DA</div><button class="btn-add" onclick="addToCart('Pizza Saumon Fumé',1400,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Pizza Capri ✦</div><div class="item-desc">Sauce tomate, poulet, 3 fromages, poivron, champignons, viande hachée, saucisse, fruits de mer, crevettes</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Pizza Capri',1500,this)">+</button></div></div>
         </div>
       </div>
 
       <!-- PÂTES -->
       <div class="item-panel" id="cat-pates">
         <div class="items-grid">
-          <div class="item-card"><div class="item-name">Pasta aux Trois Fromages</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Pasta 3 Fromages',900)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Pasta Poulet & Champignons Frais</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pasta Poulet Champignons',1000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Tagliatelles aux Légumes, Sauce Soja</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Tagliatelles Légumes',1000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Pasta au Saumon Fumé</div><div class="item-footer"><div class="item-price">1 400 DA</div><button class="btn-add" onclick="addToCart('Pasta Saumon Fumé',1400)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Lasagnes à la Bolognaise</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Lasagnes Bolognaise',1500)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Pasta aux Trois Fromages</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Pasta 3 Fromages',900,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Pasta Poulet & Champignons Frais</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Pasta Poulet Champignons',1000,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Tagliatelles aux Légumes, Sauce Soja</div><div class="item-footer"><div class="item-price">1 000 DA</div><button class="btn-add" onclick="addToCart('Tagliatelles Légumes',1000,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Pasta au Saumon Fumé</div><div class="item-footer"><div class="item-price">1 400 DA</div><button class="btn-add" onclick="addToCart('Pasta Saumon Fumé',1400,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Lasagnes à la Bolognaise</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Lasagnes Bolognaise',1500,this)">+</button></div></div>
         </div>
       </div>
 
       <!-- PLATS -->
       <div class="item-panel" id="cat-plats">
         <div class="items-grid">
-          <div class="item-card"><div class="item-name">Poulet Piccata</div><div class="item-desc">Au citron et câpres</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Poulet Piccata',1500)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Escalopes de Dinde Dame Blanche</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Dinde Dame Blanche',1500)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Suprême de Poulet 3 Fromages</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Suprême Poulet 3 Fromages',1500)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Poulet Frit, Sauce Camembert & Frites</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Poulet Frit Camembert',1500)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Butter Chicken & Riz Créole</div><div class="item-footer"><div class="item-price">1 600 DA</div><button class="btn-add" onclick="addToCart('Butter Chicken',1600)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Entrecôte Charcutière</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Entrecôte Charcutière',2200)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Émincé de Bœuf aux Légumes à l'Asiatique</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Émincé Bœuf Asiatique',2200)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Foie de Bœuf à la Vénitienne</div><div class="item-footer"><div class="item-price">2 100 DA</div><button class="btn-add" onclick="addToCart('Foie Bœuf Vénitienne',2100)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Tournedos de Bœuf, Sauce Échalote</div><div class="item-footer"><div class="item-price">2 500 DA</div><button class="btn-add" onclick="addToCart('Tournedos Bœuf',2500)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Poulet Piccata</div><div class="item-desc">Au citron et câpres</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Poulet Piccata',1500,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Escalopes de Dinde Dame Blanche</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Dinde Dame Blanche',1500,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Suprême de Poulet 3 Fromages</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Suprême Poulet 3 Fromages',1500,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Poulet Frit, Sauce Camembert & Frites</div><div class="item-footer"><div class="item-price">1 500 DA</div><button class="btn-add" onclick="addToCart('Poulet Frit Camembert',1500,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Butter Chicken & Riz Créole</div><div class="item-footer"><div class="item-price">1 600 DA</div><button class="btn-add" onclick="addToCart('Butter Chicken',1600,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Entrecôte Charcutière</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Entrecôte Charcutière',2200,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Émincé de Bœuf aux Légumes à l'Asiatique</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Émincé Bœuf Asiatique',2200,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Foie de Bœuf à la Vénitienne</div><div class="item-footer"><div class="item-price">2 100 DA</div><button class="btn-add" onclick="addToCart('Foie Bœuf Vénitienne',2100,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Tournedos de Bœuf, Sauce Échalote</div><div class="item-footer"><div class="item-price">2 500 DA</div><button class="btn-add" onclick="addToCart('Tournedos Bœuf',2500,this)">+</button></div></div>
         </div>
       </div>
 
       <!-- GRILLADES -->
       <div class="item-panel" id="cat-grillades">
         <div class="items-grid">
-          <div class="item-card"><div class="item-name">Escalope de Dinde Grillée</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Escalope Dinde Grillée',1200)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Escalope de Poulet Grillée</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Escalope Poulet Grillée',1200)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Cuisse de Poulet Tandoori</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Cuisse Poulet Tandoori',1200)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Brochette Mixte</div><div class="item-footer"><div class="item-price">1 900 DA</div><button class="btn-add" onclick="addToCart('Brochette Mixte',1900)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Escalope de Dinde Grillée</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Escalope Dinde Grillée',1200,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Escalope de Poulet Grillée</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Escalope Poulet Grillée',1200,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Cuisse de Poulet Tandoori</div><div class="item-footer"><div class="item-price">1 200 DA</div><button class="btn-add" onclick="addToCart('Cuisse Poulet Tandoori',1200,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Brochette Mixte</div><div class="item-footer"><div class="item-price">1 900 DA</div><button class="btn-add" onclick="addToCart('Brochette Mixte',1900,this)">+</button></div></div>
           <div class="item-card"><div class="item-name">Noisettes d'Agneau</div><div class="item-footer"><div class="item-price">2 000 DA</div><button class="btn-add" onclick="addToCart("Noisettes d'Agneau",2000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Foie de Bœuf Grillé</div><div class="item-footer"><div class="item-price">2 000 DA</div><button class="btn-add" onclick="addToCart('Foie Bœuf Grillé',2000)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Entrecôte Grillée</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Entrecôte Grillée',2200)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Filet de Bœuf Grillé</div><div class="item-footer"><div class="item-price">2 500 DA</div><button class="btn-add" onclick="addToCart('Filet Bœuf Grillé',2500)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Foie de Bœuf Grillé</div><div class="item-footer"><div class="item-price">2 000 DA</div><button class="btn-add" onclick="addToCart('Foie Bœuf Grillé',2000,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Entrecôte Grillée</div><div class="item-footer"><div class="item-price">2 200 DA</div><button class="btn-add" onclick="addToCart('Entrecôte Grillée',2200,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Filet de Bœuf Grillé</div><div class="item-footer"><div class="item-price">2 500 DA</div><button class="btn-add" onclick="addToCart('Filet Bœuf Grillé',2500,this)">+</button></div></div>
         </div>
       </div>
 
       <!-- DESSERTS -->
       <div class="item-panel" id="cat-desserts">
         <div class="items-grid">
-          <div class="item-card"><div class="item-name">Fondant au Chocolat ✦</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Fondant Chocolat',450)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Tiramisu</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Tiramisu',450)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crème Renversée</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Crème Renversée',450)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crème Brûlée</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Crème Brûlée',450)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Mousse au Chocolat</div><div class="item-footer"><div class="item-price">350 DA</div><button class="btn-add" onclick="addToCart('Mousse Chocolat',350)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crêpes Nutella</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Crêpes Nutella',400)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crumble</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Crumble',500)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Gaufre au Nutella</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Gaufre Nutella',500)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crêpes Maison</div><div class="item-footer"><div class="item-price">600 DA</div><button class="btn-add" onclick="addToCart('Crêpes Maison',600)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Profiteroles</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Profiteroles',900)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Crêpes Suzette</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Crêpes Suzette',800)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Tarte aux Pommes</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Tarte Pommes',800)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Fondant au Chocolat ✦</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Fondant Chocolat',450,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Tiramisu</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Tiramisu',450,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Crème Renversée</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Crème Renversée',450,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Crème Brûlée</div><div class="item-footer"><div class="item-price">450 DA</div><button class="btn-add" onclick="addToCart('Crème Brûlée',450,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Mousse au Chocolat</div><div class="item-footer"><div class="item-price">350 DA</div><button class="btn-add" onclick="addToCart('Mousse Chocolat',350,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Crêpes Nutella</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Crêpes Nutella',400,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Crumble</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Crumble',500,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Gaufre au Nutella</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Gaufre Nutella',500,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Crêpes Maison</div><div class="item-footer"><div class="item-price">600 DA</div><button class="btn-add" onclick="addToCart('Crêpes Maison',600,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Profiteroles</div><div class="item-footer"><div class="item-price">900 DA</div><button class="btn-add" onclick="addToCart('Profiteroles',900,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Crêpes Suzette</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Crêpes Suzette',800,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Tarte aux Pommes</div><div class="item-footer"><div class="item-price">800 DA</div><button class="btn-add" onclick="addToCart('Tarte Pommes',800,this)">+</button></div></div>
         </div>
       </div>
 
       <!-- GLACIER -->
       <div class="item-panel" id="cat-glacier">
         <div class="items-grid">
-          <div class="item-card glace-card"><div class="item-name">Glace Amarénas ✦</div><div class="item-footer"><div class="item-price item-price-glace">1 300 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Glace Amarénas',1300)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe GM Style</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe GM Style',800)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe GM</div><div class="item-footer"><div class="item-price item-price-glace">400 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe GM',400)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe Médium Style</div><div class="item-footer"><div class="item-price item-price-glace">700 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe Médium Style',700)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe Médium</div><div class="item-footer"><div class="item-price item-price-glace">300 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe Médium',300)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe PM Style</div><div class="item-footer"><div class="item-price item-price-glace">500 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe PM Style',500)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Coupe PM</div><div class="item-footer"><div class="item-price item-price-glace">200 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe PM',200)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Banana Split</div><div class="item-footer"><div class="item-price item-price-glace">1 000 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Banana Split',1000)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Chocolat Liégeois</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Chocolat Liégeois',800)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Yaourt aux Fruits</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Yaourt aux Fruits',800)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Gaufre aux Fruits</div><div class="item-footer"><div class="item-price item-price-glace">600 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Gaufre aux Fruits',600)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Crêpe Maison (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">600 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Crêpe Maison Glacier',600)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Fondant au Chocolat (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">450 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Fondant Glacier',450)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Tiramisu (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">450 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Tiramisu Glacier',450)">+</button></div></div>
-          <div class="item-card glace-card"><div class="item-name">Sorbet au Citron</div><div class="item-footer"><div class="item-price item-price-glace">500 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Sorbet Citron',500)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Glace Amarénas ✦</div><div class="item-footer"><div class="item-price item-price-glace">1 300 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Glace Amarénas',1300,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Coupe GM Style</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe GM Style',800,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Coupe GM</div><div class="item-footer"><div class="item-price item-price-glace">400 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe GM',400,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Coupe Médium Style</div><div class="item-footer"><div class="item-price item-price-glace">700 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe Médium Style',700,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Coupe Médium</div><div class="item-footer"><div class="item-price item-price-glace">300 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe Médium',300,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Coupe PM Style</div><div class="item-footer"><div class="item-price item-price-glace">500 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe PM Style',500,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Coupe PM</div><div class="item-footer"><div class="item-price item-price-glace">200 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Coupe PM',200,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Banana Split</div><div class="item-footer"><div class="item-price item-price-glace">1 000 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Banana Split',1000,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Chocolat Liégeois</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Chocolat Liégeois',800,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Yaourt aux Fruits</div><div class="item-footer"><div class="item-price item-price-glace">800 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Yaourt aux Fruits',800,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Gaufre aux Fruits</div><div class="item-footer"><div class="item-price item-price-glace">600 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Gaufre aux Fruits',600,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Crêpe Maison (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">600 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Crêpe Maison Glacier',600,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Fondant au Chocolat (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">450 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Fondant Glacier',450,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Tiramisu (Glacier)</div><div class="item-footer"><div class="item-price item-price-glace">450 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Tiramisu Glacier',450,this)">+</button></div></div>
+          <div class="item-card glace-card"><div class="item-name">Sorbet au Citron</div><div class="item-footer"><div class="item-price item-price-glace">500 DA</div><button class="btn-add btn-add-glace" onclick="addToCart('Sorbet Citron',500,this)">+</button></div></div>
         </div>
       </div>
 
       <!-- BOISSONS -->
       <div class="item-panel" id="cat-boissons">
         <div class="items-grid">
-          <div class="item-card"><div class="item-name">Eau PM</div><div class="item-footer"><div class="item-price">60 DA</div><button class="btn-add" onclick="addToCart('Eau PM',60)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Eau GM</div><div class="item-footer"><div class="item-price">90 DA</div><button class="btn-add" onclick="addToCart('Eau GM',90)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Boisson Gazeuse PM</div><div class="item-footer"><div class="item-price">150 DA</div><button class="btn-add" onclick="addToCart('Boisson Gazeuse PM',150)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Boisson Gazeuse GM</div><div class="item-footer"><div class="item-price">250 DA</div><button class="btn-add" onclick="addToCart('Boisson Gazeuse GM',250)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Jus PM</div><div class="item-footer"><div class="item-price">150 DA</div><button class="btn-add" onclick="addToCart('Jus PM',150)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Jus GM</div><div class="item-footer"><div class="item-price">250 DA</div><button class="btn-add" onclick="addToCart('Jus GM',250)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Jus Pressé</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Jus Pressé',400)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Mojito</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Mojito',400)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Jus Cocktail Maison</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Jus Cocktail Maison',400)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Canette Soda</div><div class="item-footer"><div class="item-price">150 / 250 DA</div><button class="btn-add" onclick="addToCart('Canette Soda',150)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Canette Importation</div><div class="item-footer"><div class="item-price">600 DA</div><button class="btn-add" onclick="addToCart('Canette Importation',600)">+</button></div></div>
-          <div class="item-card"><div class="item-name">Kibana</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Kibana',500)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Eau PM</div><div class="item-footer"><div class="item-price">60 DA</div><button class="btn-add" onclick="addToCart('Eau PM',60,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Eau GM</div><div class="item-footer"><div class="item-price">90 DA</div><button class="btn-add" onclick="addToCart('Eau GM',90,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Boisson Gazeuse PM</div><div class="item-footer"><div class="item-price">150 DA</div><button class="btn-add" onclick="addToCart('Boisson Gazeuse PM',150,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Boisson Gazeuse GM</div><div class="item-footer"><div class="item-price">250 DA</div><button class="btn-add" onclick="addToCart('Boisson Gazeuse GM',250,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Jus PM</div><div class="item-footer"><div class="item-price">150 DA</div><button class="btn-add" onclick="addToCart('Jus PM',150,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Jus GM</div><div class="item-footer"><div class="item-price">250 DA</div><button class="btn-add" onclick="addToCart('Jus GM',250,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Jus Pressé</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Jus Pressé',400,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Mojito</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Mojito',400,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Jus Cocktail Maison</div><div class="item-footer"><div class="item-price">400 DA</div><button class="btn-add" onclick="addToCart('Jus Cocktail Maison',400,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Canette Soda</div><div class="item-footer"><div class="item-price">150 / 250 DA</div><button class="btn-add" onclick="addToCart('Canette Soda',150,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Canette Importation</div><div class="item-footer"><div class="item-price">600 DA</div><button class="btn-add" onclick="addToCart('Canette Importation',600,this)">+</button></div></div>
+          <div class="item-card"><div class="item-name">Kibana</div><div class="item-footer"><div class="item-price">500 DA</div><button class="btn-add" onclick="addToCart('Kibana',500,this)">+</button></div></div>
         </div>
       </div>
     </div>
@@ -411,7 +414,8 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
     <h2>Commande reçue !</h2>
     <p>Merci <strong id="successName" style="color:var(--or)"></strong> ! Votre commande a bien été enregistrée.<br><br>
     Nous vous appelons au <strong id="successTel" style="color:var(--or)"></strong> dans les <strong style="color:var(--or)">10 minutes</strong> pour confirmer votre commande avant de commencer la préparation.</p>
-    <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    <a id="waBtn" href="#" target="_blank" class="btn-back" style="background:#25d366;border-color:#25d366;margin-bottom:10px"><i class="fab fa-whatsapp"></i> Confirmer via WhatsApp</a>
+    <a href="index.html" class="btn-back" style="background:transparent;border:1px solid rgba(201,168,76,.3)"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
   </div>
 </div>
 
@@ -436,7 +440,17 @@ function showCat(id,btn){
   btn.classList.add('active');
 }
 let cart={};let delFee=300;let delMode='livraison';
-function addToCart(name,price){if(!cart[name])cart[name]={price,qty:0};cart[name].qty++;renderCart();}
+function addToCart(name,price,btn){
+  if(!cart[name])cart[name]={price,qty:0};
+  cart[name].qty++;
+  if(btn){
+    const card=btn.closest('.item-card');
+    card.classList.remove('adding');void card.offsetWidth;card.classList.add('adding');
+    btn.textContent='✓';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent='+';btn.classList.remove('done');},700);
+  }
+  renderCart();
+}
 function changeQty(name,d){cart[name].qty+=d;if(cart[name].qty<=0)delete cart[name];renderCart();}
 function selectDel(el,mode,fee){
   document.querySelectorAll('.delivery-opt').forEach(o=>o.classList.remove('selected'));
@@ -471,21 +485,73 @@ function renderCart(){
   document.getElementById('addrGroup').classList.toggle('show',delMode==='livraison');
   setStep(2);
 }
+// --- Field restrictors ---
+document.addEventListener('DOMContentLoaded',()=>{
+  const telInput=document.getElementById('clientTel');
+  if(telInput){
+    telInput.addEventListener('input',function(){
+      this.value=this.value.replace(/\D/g,'').slice(0,10);
+    });
+  }
+  const prenomInput=document.getElementById('clientPrenom');
+  if(prenomInput){
+    prenomInput.addEventListener('input',function(){
+      this.value=this.value.replace(/[^a-zA-ZÀ-ÿ\s\-']/g,'');
+    });
+  }
+  const nomInput=document.getElementById('clientNom');
+  if(nomInput){
+    nomInput.addEventListener('input',function(){
+      this.value=this.value.replace(/[^a-zA-ZÀ-ÿ\s\-']/g,'');
+    });
+  }
+});
+
 function placeOrder(){
   const prenom=document.getElementById('clientPrenom').value.trim();
-  const tel=document.getElementById('clientTel').value.trim();
+  const nom=(document.getElementById('clientNom')||{value:''}).value.trim();
+  const tel=document.getElementById('clientTel').value.replace(/\s/g,'');
   const addr=document.getElementById('clientAddr').value.trim();
   clearErrors();let ok=true;
-  if(!prenom){showError('clientPrenom','Ce champ est obligatoire');ok=false;}
+  if(prenom.length<2){showError('clientPrenom','Prénom requis (min 2 lettres)');ok=false;}
   if(!tel){showError('clientTel','Votre numéro est requis pour confirmer la commande');ok=false;}
-  if(delMode==='livraison'&&!addr){showError('clientAddr','Adresse de livraison requise');ok=false;}
+  else if(!/^0[5-7]\d{8}$/.test(tel)){showError('clientTel','Numéro invalide — 10 chiffres : ex 0770 00 00 00');ok=false;}
+  if(delMode==='livraison'&&addr.length<5){showError('clientAddr','Adresse trop courte — précisez votre rue et quartier');ok=false;}
   if(!ok) return;
+  saveOrder(prenom,nom,tel,addr);
   setStep(3);
   document.getElementById('successName').textContent=prenom;
-  document.getElementById('successTel').textContent=tel;
+  document.getElementById('successTel').textContent=tel.replace(/(\d{4})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4');
+  buildWhatsApp(prenom,tel,addr);
   document.getElementById('successOverlay').classList.add('show');
 }
-function showError(id,msg){const el=document.getElementById(id);el.style.borderColor='rgba(255,80,80,.5)';const e=document.createElement('span');e.className='field-error';e.textContent=msg;el.parentNode.appendChild(e);}
+function saveOrder(prenom,nom,tel,addr){
+  try{
+    const orders=JSON.parse(localStorage.getItem('capri_orders')||'[]');
+    orders.unshift({
+      id:Date.now(),
+      date:new Date().toLocaleString('fr-DZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+      prenom,nom,tel,addr,mode:delMode,
+      items:Object.entries(cart).map(([name,{price,qty}])=>({name,price,qty})),
+      total:Object.values(cart).reduce((s,{price,qty})=>s+price*qty,0)+delFee,
+      status:'nouveau'
+    });
+    localStorage.setItem('capri_orders',JSON.stringify(orders));
+  }catch(e){}
+}
+function buildWhatsApp(prenom,tel,addr){
+  const lines=['🍽️ NOUVELLE COMMANDE — Capri & Amarenas',''];
+  lines.push('👤 '+prenom+' — '+tel);
+  if(delMode==='livraison') lines.push('📍 '+addr+' (Livraison +300 DA)');
+  else lines.push('🛍️ À emporter');
+  lines.push('');
+  Object.entries(cart).forEach(([name,{price,qty}])=>lines.push('• '+name+' x'+qty+' — '+(price*qty).toLocaleString()+' DA'));
+  const sub=Object.values(cart).reduce((s,{price,qty})=>s+price*qty,0);
+  lines.push('');lines.push('Total : '+(sub+delFee).toLocaleString()+' DA');
+  const wa=document.getElementById('waBtn');
+  if(wa) wa.href='https://wa.me/213773191233?text='+encodeURIComponent(lines.join('\n'));
+}
+function showError(id,msg){const el=document.getElementById(id);if(!el)return;el.style.borderColor='rgba(255,80,80,.5)';const e=document.createElement('span');e.className='field-error';e.textContent=msg;el.parentNode.appendChild(e);}
 function clearErrors(){document.querySelectorAll('.field-error').forEach(e=>e.remove());document.querySelectorAll('#customerForm input').forEach(i=>i.style.borderColor='');}
 (function initItemImages(){
   const u=id=>'https://images.unsplash.com/'+id+'?w=144&h=144&fit=crop&auto=format';
