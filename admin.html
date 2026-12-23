@@ -71,6 +71,7 @@ details .btn{margin-top:10px}
 
 .btn.pos{width:100%;color:var(--or-light);border-color:rgba(201,168,76,.5);margin:4px 0}
 .del{margin-top:12px}
+.save{margin-bottom:44px}.save p{color:var(--muted);margin-bottom:10px;max-width:62ch}
 .month{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:14px}
 .month select{min-width:200px}
 .tiles{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px}
@@ -163,6 +164,7 @@ dialog .field{margin:14px 0}
   </header>
   <div class="bar alert" id="net" role="alert" hidden>Connexion perdue : les nouvelles commandes n'arrivent plus. Vérifiez le réseau.</div>
   <div class="bar warn" id="soundBar" hidden><span>Le son est coupé : vous n'entendrez pas les nouvelles commandes.</span><button type="button" class="btn main" id="soundBtn">Activer le son</button></div>
+  <div class="bar warn" id="backupBar" hidden><span>Pensez à sauvegarder les commandes, une fois par semaine.</span><button type="button" class="btn main" id="backupNow">Sauvegarder</button></div>
   <div class="bar warn" id="closedBar" hidden>Les commandes en ligne sont suspendues : les clients ne peuvent plus commander.</div>
   <main>
     <section id="live" class="board">
@@ -174,6 +176,9 @@ dialog .field{margin:14px 0}
     <section id="history" class="panel" hidden>
       <div class="month"><h2>Statistiques</h2><div><label for="month">Mois</label><select id="month"></select></div></div>
       <div id="stats" aria-live="polite"></div>
+      <div class="save"><h2>Sauvegarde</h2><p id="backupInfo"></p>
+        <p>Télécharge une copie des commandes, de la carte et des réglages. Le fichier contient les coordonnées des clients : gardez-le pour vous, sur l'ordinateur et sur une clé USB.</p>
+        <button type="button" class="btn" id="backupBtn"><i class="fa-solid fa-download" aria-hidden="true"></i>Télécharger une sauvegarde</button></div>
       <h2>Commandes passées</h2>
       <form class="filters" id="filters">
         <div><label for="from">Du</label><input type="date" id="from" required></div>

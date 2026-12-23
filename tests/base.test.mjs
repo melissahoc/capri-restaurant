@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { IDS, startDb } from './base-locale.mjs';
 
+const PAR_IP = process.env.VERSION === 'complete' ? 20 : 40;
 let db;
 before(async () => { db = await startDb(process.env.VERSION || 'finale'); });
 after(() => db?.stop());
@@ -54,15 +55,15 @@ test('commandes suspendues ou numéro bloqué : refus', async () => {
   await admin('select public.admin_block_phone($1,false)', ['0550000000']);
   await commander(demande());
 });
-test('limites : 2 demandes en attente par téléphone, 20 par adresse IP', async () => {
+test('limites : 2 demandes en attente par téléphone, et par adresse IP', async () => {
   await commander(demande()); await commander(demande());
   await assert.rejects(commander(demande()), /déjà des demandes/);
-  for (let i = 0; i < 20; i++) await commander(demande({ tel: '06600000' + String(i).padStart(2, '0') }), '10.0.0.1');
+  for (let i = 0; i < PAR_IP; i++) await commander(demande({ tel: '06600000' + String(i).padStart(2, '0') }), '10.0.0.1');
   await assert.rejects(commander(demande({ tel: '0670000000' }), '10.0.0.1'), /Trop de demandes/);
 });
 test('limite par adresse IP : un x-forwarded-for inventé ne la contourne pas', async () => {
   const depuis = i => ({ 'cf-connecting-ip': '10.0.0.2', 'x-forwarded-for': `1.2.3.${i}, 10.0.0.2` });
-  for (let i = 0; i < 20; i++) await commander(demande({ tel: '06610000' + String(i).padStart(2, '0') }), depuis(i));
+  for (let i = 0; i < PAR_IP; i++) await commander(demande({ tel: '06610000' + String(i).padStart(2, '0') }), depuis(i));
   await assert.rejects(commander(demande({ tel: '0671000000' }), depuis(99)), /Trop de demandes/);
 });
 test('horaires au fuseau d’Alger, fermé le vendredi', async () => {

@@ -225,7 +225,7 @@
   }
   function renderShell() {
     const open = state.menu.orders_open, btn = $('openBtn');
-    $('closedBar').hidden = open; $('navHist').hidden = state.role !== 'responsable';
+    $('closedBar').hidden = open; $('navHist').hidden = state.role !== 'responsable'; backupBar();
     btn.hidden = state.role !== 'responsable';
     btn.textContent = open ? 'Suspendre les commandes' : 'Rouvrir les commandes';
     btn.onclick = open ? suspendDialog : () => act(btn, 'admin_set_open', { p_open: true }, 'Commandes rouvertes');
@@ -295,6 +295,24 @@
       hours[d] = [o, c];
     }
     if (await act($('hoursSave'), 'admin_set_hours', { p_hours: hours }, 'Horaires enregistrés')) renderHours();
+  }
+
+  // ---------- Sauvegarde : responsable seulement, rappel chaque semaine ----------
+  function backupBar() {
+    const last = state.last_backup, jours = last ? Math.floor((Date.now() - new Date(last)) / 864e5) : Infinity;
+    $('backupBar').hidden = state.role !== 'responsable' || last === undefined || jours < 7;
+    $('backupInfo').textContent = last ? 'Dernière sauvegarde : ' + new Date(last).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Algiers' }) + '.' : 'Aucune sauvegarde pour le moment.';
+  }
+  async function backup(e) {
+    const btn = e.currentTarget; btn.disabled = true;
+    try {
+      const data = await call('admin_backup'), url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+      const a = h('a', { href: url, download: `sauvegarde-capri-${today()}.json` });
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      state.last_backup = data.date; backupBar();
+      toast(`Sauvegarde téléchargée : ${data.orders.length} commande${data.orders.length > 1 ? 's' : ''}. Gardez ce fichier en lieu sûr.`);
+    } catch (err) { if (err.denied) leave(err.message); else toast(err.message); }
+    finally { btn.disabled = false; }
   }
 
   // ---------- Historique et statistiques : responsable seulement ----------
@@ -386,6 +404,7 @@
   document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
   $('filters').addEventListener('submit', e => e.preventDefault());
   $('month').addEventListener('change', pickMonth);
+  for (const id of ['backupBtn', 'backupNow']) $(id).addEventListener('click', backup);
   $('from').addEventListener('change', loadHistory); $('to').addEventListener('change', loadHistory);
   $('menuQ').addEventListener('input', renderMenu); $('menuOff').addEventListener('change', renderMenu);
   document.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => { menuPlace = b.dataset.place; renderMenu(); }));
