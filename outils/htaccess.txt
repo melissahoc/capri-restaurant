@@ -1,6 +1,7 @@
 AddDefaultCharset UTF-8
 AddType image/webp .webp
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 Options -Indexes
 
 <IfModule mod_rewrite.c>

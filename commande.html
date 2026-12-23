@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0805">
 <title>Commander pizza, plats et glaces à Tizi Ouzou | Capri &amp; Amarenas</title>
 <meta name="description" content="Livraison ou retrait à Tizi Ouzou : pizzas, pâtes, grillades et glaces de Capri &amp; Amarenas. Le restaurant vous appelle pour confirmer.">
 <meta property="og:title" content="Commander pizza, plats et glaces à Tizi Ouzou | Capri &amp; Amarenas">
@@ -11,9 +13,12 @@
 <meta property="og:locale" content="fr_FR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <style>
+.fas,.fab,.fa-solid,.fa-brands{display:inline-block;min-width:1em;min-height:1em}
 :root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--terra:#a0522d;--cream:#f5efe6;--muted:#9a8f7e;--glace:#f29bbd}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
@@ -51,7 +56,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .nav-overlay-socials a:hover{color:var(--or)}
 
 .page-hero{padding-top:80px;min-height:240px;background:var(--noir2);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
-.page-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&auto=format&fit=crop') center/cover;opacity:.1}
+.page-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=50&auto=format&fit=crop') center/cover;opacity:.1}
 .page-hero-content{position:relative;z-index:1;padding:50px 20px}
 .page-hero-eyebrow{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--or);margin-bottom:14px}
 .page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:300}
@@ -102,7 +107,8 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .item-img-icon{display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.14);color:var(--or);font-size:1.35rem}
 .glace-card .item-img-icon{background:rgba(242,155,189,.06);border-color:rgba(242,155,189,.16);color:var(--glace)}
 .item-off{opacity:.5}
-.items-loading{color:var(--muted);padding:24px 0}
+.items-loading{color:var(--muted);padding:24px 0;min-height:100vh}
+.places:empty{min-height:76px}.menu-nav:empty{min-height:82px}@media(max-width:768px){.menu-nav:empty{min-height:124px}}
 .closed-banner{padding:20px 24px;border-block:1px solid rgba(224,154,48,.6);background:#4d3410;text-align:center;font-size:1.05rem;line-height:1.5}
 .closed-banner strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;line-height:1.15}
 .closed-banner a{color:var(--or-light)}

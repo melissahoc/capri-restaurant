@@ -3,16 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0805">
 <title>Capri &amp; Amarenas, restaurant italien et glacier à Tizi Ouzou</title>
 <meta name="description" content="Restaurant italien, pizzeria et glacier à Tizi Ouzou depuis 2008. Pizzas, pâtes, grillades, viandes maturées et glaces, route des Carrières. Tél. 0773 19 12 33.">
 <meta property="og:title" content="Capri &amp; Amarenas, restaurant italien et glacier à Tizi Ouzou">
 <meta property="og:description" content="Restaurant italien, pizzeria et glacier à Tizi Ouzou depuis 2008. Pizzas, pâtes, grillades, viandes maturées et glaces, route des Carrières. Tél. 0773 19 12 33.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<link rel="preload" as="image" media="(max-width:768px)" href="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&auto=format&fit=crop&q=60" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:769px)" href="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&auto=format&fit=crop&q=65" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <script type="application/ld+json" id="ficheGoogle">
 {
  "@context": "https://schema.org",
@@ -95,6 +101,7 @@
 }
 </script>
 <style>
+.fas,.fab,.fa-solid,.fa-brands{display:inline-block;min-width:1em;min-height:1em}
 :root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--terra:#a0522d;--cream:#f5efe6;--muted:#9a8f7e;--glace:#f29bbd;--white:#fff}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -141,7 +148,8 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 
 /* HERO */
 .hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&auto=format&fit=crop&q=85') center/cover no-repeat;transform:scale(1.06);transition:transform 10s ease}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&auto=format&fit=crop&q=65') center/cover no-repeat;transform:scale(1.06);transition:transform 10s ease}
+@media(max-width:768px){.hero-bg{background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&auto=format&fit=crop&q=60')}}
 .hero:hover .hero-bg{transform:scale(1.02)}
 .hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 75% 62% at 50% 50%,rgba(10,8,5,.74),rgba(10,8,5,.42) 70%,rgba(10,8,5,.5))}
 .hero-content{position:relative;z-index:1;text-align:center;padding:0 20px;max-width:1100px}
@@ -442,9 +450,9 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
 <section class="about">
   <div class="about-inner">
     <div class="about-imgs reveal">
-      <img class="about-img1" src="img/interieur.jpg" alt="Salle du restaurant Capri à Tizi Ouzou">
-      <img class="about-img2" src="img/plat-grillades.jpg" alt="Assiette de grillades du restaurant Capri">
-      <img class="about-img-accent" src="img/chef.jpg" alt="Le chef du restaurant Capri en cuisine">
+      <img loading="lazy" class="about-img1" src="img/interieur.jpg" alt="Salle du restaurant Capri à Tizi Ouzou">
+      <img loading="lazy" class="about-img2" src="img/plat-grillades.jpg" alt="Assiette de grillades du restaurant Capri">
+      <img loading="lazy" class="about-img-accent" src="img/chef.jpg" alt="Le chef du restaurant Capri en cuisine">
     </div>
     <div class="reveal">
       <div class="section-eyebrow">Notre histoire</div>
@@ -527,27 +535,27 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
   </div>
   <div class="gallery-grid">
     <div class="gallery-item">
-      <img src="img/tagliatelle.jpg" alt="Tagliatelles aux crevettes">
+      <img loading="lazy" src="img/tagliatelle.jpg" alt="Tagliatelles aux crevettes">
       <div class="gallery-label"><span>Pâtes Fraîches</span>Tagliatelles aux crevettes</div>
     </div>
     <div class="gallery-item">
-      <img src="img/plat-grillades.jpg" alt="Assiette de grillades du restaurant Capri">
+      <img loading="lazy" src="img/plat-grillades.jpg" alt="Assiette de grillades du restaurant Capri">
       <div class="gallery-label"><span>Grillades</span>Poissons & viandes</div>
     </div>
     <div class="gallery-item">
-      <img src="img/award-2024.jpg" alt="Meilleur Restaurant 2024">
+      <img loading="lazy" src="img/award-2024.jpg" alt="Meilleur Restaurant 2024">
       <div class="gallery-label"><span>N°1 T.O. 2024</span>Meilleur restaurant</div>
     </div>
     <div class="gallery-item">
-      <img src="img/chef.jpg" alt="Notre chef">
+      <img loading="lazy" src="img/chef.jpg" alt="Notre chef">
       <div class="gallery-label"><span>En Cuisine</span>L'art du détail</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&auto=format&fit=crop" alt="Pizza Capri">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=60&auto=format&fit=crop" alt="Pizza Capri">
       <div class="gallery-label"><span>Pizzas Capri</span>Faites à la main</div>
     </div>
     <div class="gallery-item">
-      <img src="img/facade.jpg" alt="Façade du restaurant Capri, route des Carrières à Tizi Ouzou">
+      <img loading="lazy" src="img/facade.jpg" alt="Façade du restaurant Capri, route des Carrières à Tizi Ouzou">
       <div class="gallery-label"><span>Restaurant Capri</span>Route des Carrières</div>
     </div>
   </div>
@@ -557,7 +565,7 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
 <section class="glacier">
   <div class="glacier-inner" style="max-width:1200px;margin:0 auto">
     <div class="glacier-visual reveal">
-      <img class="glacier-img-main" src="img/amarenas-coupe.webp" alt="Coupe glacée aux cerises et à la chantilly">
+      <img loading="lazy" class="glacier-img-main" src="img/amarenas-coupe.webp" alt="Coupe glacée aux cerises et à la chantilly">
       <img class="glacier-img-second" src="img/amarenas-bacs.jpg" alt="Bacs de glaces de plusieurs couleurs" loading="lazy">
       <div class="glacier-badge">
         <strong>100%</strong>
@@ -593,7 +601,7 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
     </div>
     <div class="events-grid">
       <div class="event-card reveal">
-        <img class="event-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&auto=format&fit=crop" alt="Anniversaires">
+        <img loading="lazy" class="event-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&q=60&auto=format&fit=crop" alt="Anniversaires">
         <div class="event-overlay"></div>
         <div class="event-content">
           <div class="event-tag">Célébrations</div>
@@ -603,7 +611,7 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
         </div>
       </div>
       <div class="event-card reveal">
-        <img class="event-img" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700&auto=format&fit=crop" alt="Affaires">
+        <img loading="lazy" class="event-img" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700&q=60&auto=format&fit=crop" alt="Affaires">
         <div class="event-overlay"></div>
         <div class="event-content">
           <div class="event-tag">Business</div>
@@ -613,7 +621,7 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
         </div>
       </div>
       <div class="event-card reveal">
-        <img class="event-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&auto=format&fit=crop" alt="Mariage">
+        <img loading="lazy" class="event-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=60&auto=format&fit=crop" alt="Mariage">
         <div class="event-overlay"></div>
         <div class="event-content">
           <div class="event-tag">Événements</div>
@@ -667,7 +675,7 @@ footer{background:var(--noir2);padding:72px 60px 32px;border-top:1px solid rgba(
 <section class="infos">
   <div class="infos-inner">
     <a class="infos-map reveal" href="https://www.google.com/maps/dir/?api=1&destination=P2CR%2B4X4%2CTizi+Ouzou" target="_blank" title="Ouvrir l'itinéraire dans Google Maps" style="display:block;text-decoration:none">
-      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&auto=format&fit=crop" alt="Tizi Ouzou">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=700&q=60&auto=format&fit=crop" alt="Tizi Ouzou">
       <div class="infos-map-overlay">
         <div class="map-pin"><i class="fa-solid fa-location-dot"></i></div>
         <span class="map-label">Tizi Ouzou, Algérie</span>

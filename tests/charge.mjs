@@ -5,7 +5,7 @@ const db = await startDb();
 const pct = (t, p) => Math.round(t.sort((a, b) => a - b)[Math.ceil(t.length * p) - 1]) + ' ms';
 const mesure = async f => { const d = performance.now(); try { return { r: await f(), ms: performance.now() - d }; } catch (e) { return { e: e.message, ms: performance.now() - d }; } };
 try {
-  const N = 100, demandes = Array.from({ length: N }, (_, i) => ({ client_key: randomUUID(), prenom: 'Client ' + i, tel: '0550' + String(100000 + i), mode: i % 2 ? 'emporter' : 'livraison',
+  const N = Number(process.argv[2] || 100), demandes = Array.from({ length: N }, (_, i) => ({ client_key: randomUUID(), prenom: 'Client ' + i, tel: '0550' + String(100000 + i), mode: i % 2 ? 'emporter' : 'livraison',
     addr: 'Rue du test', note: 'sans fromage', items: [{ id: 'pizza-capri', qty: 1 + i % 3 }, { id: 'coupe-pm', qty: 2 }] }));
   const envoyer = (d, i) => mesure(async () => (await db.as(null, 'select public.create_order_complete($1) r', [d], '10.0.0.' + i))[0].r);
   // chaque client envoie deux fois (double appui), pendant que 5 écrans relisent les commandes
