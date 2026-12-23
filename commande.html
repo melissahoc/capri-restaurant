@@ -55,7 +55,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .nav-overlay-socials a{color:var(--muted);font-size:1rem;text-decoration:none;transition:color .3s}
 .nav-overlay-socials a:hover{color:var(--or)}
 
-.page-hero{padding-top:80px;min-height:240px;background:var(--noir2);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.page-hero{padding-top:80px;min-height:260px;background:var(--noir2);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .page-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=50&auto=format&fit=crop') center/cover;opacity:.1}
 .page-hero-content{position:relative;z-index:1;padding:50px 20px}
 .page-hero-eyebrow{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--or);margin-bottom:14px}
@@ -110,6 +110,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .items-loading{color:var(--muted);padding:24px 0;min-height:100vh}
 .places:empty{min-height:76px}.menu-nav:empty{min-height:82px}@media(max-width:768px){.menu-nav:empty{min-height:124px}}
 .closed-banner{padding:20px 24px;border-block:1px solid rgba(224,154,48,.6);background:#4d3410;text-align:center;font-size:1.05rem;line-height:1.5}
+.closed-banner:empty{min-height:98px}@media(max-width:768px){.closed-banner:empty{min-height:123px}}@media(max-width:480px){.closed-banner:empty{min-height:180px}}@media(max-width:340px){.closed-banner:empty{min-height:205px}}
 .closed-banner strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;line-height:1.15}
 .closed-banner a{color:var(--or-light)}
 .btn-pos{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px;background:none;border:1px solid rgba(201,168,76,.45);color:var(--or-light);font:500 .95rem 'Jost',sans-serif;cursor:pointer}
@@ -257,6 +258,10 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 </div>
 
 <div class="closed-banner" id="closedBanner" role="status" hidden></div>
+<script>
+// Réserve la place du message de fermeture pour éviter un saut ; js/commande.js décide ensuite avec les vrais horaires.
+(function(){var d=new Date(Date.now()+36e5),m=d.getUTCHours()*60+d.getUTCMinutes();if(d.getUTCDay()===5||m<690||m>=1320)document.getElementById('closedBanner').hidden=false})();
+</script>
 <div class="process-banner">
   <div class="process-steps">
     <div class="process-step active" id="step1">

@@ -22,6 +22,9 @@ const userOf = req => {
   try { return JSON.parse(Buffer.from(req.headers.authorization.split('.')[1], 'base64url')).sub || null; } catch { return null; }
 };
 
+// Mêmes règles de sécurité que chez Cloudflare (fichier _headers), pour que les essais les vérifient aussi.
+const REGLES = (await readFile(new URL('../_headers', import.meta.url), 'utf8')).split(/\r?\n(?=\/)/).map(b => [b.split(/\r?\n/)[0], /Content-Security-Policy: (.+)/.exec(b)?.[1].trim()]);
+const csp = path => REGLES.filter(([p, r]) => r && (p === '/*' || p === path.replace(/\.html$/, ''))).map(x => x[1]);
 const server = createServer(async (req, res) => {
   const json = (code, body) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(body === undefined ? '' : JSON.stringify(body)); };
   try {
@@ -47,7 +50,7 @@ const server = createServer(async (req, res) => {
     const file = normalize(ROOT + sep + (path === '/' ? 'index.html' : path));
     if (!file.startsWith(ROOT) || !TYPES[extname(file)]) return json(404, {});
     const data = await readFile(file);
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] + '; charset=utf-8', 'cache-control': 'no-store' });
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] + '; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': csp(path) });
     res.end(data);
   } catch (e) { json(e.code === 'ENOENT' ? 404 : 500, {}); }
 });

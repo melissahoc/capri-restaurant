@@ -9,9 +9,9 @@ with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     for f in fichiers:
         nom, data = f.relative_to(racine).as_posix(), f.read_bytes()
         if nom == 'confidentialite.html':
-            # Hors de GitHub Pages, GitHub ne reçoit plus rien.
-            assert data.count(b': GitHub, Google') == 1
-            data = data.replace(b': GitHub, Google', b': Google')
+            # Chez un autre hébergeur, ni Cloudflare (hébergement) ni GitHub ne servent les pages ; Cloudflare fournit encore les icônes.
+            assert data.count(': Cloudflare, qui héberge le site, GitHub, Google'.encode()) == 1
+            data = data.replace(', qui héberge le site, GitHub, Google'.encode(), b', Google')
         if re.search(rb'service_role|sb_secret_', data): sys.exit(f'Clé secrète dans {nom} : arrêt.')
         n = data.count(b'class="todo"'); restes += n
         if n: print(f'{nom} : {n} information(s) à compléter')
