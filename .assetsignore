@@ -1,0 +1,10 @@
+# Seules les pages du site sont publiées ; les tests, outils et scripts de la base restent à part.
+/*
+!/*.html
+!/favicon.svg
+!/robots.txt
+!/sitemap.xml
+!/css
+!/js
+!/img
+!/complete

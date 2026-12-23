@@ -1,0 +1,6 @@
+{
+  // Hébergement Cloudflare : site statique, sans programme côté serveur.
+  "name": "capri-amarenas",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "not_found_handling": "404-page" }
+}
