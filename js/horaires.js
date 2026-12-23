@@ -27,8 +27,19 @@ window.CapriHoraires = (() => {
     return '';
   }
 
+  // Les horaires lus par Google (page d'accueil) suivent aussi ceux de la gestion.
+  function fiche(hours) {
+    const el = document.getElementById('ficheGoogle');
+    if (!el) return;
+    const data = JSON.parse(el.textContent), noms = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    for (const lieu of data['@graph']) lieu.openingHoursSpecification = SEMAINE.filter(d => hours[d]).map(d =>
+      ({ '@type': 'OpeningHoursSpecification', dayOfWeek: noms[d], opens: hours[d][0], closes: hours[d][1] === '24:00' ? '23:59' : hours[d][1] }));
+    el.textContent = JSON.stringify(data);
+  }
+
   const api = { JOURS, SEMAINE, hours: null, ligne, prochaine, appliquer(hours) {
     api.hours = hours;
+    fiche(hours);
     document.querySelectorAll('[data-horaires]').forEach(el => {
       if (el.dataset.horaires === 'ligne') { el.textContent = ligne(hours); return; }
       el.replaceChildren(...groupes(hours).flatMap((g, i) => [...(i ? [document.createElement('br')] : []), g.jours + ' : ' + g.h]));
