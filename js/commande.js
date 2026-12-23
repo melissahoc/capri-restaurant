@@ -1,7 +1,7 @@
 (() => {
   const { h, icon, da, call, store, PLACES, byPlace } = Capri;
   const $ = id => document.getElementById(id);
-  let menu = null, place = new URLSearchParams(location.search).get('lieu') === 'amarenas' ? 'amarenas' : 'capri', cat = Object.keys(PLACES[place].cats)[0], mode = store.get('capri_mode', 'livraison'), sending = false;
+  let menu = null, place = new URLSearchParams(location.search).get('lieu') === 'amarenas' ? 'amarenas' : 'capri', cat = Object.keys(PLACES[place].cats)[0], mode = store.get('capri_mode', 'livraison'), sending = false, pos = null;
   let cart = store.get('capri_panier', {}); // { idProduit: quantité }
 
   const product = id => menu.products.find(p => p.id === id);
@@ -36,22 +36,66 @@
   function renderItems() {
     $('items').replaceChildren(...menu.products.filter(p => p.place === place && p.category === cat).map(p => {
       const glace = p.place === 'amarenas';
-      const card = h('div', { class: 'item-card' + (glace ? ' glace-card' : '') + (p.available ? '' : ' item-off') }, visual(p),
+      // Toucher n'importe où sur le plat l'ajoute ; le bouton « + » sert au clavier et aux lecteurs d'écran.
+      const card = h('div', { onclick: () => p.available && add(p, card), class: 'item-card' + (p.available ? ' can-add' : '') + (glace ? ' glace-card' : '') + (p.available ? '' : ' item-off') }, visual(p),
         h('div', { class: 'item-card-body' }, h('div', { class: 'item-name' }, p.name),
           p.description && h('div', { class: 'item-desc' }, p.description),
           h('div', { class: 'item-footer' }, h('div', { class: 'item-price' + (glace ? ' item-price-glace' : '') }, p.available ? da(p.price) : 'Indisponible'),
-            p.available && h('button', { type: 'button', class: 'btn-add' + (glace ? ' btn-add-glace' : ''), 'aria-label': 'Ajouter ' + p.name, onclick: e => add(p, card, e.currentTarget) }, '+'))));
+            p.available && h('button', { type: 'button', class: 'btn-add' + (glace ? ' btn-add-glace' : ''), 'aria-label': 'Ajouter ' + p.name }, '+'))));
       return card;
     }));
   }
-  function add(p, card, btn) {
-    if ((cart[p.id] || 0) >= 20) return notice('Quantité limitée à 20 par plat. Pour une grande commande, appelez le ' + Capri.TEL + '.', 'warn');
+  let addedTimer;
+  function pop(el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  function add(p, card) {
+    const btn = card.querySelector('.btn-add');
+    if ((cart[p.id] || 0) >= 20) return added('Quantité limitée à 20 par plat');
     cart[p.id] = (cart[p.id] || 0) + 1;
     card.classList.remove('adding'); void card.offsetWidth; card.classList.add('adding');
     btn.textContent = '✓'; btn.classList.add('done');
     setTimeout(() => { btn.textContent = '+'; btn.classList.remove('done'); }, 700);
-    $('cartLive').textContent = p.name + ' ajouté au panier';
+    $('cartLive').textContent = 'Ajouté au panier : ' + p.name;
     renderCart();
+    added(`✓ Ajouté : ${p.name}${cart[p.id] > 1 ? ' (' + cart[p.id] + ')' : ''}`);
+    pop($('cartBar')); pop($('cartTitle'));
+  }
+  function added(text) {
+    const el = $('added');
+    el.hidden = true; void el.offsetWidth; el.textContent = text; el.hidden = false;
+    clearTimeout(addedTimer); addedTimer = setTimeout(() => { el.hidden = true; }, 1600);
+  }
+
+  // ---------- Panier ouvert par-dessus la carte (téléphone et tablette) ----------
+  const small = matchMedia('(max-width:1024px)');
+  function sheet(open) {
+    if (open === $('cartPanel').classList.contains('open')) return;
+    $('cartPanel').classList.toggle('open', open); $('cartShade').hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    for (const el of document.querySelectorAll('.navbar, .order-inner > :first-child, footer')) el.inert = open;
+    if (open) { $('cartPanel').setAttribute('role', 'dialog'); $('cartPanel').setAttribute('aria-modal', 'true'); $('cartTitle').focus({ preventScroll: true }); }
+    else { $('cartPanel').removeAttribute('role'); $('cartPanel').removeAttribute('aria-modal'); if (!$('cartBar').hidden) $('cartBar').focus({ preventScroll: true }); }
+  }
+
+  // ---------- Position du client, seulement s'il appuie sur le bouton ----------
+  function renderPos(text) {
+    $('posBtn').disabled = false;
+    $('posBtn').querySelector('span').textContent = pos ? 'Actualiser ma position' : 'Utiliser ma position actuelle';
+    $('addrLabel').textContent = pos?.precise ? 'Précisions (immeuble, étage)' : 'Adresse de livraison *';
+    $('posInfo').hidden = !text && !pos;
+    $('posInfo').replaceChildren(...(pos ? [pos.precise ? 'Position ajoutée, à ' + pos.acc + ' m près. ' : 'Position peu précise (' + pos.acc + ' m) : écrivez aussi votre adresse. ', h('br'),
+      h('a', { href: `https://www.google.com/maps?q=${pos.lat},${pos.lng}`, target: '_blank', rel: 'noopener' }, 'Vérifier sur la carte'),
+      h('button', { type: 'button', onclick: () => { pos = null; renderPos(); $('posBtn').focus(); } }, 'Retirer')] : [text || '']));
+  }
+  function locate() {
+    if (!navigator.geolocation) return renderPos('Votre appareil ne donne pas sa position. Écrivez votre adresse.');
+    $('posBtn').disabled = true; $('posBtn').querySelector('span').textContent = 'Recherche de votre position…';
+    navigator.geolocation.getCurrentPosition(({ coords: c }) => {
+      const acc = Math.max(1, Math.round(c.accuracy));
+      pos = { lat: +c.latitude.toFixed(6), lng: +c.longitude.toFixed(6), acc, precise: acc <= 150 };
+      $('clientAddr').removeAttribute('aria-invalid'); $('clientAddrErr')?.remove();
+      renderPos();
+    }, e => { pos = null; renderPos(e.code === 1 ? 'Position refusée. Autorisez-la dans votre navigateur, ou écrivez votre adresse.' : 'Position introuvable. Activez la localisation, ou écrivez votre adresse.'); },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
   }
 
   // ---------- Panier ----------
@@ -81,15 +125,28 @@
     $('delLabel').textContent = mode === 'livraison' ? 'Livraison' : 'À emporter';
     $('delVal').textContent = fee ? da(fee) : 'Gratuit';
     $('totalVal').textContent = da(sub + fee);
+    $('customerForm').classList.toggle('visible', n > 0);
+    $('addrGroup').classList.toggle('show', mode === 'livraison');
     $('orderBtn').disabled = !n || sending || !canOrder();
-    $('orderBtn').textContent = sending ? 'Envoi en cours…' : 'Envoyer ma commande';
+    $('orderBtn').textContent = sending ? 'Envoi en cours…' : !menu.orders_open ? 'Commandes suspendues' : !menu.in_hours ? 'Fermé pour le moment' : 'Envoyer ma demande';
     $('cartBar').hidden = !n;
-    $('cartBarText').textContent = `Voir mon panier (${n})`;
+    $('cartBarCount').textContent = n;
+    if (!n) sheet(false);
     $('cartBarTotal').textContent = da(sub + fee);
     document.querySelectorAll('.process-step').forEach((s, i) => s.classList.toggle('active', i <= (n ? 1 : 0)));
   }
 
   // ---------- Envoi ----------
+  const FIELDS = { clientPrenom: 'prenom', clientNom: 'nom', clientTel: 'tel', clientAddr: 'addr', clientNote: 'note' };
+  function clearErrors() {
+    document.querySelectorAll('.field-error').forEach(e => e.remove());
+    document.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+  }
+  function fieldError(id, msg) {
+    const el = $(id);
+    el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id + 'Err');
+    el.parentNode.append(h('span', { class: 'field-error', id: id + 'Err' }, msg));
+  }
   // La même demande garde la même clé : après une coupure réseau, la renvoyer ne crée pas de doublon.
   function clientKey(body) {
     const sig = JSON.stringify(body), prev = store.get('capri_envoi', null);
@@ -98,15 +155,24 @@
     store.set('capri_envoi', { sig, key });
     return key;
   }
-  async function send() {
+  async function send(e) {
+    e.preventDefault();
     if (sending) return;
-    notice('');
-    const body = { mode, items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
+    clearErrors(); notice('');
+    const v = Object.fromEntries(Object.entries(FIELDS).map(([id, k]) => [k, $(id).value.trim()]));
+    v.tel = v.tel.replace(/[^\d+]/g, '').replace(/^(\+|00)2130?/, '0');
+    if (v.prenom.length < 2) fieldError('clientPrenom', 'Indiquez votre prénom');
+    if (!/^0[5-7]\d{8}$/.test(v.tel)) fieldError('clientTel', 'Numéro invalide : 10 chiffres, ex. 0770 00 00 00');
+    if (mode === 'livraison' && !pos?.precise && v.addr.length < 5) fieldError('clientAddr', 'Écrivez votre adresse, ou utilisez votre position');
+    if (!$('clientAccord').checked) fieldError('clientAccord', 'Cochez cette case pour envoyer votre demande');
+    const bad = document.querySelector('[aria-invalid]');
+    if (bad) return bad.focus();
+    const body = { ...v, mode, addr: mode === 'livraison' ? v.addr : '', ...(mode === 'livraison' && pos ? { lat: pos.lat, lng: pos.lng } : {}), items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
     sending = true; renderCart();
     try {
-      // Un prix ou une disponibilité a pu changer pendant que le client choisissait.
+      // Un prix ou une disponibilité a pu changer pendant que le client remplissait le formulaire.
       if (await load()) { sending = false; renderCart(); $('orderNotice').focus(); return; }
-      const o = await call('create_order', { p: { ...body, client_key: clientKey(body) } });
+      const o = await call('create_order_complete', { p: { ...body, client_key: clientKey(body) } });
       store.del('capri_panier'); store.del('capri_envoi'); store.set('capri_suivi', o.id);
       location.href = 'suivi.html#' + o.id;
     } catch (err) {
@@ -131,17 +197,23 @@
     const moved = before ? Object.keys(cart).filter(id => product(id).price !== old(id)).map(id => `${product(id).name} : ${da(product(id).price)}`) : [];
     if (moved.length) notice((gone.length ? $('orderNotice').textContent + ' ' : '') + 'Prix mis à jour. ' + moved.join(', ') + '. Vérifiez votre total avant d\'envoyer.', 'warn');
     CapriHoraires.appliquer(menu.hours);
-    const closed = !menu.orders_open ? 'Les commandes en ligne sont suspendues pour le moment. Appelez le ' + Capri.TEL + '.'
-      : !menu.in_hours ? 'Nous sommes fermés en ce moment. ' + CapriHoraires.ligne(menu.hours) + '.' : '';
-    $('closedBanner').textContent = closed; $('closedBanner').hidden = !closed;
+    const next = CapriHoraires.prochaine(menu.hours);
+    const closed = !menu.orders_open ? ['Commandes en ligne en pause', 'Appelez-nous, nous prenons votre commande au téléphone : ']
+      : !menu.in_hours ? ['Nous sommes fermés pour le moment', (next ? `Vous pourrez commander ${next}. ` : '') + 'Regardez la carte en attendant. Téléphone : '] : null;
+    $('closedBanner').hidden = !closed;
+    if (closed) $('closedBanner').replaceChildren(h('strong', {}, closed[0]), closed[1], h('a', { href: 'tel:+213773191233' }, Capri.TEL));
     return gone.length + moved.length > 0;
   }
   const reload = () => { if (menu && !sending && !document.hidden) load().catch(() => {}); };
 
-  $('orderBtn').addEventListener('click', send);
+  $('customerForm').addEventListener('submit', send);
+  $('clientTel').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+ ]/g, '').slice(0, 17); });
   document.querySelectorAll('.delivery-opt').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; if (menu) renderCart(); }));
-  $('cartBar').addEventListener('click', () => $('cartPanel').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-  new IntersectionObserver(([e]) => $('cartBar').classList.toggle('off', e.isIntersecting)).observe($('cartPanel'));
+  $('cartBar').addEventListener('click', () => sheet(true));
+  $('cartClose').addEventListener('click', () => sheet(false)); $('cartShade').addEventListener('click', () => sheet(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
+  small.addEventListener('change', () => sheet(false));
+  $('posBtn').addEventListener('click', locate);
   const last = store.get('capri_suivi', null);
   if (last) { $('lastOrder').hidden = false; $('lastOrder').href = 'suivi.html#' + last; }
   load().catch(err => { $('closedBanner').textContent = err.message; $('closedBanner').hidden = false; $('items').replaceChildren(); });

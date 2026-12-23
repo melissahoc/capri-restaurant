@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test base.test.mjs numero.test.mjs",
+    "test": "node --test",
     "demo": "node serveur-local.mjs"
   },
   "dependencies": { "pg": "^8.13.0" }

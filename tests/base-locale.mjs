@@ -19,8 +19,8 @@ const freePort = () => new Promise((ok, ko) => {
   const s = createServer().once('error', ko).listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); });
 });
 
-// version : 'numero' (en service) ou 'complete' (après le script de retour).
-export async function startDb(version = 'numero') {
+// version : 'finale', 'numero' (avant 07) ou 'complete' (après le script de retour).
+export async function startDb(version = 'finale') {
   const ctx = {};
   try { return await init(await freePort(), ctx, version); }
   catch (e) { await ctx.stop?.(); throw e; } // ne jamais laisser un PostgreSQL de test derrière soi
@@ -61,6 +61,7 @@ async function init(port, ctx, version) {
   await pool.query(sql('05_numero.sql'));
   await pool.query(sql('06_les_deux_versions.sql'));
   await pool.query(sql('06_les_deux_versions.sql'));
+  if (version === 'finale') for (let i = 0; i < 2; i++) await pool.query(sql('07_version_finale.sql'));
   if (version === 'complete') await pool.query(sql('retour-version-complete.sql'));
   await pool.query(`insert into auth.users values ('${IDS.hassan}','hassan@capri.test'),('${IDS.serveur}','serveur@capri.test'),('${IDS.inconnu}','inconnu@capri.test')`);
   await pool.query(`insert into public.staff values ('${IDS.hassan}','responsable'),('${IDS.serveur}','personnel')`);

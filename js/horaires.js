@@ -16,7 +16,18 @@ window.CapriHoraires = (() => {
   }
   const ligne = hours => groupes(hours).map(g => g.jours + (g.h === 'fermé' ? ' fermé' : ' : ' + g.h)).join(' · ');
 
-  const api = { JOURS, SEMAINE, hours: null, ligne, appliquer(hours) {
+  // Prochaine ouverture, à l'heure d'Alger : « aujourd'hui à 11h30 », « demain à 11h30 », « samedi à 11h30 ».
+  function prochaine(hours, now = new Date()) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Algiers', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
+    const day = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
+    for (let i = 0; i <= 7; i++) {
+      const d = (day + i) % 7, t = hours[d];
+      if (t && (i || `${p.hour}:${p.minute}` < t[0])) return (i === 0 ? 'aujourd\'hui' : i === 1 ? 'demain' : JOURS[d]) + ' à ' + heure(t[0]);
+    }
+    return '';
+  }
+
+  const api = { JOURS, SEMAINE, hours: null, ligne, prochaine, appliquer(hours) {
     api.hours = hours;
     document.querySelectorAll('[data-horaires]').forEach(el => {
       if (el.dataset.horaires === 'ligne') { el.textContent = ligne(hours); return; }
