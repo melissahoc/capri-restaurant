@@ -107,6 +107,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .item-img-icon{display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.14);color:var(--or);font-size:1.35rem}
 .glace-card .item-img-icon{background:rgba(242,155,189,.06);border-color:rgba(242,155,189,.16);color:var(--glace)}
 .item-off{opacity:.5}
+.photos-info{font-size:.85rem;color:var(--muted);margin-top:18px}
 .items-loading{color:var(--muted);padding:24px 0;min-height:100vh}
 .places:empty{min-height:76px}.menu-nav:empty{min-height:82px}@media(max-width:768px){.menu-nav:empty{min-height:124px}}
 .closed-banner{padding:20px 24px;border-block:1px solid rgba(224,154,48,.6);background:#4d3410;text-align:center;font-size:1.05rem;line-height:1.5}
@@ -299,6 +300,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
       <div class="places" id="places"></div>
       <div class="menu-nav" id="menuNav"></div>
       <div class="items-grid" id="items"><p class="items-loading">Chargement de la carte…</p></div>
+      <p class="photos-info">Photos d'illustration : la présentation peut varier.</p>
     </div>
 
     <!-- CART -->
@@ -384,6 +386,7 @@ function toggleNav(){
 <script src="js/config.js"></script>
 <script src="js/horaires.js"></script>
 <script src="js/commun.js"></script>
+<script src="js/photos.js"></script>
 <script src="js/commande.js"></script>
 </body>
 </html>

@@ -18,9 +18,10 @@
   function visual(p) {
     const [, ic] = PLACES[p.place].cats[p.category];
     const tile = h('div', { class: 'item-img item-img-icon' }, icon(ic));
-    if (!p.image) return tile;
+    const photo = p.image || window.CAPRI_PHOTOS?.[p.id];
+    if (!photo) return tile;
     const img = h('img', { class: 'item-img', alt: '', loading: 'lazy', width: 72, height: 72, onerror: () => img.replaceWith(tile),
-      src: /^[\w-]+$/.test(p.image) ? `https://images.unsplash.com/photo-${p.image}?w=144&h=144&fit=crop&auto=format` : p.image });
+      src: /^[\w-]+$/.test(photo) ? `https://images.unsplash.com/photo-${photo}?w=144&h=144&fit=crop&auto=format` : photo });
     return img;
   }
   function renderPlaces() {
