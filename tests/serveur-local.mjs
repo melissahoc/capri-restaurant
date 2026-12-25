@@ -9,7 +9,7 @@ import { IDS, startDb } from './base-locale.mjs';
 const PORT = Number(process.env.PORT || 8765), ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PASSWORD = 'demo-capri';
 const USERS = { 'hassan@capri.test': IDS.hassan, 'serveur@capri.test': IDS.serveur, 'inconnu@capri.test': IDS.inconnu };
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const db = await startDb();
 
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');

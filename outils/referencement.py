@@ -1,4 +1,4 @@
-"""Donne au site sa vraie adresse pour Google : python outils/referencement.py https://capri-amarenas.com
+"""Donne au site sa vraie adresse pour Google : python outils/referencement.py https://restaurant.capri-amarenas.com
 À lancer quand l'adresse marche. Peut être relancé avec une autre adresse."""
 import re, sys
 from pathlib import Path
@@ -7,7 +7,7 @@ if not re.fullmatch(r'https://[a-z0-9.-]+(/[a-z0-9-]+)*', base): sys.exit('Adres
 urls = []
 for nom in ('index', 'menu', 'commande', 'contact', 'reservation'):
     f = racine / f'{nom}.html'
-    url = base + '/' + ('' if nom == 'index' else nom + '.html'); urls.append(url)
+    url = base + '/' + ('' if nom == 'index' else nom); urls.append(url)
     s = re.sub(r'<link rel="canonical"[^>]*>\n|<meta property="og:(?:url|image)"[^>]*>\n', '', f.read_bytes().decode('utf-8').replace('\r\n', '\n'))
     s, n = re.subn(r'(<meta property="og:locale"[^>]*>\n)', lambda m: m[1] + f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{base}/img/facade.jpg">\n', s)
     assert n == 1, nom

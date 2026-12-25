@@ -2,7 +2,7 @@
 import re, sys, zipfile
 from pathlib import Path
 racine = Path(__file__).resolve().parent.parent
-fichiers = sorted([*racine.glob('*.html'), *racine.glob('js/*.js'), *racine.glob('css/*.css'), *racine.glob('img/*'), *racine.glob('favicon.svg'), *racine.glob('robots.txt'), *racine.glob('sitemap.xml')])
+fichiers = sorted([*racine.glob('*.html'), *racine.glob('js/*.js'), *racine.glob('css/*.css'), *racine.glob('img/*'), *racine.glob('favicon.svg'), *racine.glob('*.webmanifest'), *racine.glob('robots.txt'), *racine.glob('sitemap.xml')])
 restes = 0
 with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(racine / 'outils/htaccess.txt', '.htaccess')

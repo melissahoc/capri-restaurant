@@ -1,5 +1,6 @@
 AddDefaultCharset UTF-8
 AddType image/webp .webp
+AddType application/manifest+json .webmanifest
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 Options -Indexes
