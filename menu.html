@@ -19,15 +19,15 @@
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <style>
 .fas,.fab,.fa-solid,.fa-brands{display:inline-block;min-width:1em;min-height:1em}
-:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#9a8f7e;--glace:#f29bbd;--terra:#a0522d}
+:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#b3a893;--glace:#f29bbd;--terra:#a0522d}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);overflow-x:hidden}
 .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,8,5,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,.12)}
 .nav-logo{text-align:center;text-decoration:none}
 .nav-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:500;color:var(--or);letter-spacing:.12em;display:block}
-.nav-logo-sub{font-size:.58rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;display:block;margin-top:-2px}
+.nav-logo-sub{font-size:.8rem;letter-spacing:.2em;color:var(--cream);text-transform:uppercase;display:block;margin-top:-2px;opacity:.85}
 .nav-links{display:flex;list-style:none;gap:36px;align-items:center}
-.nav-links a{text-decoration:none;color:rgba(245,239,230,.7);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
+.nav-links a{text-decoration:none;color:rgba(245,239,230,.7);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
 .nav-links a:hover,.nav-links a.active{color:var(--or)}
 .nav-cta{background:var(--or)!important;color:var(--noir)!important;padding:10px 24px;border-radius:1px;font-weight:600!important}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
@@ -46,7 +46,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 .nav-overlay-links{display:flex;flex-direction:column;border-top:1px solid rgba(201,168,76,.1)}
 .nav-overlay-links a{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(245,239,230,.75);text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(201,168,76,.08);letter-spacing:.04em;transition:color .3s}
 .nav-overlay-links a:hover{color:var(--or)}
-.nav-overlay-cta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;background:var(--or);color:var(--noir);text-decoration:none;padding:16px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:background .3s}
+.nav-overlay-cta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;background:var(--or);color:var(--noir);text-decoration:none;padding:16px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:background .3s}
 .nav-overlay-cta:hover{background:var(--or-light)}
 .nav-overlay-info{margin-top:32px;border-top:1px solid rgba(201,168,76,.1);padding-top:24px;display:flex;flex-direction:column;gap:11px}
 .nav-overlay-info>div{font-size:.76rem;color:var(--muted);letter-spacing:.05em;display:flex;align-items:center;gap:10px}
@@ -59,7 +59,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 .page-hero-bg{position:absolute;inset:0;background:url('img/plat-grillades.jpg') center/cover;opacity:.25}
 .page-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,8,5,.6),rgba(10,8,5,.5) 60%,var(--noir))}
 .page-hero-content{position:relative;z-index:1;padding:80px 20px}
-.eyebrow{font-size:.62rem;letter-spacing:.45em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+.eyebrow{font-size:.75rem;letter-spacing:.45em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
 .page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:300;line-height:1}
 .page-hero h1 em{font-style:italic;color:var(--or)}
 .page-hero p{color:var(--muted);font-size:.8rem;margin-top:16px;letter-spacing:.12em}
@@ -68,13 +68,14 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 .cat-nav{scrollbar-width:none}
 .cat-nav::-webkit-scrollbar{display:none}
 .cat-nav-inner{display:flex;max-width:1100px;margin:0 auto;gap:0}
-.cat-nav-item{padding:16px 20px;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .3s;text-decoration:none;display:block}
+.cat-nav-item{padding:16px 20px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .3s;text-decoration:none;display:block}
 .cat-nav-item:hover,.cat-nav-item.active{color:var(--or);border-bottom-color:var(--or)}
-.cat-nav-item i{margin-right:6px;font-size:.68rem}
+.cat-nav-item i{margin-right:6px;font-size:.75rem}
 
 .cat-nav-item.lieu-link{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--or-light);padding-top:10px;padding-bottom:10px}
 .cat-nav-item.lieu-link.ama{color:var(--glace);margin-left:14px}
 .cat-nav-item.ama:hover,.cat-nav-item.ama.active{color:var(--glace);border-bottom-color:var(--glace)}
+.deux-cartes{color:var(--cream);font-size:1.05rem;line-height:1.6;margin-bottom:28px}
 .lieu-head{scroll-margin-top:130px;padding:56px 40px;margin-bottom:64px;background:linear-gradient(120deg,#2c2411,#15120a)}
 .lieu-head-amarenas{background:linear-gradient(120deg,#8f2f5b,#4a1530);margin-top:40px}
 .lieu-head h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(3rem,8vw,5rem);line-height:1;color:var(--or-light)}
@@ -100,13 +101,13 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);ove
 .menu-entry:hover{padding-left:10px;border-bottom-color:rgba(201,168,76,.2)}
 .menu-entry:last-child{border-bottom:none}
 .entry-name{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:400;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.badge-sig{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(201,168,76,.1);color:var(--or);padding:3px 9px;border:1px solid rgba(201,168,76,.2);font-family:'Jost',sans-serif;font-weight:500}
-.badge-glace{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(242,155,189,.07);color:var(--glace);padding:3px 9px;border:1px solid rgba(242,155,189,.18);font-family:'Jost',sans-serif}
+.badge-sig{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(201,168,76,.1);color:var(--or);padding:3px 9px;border:1px solid rgba(201,168,76,.2);font-family:'Jost',sans-serif;font-weight:500}
+.badge-glace{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(242,155,189,.07);color:var(--glace);padding:3px 9px;border:1px solid rgba(242,155,189,.18);font-family:'Jost',sans-serif}
 .entry-desc{font-size:.78rem;color:var(--muted);line-height:1.7;max-width:560px}
 .entry-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--or);margin-left:30px;white-space:nowrap;padding-top:3px}
 .entry-price-glace{color:var(--glace)!important}
 
-.sub-section-label{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,168,76,.4);margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(201,168,76,.06)}
+.sub-section-label{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--or);margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(201,168,76,.06)}
 .sub-section-label-glace{color:rgba(242,155,189,.4)!important;border-bottom-color:rgba(242,155,189,.06)!important}
 
 .glacier-section{background:linear-gradient(160deg,rgba(28,9,18,.8) 0%,transparent 100%);border:1px solid rgba(242,155,189,.06);padding:48px 44px;margin-bottom:80px;scroll-margin-top:160px}
@@ -128,9 +129,9 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
 .footer-inner-sm{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
 .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--or);font-weight:300;letter-spacing:.1em}
 .footer-links{display:flex;gap:28px;flex-wrap:wrap}
-.footer-links a{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
+.footer-links a{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
 .footer-links a:hover{color:var(--cream)}
-.footer-copy{font-size:.68rem;color:rgba(154,143,126,.5);width:100%;text-align:center;padding-top:24px;border-top:1px solid rgba(201,168,76,.06);margin-top:24px}
+.footer-copy{font-size:.75rem;color:var(--muted);width:100%;text-align:center;padding-top:24px;border-top:1px solid rgba(201,168,76,.06);margin-top:24px}
 
 @media(max-width:900px){
   .navbar{padding:0 24px}
@@ -156,7 +157,7 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
     <span class="nav-logo-sub">&amp; Amarenas</span>
   </a>
   <ul class="nav-links" id="navLinksRight">
-    <li><a href="contact.html">Réserver</a></li>
+    <li><a href="reservation.html">Réserver</a></li>
     <li><a href="commande.html" class="nav-cta">Commander</a></li>
   </ul>
   <div class="hamburger" onclick="toggleNav()" id="hamburger"><span></span><span></span><span></span></div>
@@ -171,7 +172,7 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
     <a href="index.html">Accueil</a>
     <a href="menu.html">Menu</a>
     <a href="contact.html">Contact</a>
-    <a href="contact.html">Réserver une table</a>
+    <a href="reservation.html">Réserver une table</a>
   </nav>
   <a href="commande.html" class="nav-overlay-cta"><i class="fas fa-bag-shopping"></i> Commander en ligne</a>
   <div class="nav-overlay-info">
@@ -214,6 +215,8 @@ footer{background:var(--noir2);padding:48px 60px 32px;border-top:1px solid rgba(
 
 <section class="menu-section">
   <div class="menu-inner">
+
+    <p class="deux-cartes">Capri et Amarenas sont deux maisons voisines : chacune a sa carte et ses prix.</p>
 
     <div class="lieu-head lieu-head-capri" id="capri">
       <h2>Capri</h2>

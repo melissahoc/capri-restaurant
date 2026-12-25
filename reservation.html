@@ -19,23 +19,46 @@
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <style>
 .fas,.fab,.fa-solid,.fa-brands{display:inline-block;min-width:1em;min-height:1em}
-:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--terra:#a0522d;--cream:#f5efe6;--muted:#9a8f7e;--white:#fff}
+:root{--noir:#0a0805;--noir2:#111008;--or:#c9a84c;--or-light:#e8c96a;--terra:#a0522d;--cream:#f5efe6;--muted:#b3a893;--white:#fff}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);min-height:100vh}
 .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,8,5,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.15)}
-.nav-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:500;color:var(--or);letter-spacing:.12em;text-decoration:none}
+.nav-logo{text-align:center;text-decoration:none}
+.nav-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:500;color:var(--or);letter-spacing:.12em;display:block;line-height:1.15}
+.nav-logo-sub{font-size:.8rem;letter-spacing:.2em;color:var(--cream);text-transform:uppercase;display:block;margin-top:-2px;opacity:.85}
 .nav-links{display:flex;list-style:none;gap:40px;align-items:center}
 .nav-links a{text-decoration:none;color:rgba(245,239,230,.7);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
 .nav-links a:hover{color:var(--or)}
 .nav-cta{background:var(--or)!important;color:var(--noir)!important;padding:10px 24px;border-radius:2px;font-weight:500}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
-.hamburger span{display:block;width:26px;height:1px;background:var(--cream)}
-.nav-links.open{display:flex!important;flex-direction:column;position:fixed;inset:0;background:var(--noir);justify-content:center;align-items:center;gap:32px;z-index:999}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{display:block;width:26px;height:1px;background:var(--cream);transition:all .3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.active span:nth-child(2){opacity:0;transform:translateX(-10px)}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.hamburger.active{opacity:0;pointer-events:none}
+.nav-overlay{position:fixed;inset:0;background:var(--noir);z-index:2000;display:flex;flex-direction:column;padding:28px 32px 44px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
+.nav-overlay.open{opacity:1;visibility:visible}
+.nav-overlay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}
+.nav-overlay-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--or);text-decoration:none;letter-spacing:.1em}
+.nav-overlay-logo span{font-size:.9rem;color:rgba(245,239,230,.6);font-weight:300;margin-left:6px}
+.nav-overlay-close{background:none;border:1px solid rgba(201,168,76,.22);color:var(--cream);width:36px;height:36px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-overlay-close span{display:block;width:14px;height:1px;background:var(--cream)}
+.nav-overlay-links{display:flex;flex-direction:column;border-top:1px solid rgba(201,168,76,.1)}
+.nav-overlay-links a{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(245,239,230,.75);text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(201,168,76,.08);letter-spacing:.04em;transition:color .3s}
+.nav-overlay-links a:hover{color:var(--or)}
+.nav-overlay-cta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;background:var(--or);color:var(--noir);text-decoration:none;padding:16px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:background .3s}
+.nav-overlay-cta:hover{background:var(--or-light)}
+.nav-overlay-info{margin-top:32px;border-top:1px solid rgba(201,168,76,.1);padding-top:24px;display:flex;flex-direction:column;gap:11px}
+.nav-overlay-info>div{font-size:.76rem;color:var(--muted);letter-spacing:.05em;display:flex;align-items:center;gap:10px}
+.nav-overlay-info i{color:var(--or);width:14px;text-align:center}
+.nav-overlay-socials{display:flex;gap:18px;margin-top:6px}
+.nav-overlay-socials a{color:var(--muted);font-size:1rem;text-decoration:none;transition:color .3s}
+.nav-overlay-socials a:hover{color:var(--or)}
 
 .page-hero{padding-top:80px;min-height:340px;background:linear-gradient(to bottom,var(--noir2),var(--noir));display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .page-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=60&auto=format&fit=crop') center/cover;opacity:.12}
 .page-hero-content{position:relative;z-index:1;padding:60px 20px}
-.page-hero-eyebrow{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+.page-hero-eyebrow{font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
 .page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:300;line-height:1.1}
 .page-hero h1 em{font-style:italic;color:var(--or)}
 .page-hero p{color:var(--muted);font-size:.88rem;margin-top:14px;letter-spacing:.05em}
@@ -48,7 +71,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);min
 .form-card>p{font-size:.82rem;color:var(--muted);margin-bottom:36px;line-height:1.6}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .form-group{margin-bottom:24px}
-.form-label{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.form-label{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
 .form-input,.form-select,.form-textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);color:var(--cream);font-family:'Jost',sans-serif;font-size:.9rem;padding:14px 18px;outline:none;transition:border-color .3s;border-radius:0}
 .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--or)}
 .form-select option{background:var(--noir2);color:var(--cream)}
@@ -89,7 +112,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream);min
 
 footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,168,76,.1);display:flex;justify-content:space-between;align-items:center}
 .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--or);letter-spacing:.15em}
-.footer-copy{font-size:.72rem;color:var(--muted)}
+.footer-copy{font-size:.75rem;color:var(--muted)}
 
 @media(max-width:1024px){.resa-inner{grid-template-columns:1fr;gap:40px}.resa-info{position:static}.resa-section{padding:60px 30px}.navbar{padding:0 30px}}
 @media(max-width:768px){.navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}.form-row{grid-template-columns:1fr}.resa-section{padding:50px 20px}.form-card{padding:28px 20px}footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center}}
@@ -100,15 +123,40 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <ul class="nav-links" id="navLinks">
     <li><a href="index.html">Accueil</a></li>
     <li><a href="menu.html">Menu</a></li>
-    <li><a href="commande.html">Commander</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <a href="index.html" class="nav-logo-name">CAPRI <span style="font-size:.9rem;color:var(--muted);font-weight:300;letter-spacing:.08em">& Amarenas</span></a>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-name">CAPRI</span>
+    <span class="nav-logo-sub">&amp; Amarenas</span>
+  </a>
   <ul class="nav-links">
-    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+    <li><a href="reservation.html">Réserver</a></li>
+    <li><a href="commande.html" class="nav-cta">Commander</a></li>
   </ul>
-  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="hamburger" onclick="toggleNav()" id="hamburger"><span></span><span></span><span></span></div>
 </nav>
+
+<div class="nav-overlay" id="navOverlay">
+  <div class="nav-overlay-head">
+    <a href="index.html" class="nav-overlay-logo">CAPRI <span>&amp; Amarenas</span></a>
+    <button class="nav-overlay-close" onclick="toggleNav()" aria-label="Fermer"><span></span><span></span></button>
+  </div>
+  <nav class="nav-overlay-links">
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="contact.html">Contact</a>
+    <a href="reservation.html">Réserver une table</a>
+  </nav>
+  <a href="commande.html" class="nav-overlay-cta"><i class="fas fa-bag-shopping"></i> Commander en ligne</a>
+  <div class="nav-overlay-info">
+    <div><i class="fas fa-phone-alt"></i> 0773 19 12 33</div>
+    <div><i class="fas fa-clock"></i> <span data-horaires="ligne">Samedi au jeudi : 11h30 – 22h00 · Vendredi fermé</span></div>
+    <div class="nav-overlay-socials">
+      <a href="https://www.instagram.com/capri_restaurant_t.o/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/p/Capri-Amarenas-glacier-61561924890480/"><i class="fab fa-facebook-f"></i></a>
+    </div>
+  </div>
+</div>
 
 <div class="page-hero">
   <div class="page-hero-content">
@@ -122,8 +170,8 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <div class="resa-inner">
     <div class="form-card">
       <h2>Votre réservation</h2>
-      <p class="call-text">Appelez-nous et dites-nous :</p>
-      <ul class="call-list"><li>le jour et l'heure</li><li>le nombre de personnes</li><li>l'occasion, si vous fêtez quelque chose</li></ul>
+      <p class="call-text">La réservation se fait par téléphone. Avant d'appeler, préparez :</p>
+      <ul class="call-list"><li><strong>le nombre de personnes</strong></li><li><strong>le jour et l'heure</strong></li><li>votre nom</li><li>l'occasion, si vous fêtez quelque chose</li></ul>
       <a href="tel:+213773191233" class="btn-resa"><i class="fas fa-phone" aria-hidden="true"></i> &nbsp;Appeler le 0773 19 12 33</a>
     </div>
     <div class="resa-info">
@@ -157,7 +205,14 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 </footer>
 
 <script>
-function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+function toggleNav(){
+  const overlay=document.getElementById('navOverlay');
+  const isOpen=!overlay.classList.contains('open');
+  overlay.classList.toggle('open',isOpen);
+  document.getElementById('hamburger').classList.toggle('active',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+  document.documentElement.style.overflow=isOpen?'hidden':'';
+}
 </script>
 <script src="js/config.js"></script>
 <script src="js/horaires.js"></script>

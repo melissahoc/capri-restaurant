@@ -109,7 +109,8 @@
   }
 
   function editDialog(o) {
-    let mode = o.mode;
+    let mode = o.mode, zone = o.zone || 'ville';
+    const far = state.menu.delivery_fee_far;
     const items = new Map(o.items.map(i => [i.product_id, { name: i.name, price: i.unit_price, qty: i.qty, place: i.place }]));
     const list = h('div'), total = h('div'), err = h('p', { class: 'err', role: 'alert' });
     const addr = h('input', { id: 'eAddr', maxlength: 200, value: o.addr }), note = h('textarea', { id: 'eNote', rows: 2, maxlength: 300 }, o.note);
@@ -117,6 +118,8 @@
     const modeSel = h('select', { id: 'eMode', onchange: e => { mode = e.target.value; draw(); } },
       h('option', { value: 'livraison', selected: mode === 'livraison' }, 'Livraison'),
       h('option', { value: 'emporter', selected: mode === 'emporter' }, 'À emporter'));
+    const zoneField = h('div', { class: 'field' }, h('label', { for: 'eZone' }, 'Zone de livraison'), h('select', { id: 'eZone', onchange: e => { zone = e.target.value; draw(); } },
+      h('option', { value: 'ville', selected: zone === 'ville' }, 'Tizi Ouzou ville'), h('option', { value: 'alentours', selected: zone === 'alentours' }, 'Alentours')));
     const addSel = h('select', { id: 'eAdd', onchange: e => {
       const p = state.menu.products.find(x => x.id === e.target.value);
       e.target.value = '';
@@ -133,7 +136,7 @@
     };
     const save = h('button', { type: 'button', class: 'btn main', onclick: async () => {
       save.disabled = true; err.textContent = '';
-      const p = { mode, addr: addr.value, note: note.value, items: [...items].map(([id, i]) => ({ id, qty: i.qty })) };
+      const p = { mode, ...(far === undefined ? {} : { zone }), addr: addr.value, note: note.value, items: [...items].map(([id, i]) => ({ id, qty: i.qty })) };
       try {
         await call('admin_edit_order', { p_id: o.id, p_from: o.status, p });
         dlg.close(); toast(`Commande n° ${o.number} modifiée`); refresh();
@@ -145,8 +148,8 @@
         h('div', { class: 'qty' },
           h('button', { type: 'button', class: 'btn', 'aria-label': 'Retirer un ' + i.name, onclick: step(id, -1) }, '−'), h('b', {}, String(i.qty)),
           h('button', { type: 'button', class: 'btn', 'aria-label': 'Ajouter un ' + i.name, onclick: step(id, 1) }, '+')))));
-      addrField.hidden = mode !== 'livraison';
-      const fee = mode === 'emporter' ? 0 : o.mode === 'livraison' ? o.delivery_fee : state.menu.delivery_fee;
+      addrField.hidden = mode !== 'livraison'; zoneField.hidden = mode !== 'livraison' || far === undefined;
+      const fee = mode === 'emporter' ? 0 : o.mode === 'livraison' && zone === (o.zone || 'ville') ? o.delivery_fee : zone === 'alentours' ? far : state.menu.delivery_fee;
       const sub = [...items.values()].reduce((s, i) => s + i.price * i.qty, 0);
       total.replaceChildren(...[fee && h('div', { class: 'row' }, h('span', {}, 'Livraison'), h('span', {}, da(fee))),
         h('div', { class: 'row total' }, h('span', {}, 'Nouveau total'), h('b', {}, da(sub + fee)))].filter(Boolean));
@@ -154,7 +157,7 @@
     }
     openDialog(`Modifier la commande n° ${o.number}`, list,
       h('div', { class: 'field' }, h('label', { for: 'eAdd' }, 'Ajouter un plat'), addSel),
-      h('div', { class: 'field' }, h('label', { for: 'eMode' }, 'Mode'), modeSel), addrField,
+      h('div', { class: 'field' }, h('label', { for: 'eMode' }, 'Mode'), modeSel), zoneField, addrField,
       h('div', { class: 'field' }, h('label', { for: 'eNote' }, 'Instructions du client'), note),
       total, err, h('div', { class: 'dlg-acts' }, closeBtn('Ne rien changer'), save));
     draw();
@@ -183,7 +186,7 @@
       : h('span', { class: 'ago', 'data-at': o.created_at }, ago(o.created_at));
     return h('article', { class: 'card' + (!past && waiting().includes(o) ? ' fresh' : ''), 'data-no': o.number },
       h('div', { class: 'top' }, o.tel ? [h('span', { class: 'no' }, 'n° ' + o.number), h('span', { class: 'name' }, `${o.prenom} ${o.nom}`.trim())] : h('span', { class: 'no big' }, 'n° ' + o.number), when),
-      h('div', { class: 'meta' }, h('strong', {}, o.mode === 'livraison' ? 'Livraison' : 'À emporter'), o.addr && ` : ${o.addr}`,
+      h('div', { class: 'meta' }, h('strong', {}, o.mode === 'livraison' ? 'Livraison' + ({ ville: ' en ville', alentours: ' aux alentours' }[o.zone] || '') : 'À emporter'), o.addr && ` : ${o.addr}`,
         (past || o.status !== 'nouveau') && h('span', { class: 'soft' }, ` (${STATUS(o)}${o.cancel_reason ? ', ' + MOTIFS[o.cancel_reason].toLowerCase() : ''})`),
         !past && !o.tel && o.status === 'nouveau' && h('span', { class: 'soft' }, ` (s'annule seule à ${hour(+new Date(o.created_at) + 30 * 60000)} sans appel)`),
         o.missed_calls > 0 && o.status === 'nouveau' && h('span', { class: 'flag' }, `${o.missed_calls} appel${s(o.missed_calls)} sans réponse, dernier à ${hour(o.last_call_at)}`),

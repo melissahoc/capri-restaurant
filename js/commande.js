@@ -1,11 +1,12 @@
 (() => {
   const { h, icon, da, call, store, PLACES, byPlace } = Capri;
   const $ = id => document.getElementById(id);
-  let menu = null, place = new URLSearchParams(location.search).get('lieu') === 'amarenas' ? 'amarenas' : 'capri', cat = Object.keys(PLACES[place].cats)[0], mode = store.get('capri_mode', 'livraison'), sending = false, pos = null;
+  let menu = null, place = new URLSearchParams(location.search).get('lieu') === 'amarenas' ? 'amarenas' : 'capri', cat = Object.keys(PLACES[place].cats)[0], mode = store.get('capri_mode', 'livraison'), zone = store.get('capri_zone', 'ville'), sending = false, pos = null;
   let cart = store.get('capri_panier', {}); // { idProduit: quantité }
 
   const product = id => menu.products.find(p => p.id === id);
   const lines = () => Object.entries(cart).map(([id, qty]) => ({ p: product(id), qty }));
+  const zones = () => menu.delivery_fee_far !== undefined;
   const canOrder = () => menu && menu.orders_open && menu.in_hours;
 
   function notice(text, kind = '') {
@@ -107,13 +108,18 @@
     renderCart();
   }
   function renderCart() {
-    store.set('capri_panier', cart); store.set('capri_mode', mode);
-    const ls = lines(), sub = ls.reduce((s, l) => s + l.p.price * l.qty, 0), fee = mode === 'livraison' ? menu.delivery_fee : 0;
+    store.set('capri_panier', cart); store.set('capri_mode', mode); store.set('capri_zone', zone);
+    const ls = lines(), sub = ls.reduce((s, l) => s + l.p.price * l.qty, 0), fee = mode !== 'livraison' ? 0 : zones() && zone === 'alentours' ? menu.delivery_fee_far : menu.delivery_fee;
     const n = ls.reduce((s, l) => s + l.qty, 0);
-    document.querySelectorAll('.delivery-opt').forEach(b => {
+    document.querySelectorAll('.delivery-opt[data-mode]').forEach(b => {
       b.classList.toggle('selected', b.dataset.mode === mode); b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
     });
-    $('feeOption').textContent = da(menu.delivery_fee);
+    document.querySelectorAll('[data-zone]').forEach(b => { b.classList.toggle('selected', b.dataset.zone === zone); b.setAttribute('aria-pressed', String(b.dataset.zone === zone)); });
+    $('feeOption').textContent = 'dès ' + da(menu.delivery_fee); $('feeVille').textContent = da(menu.delivery_fee); $('feeAlentours').textContent = da(menu.delivery_fee_far ?? 500);
+    $('zones').hidden = mode !== 'livraison' || !zones();
+    // Tant que la base ne connaît qu'un tarif, le client est prévenu que les alentours sont ajustés au téléphone.
+    $('zoneInfo').hidden = mode !== 'livraison' || zones();
+    $('zoneInfo').textContent = `Tizi Ouzou ville : ${da(menu.delivery_fee)}. Alentours : 500 DA, ajusté pendant l'appel.`;
     const groups = byPlace(ls, l => l.p.place);
     $('cartItems').replaceChildren(...(n ? groups.flatMap(([k, rows]) => [h('div', { class: 'cart-place cart-place-' + k }, icon(PLACES[k].icon), PLACES[k].name), ...rows.map(({ p, qty }) => h('div', { class: 'cart-item' }, h('span', { class: 'cart-item-name' }, p.name),
       h('div', { class: 'cart-item-qty' },
@@ -167,7 +173,7 @@
     if (!$('clientAccord').checked) fieldError('clientAccord', 'Cochez cette case pour envoyer votre demande');
     const bad = document.querySelector('[aria-invalid]');
     if (bad) return bad.focus();
-    const body = { ...v, mode, addr: mode === 'livraison' ? v.addr : '', ...(mode === 'livraison' && pos ? { lat: pos.lat, lng: pos.lng } : {}), items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
+    const body = { ...v, mode, ...(mode === 'livraison' && zones() ? { zone } : {}), addr: mode === 'livraison' ? v.addr : '', ...(mode === 'livraison' && pos ? { lat: pos.lat, lng: pos.lng } : {}), items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
     sending = true; renderCart();
     try {
       // Un prix ou une disponibilité a pu changer pendant que le client remplissait le formulaire.
@@ -208,7 +214,8 @@
 
   $('customerForm').addEventListener('submit', send);
   $('clientTel').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+ ]/g, '').slice(0, 17); });
-  document.querySelectorAll('.delivery-opt').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; if (menu) renderCart(); }));
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; if (menu) renderCart(); }));
+  document.querySelectorAll('[data-zone]').forEach(b => b.addEventListener('click', () => { zone = b.dataset.zone; if (menu) renderCart(); }));
   $('cartBar').addEventListener('click', () => sheet(true));
   $('cartClose').addEventListener('click', () => sheet(false)); $('cartShade').addEventListener('click', () => sheet(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });

@@ -1,5 +1,5 @@
 // Transforme une sauvegarde de la gestion en texte SQL : node outils/restaurer.mjs sauvegarde.json restaurer.sql
-// À exécuter sur une base où les scripts 01 à 08 sont installés. Les comptes du personnel sont à recréer à part.
+// À exécuter sur une base où les scripts 01 à 09 sont installés. Les comptes du personnel sont à recréer à part.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
