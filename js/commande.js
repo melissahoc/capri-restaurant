@@ -137,7 +137,7 @@
     $('customerForm').classList.toggle('visible', n > 0);
     $('addrGroup').classList.toggle('show', mode === 'livraison');
     $('orderBtn').disabled = !n || sending || !canOrder();
-    $('orderBtn').textContent = sending ? 'Envoi en cours…' : !menu.orders_open ? 'Commandes suspendues' : !menu.in_hours ? 'Fermé pour le moment' : 'Envoyer ma demande';
+    $('orderBtn').textContent = sending ? 'Envoi en cours…' : !menu.orders_open ? 'Commandes suspendues' : !menu.in_hours ? 'Fermé pour le moment' : 'Envoyer ma commande';
     if (!n || sending) $('cartConfirm').hidden = true;
     $('cartCancel').hidden = !n || sending || !$('cartConfirm').hidden;
     $('cartBar').hidden = !n;
@@ -187,7 +187,7 @@
     if (v.prenom.length < 2) fieldError('clientPrenom', 'Indiquez votre prénom');
     if (!/^0[5-7]\d{8}$/.test(v.tel)) fieldError('clientTel', 'Numéro invalide : 10 chiffres, ex. 0770 00 00 00');
     if (mode === 'livraison' && v.addr.length < 5) fieldError('clientAddr', 'Écrivez votre adresse de livraison');
-    if (!$('clientAccord').checked) fieldError('clientAccord', 'Cochez cette case pour envoyer votre demande');
+    if (!$('clientAccord').checked) fieldError('clientAccord', 'Cochez cette case pour envoyer votre commande');
     const bad = document.querySelector('[aria-invalid]');
     if (bad) return bad.focus();
     const body = { ...v, mode, ...(mode === 'livraison' && zones() ? { zone } : {}), addr: mode === 'livraison' ? v.addr : '', items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };

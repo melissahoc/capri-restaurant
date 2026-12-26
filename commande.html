@@ -182,11 +182,14 @@ button.delivery-opt{background:none;color:inherit;font-family:inherit}
 .consent input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--or)}
 .consent a{color:var(--or-light)}
 .consent .field-error{grid-column:1/-1}
-.order-terms{margin-top:12px;font-size:.88rem;line-height:1.5;color:var(--muted)}
+.order-terms{position:relative;z-index:3;margin-top:16px;font-size:.88rem;line-height:1.5;color:var(--muted)}
 .order-terms a{color:var(--or-light)}
 .btn-order{width:100%;padding:16px;background:var(--or);color:var(--noir);border:none;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .3s;margin-top:14px}
 .btn-order:hover{background:var(--or-light)}
-.btn-order:disabled{opacity:.4;cursor:not-allowed}
+.btn-order:disabled{cursor:not-allowed}
+/* Le bouton d'envoi reste toujours visible en bas du panier. */
+.cart-panel{scroll-padding-bottom:96px}.btn-order{position:sticky;bottom:-14px;z-index:2;min-height:54px;font-size:1rem;letter-spacing:.06em;box-shadow:0 0 0 14px var(--noir2)}.btn-order:disabled{opacity:1;background:#5b4f33;color:#d8cdb8}
+@media(min-width:1025px){.cart-panel{max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.4) transparent}}
 
 /* PROCESS STEPS */
 .process-banner{background:var(--noir2);border-bottom:1px solid rgba(201,168,76,.1);padding:28px 60px}
@@ -377,13 +380,13 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
         </div>
       </form>
       <p class="order-notice" id="orderNotice" role="alert" tabindex="-1" hidden></p>
-      <button class="btn-order" id="orderBtn" type="submit" form="customerForm" disabled>Envoyer ma demande</button>
+      <button class="btn-order" id="orderBtn" type="submit" form="customerForm" disabled>Envoyer ma commande</button>
       <p class="order-terms">Rien n'est préparé avant notre appel.</p>
     </div>
   </div>
 </section>
 <div class="cart-shade" id="cartShade" hidden></div>
-<button type="button" class="cart-bar" id="cartBar" hidden><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><b id="cartBarCount"></b><span>Voir mon panier</span><strong id="cartBarTotal"></strong></button>
+<button type="button" class="cart-bar" id="cartBar" hidden><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><b id="cartBarCount"></b><span>Valider ma commande</span><strong id="cartBarTotal"></strong></button>
 <div class="added" id="added" aria-hidden="true" hidden></div>
 <div class="sr-only" id="cartLive" aria-live="polite"></div>
 
