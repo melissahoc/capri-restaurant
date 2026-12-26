@@ -1,7 +1,7 @@
 (() => {
   const { h, icon, da, call, store, PLACES, byPlace } = Capri;
   const $ = id => document.getElementById(id);
-  let menu = null, place = new URLSearchParams(location.search).get('lieu') === 'amarenas' ? 'amarenas' : 'capri', cat = Object.keys(PLACES[place].cats)[0], mode = store.get('capri_mode', 'livraison'), zone = store.get('capri_zone', 'ville'), sending = false, pos = null;
+  let menu = null, place = new URLSearchParams(location.search).get('lieu') === 'amarenas' ? 'amarenas' : 'capri', cat = Object.keys(PLACES[place].cats)[0], mode = store.get('capri_mode', 'livraison'), zone = store.get('capri_zone', 'ville'), sending = false;
   let cart = store.get('capri_panier', {}); // { idProduit: quantité }
 
   const product = id => menu.products.find(p => p.id === id);
@@ -76,28 +76,6 @@
     for (const el of document.querySelectorAll('.navbar, .order-inner > :first-child, footer')) el.inert = open;
     if (open) { $('cartPanel').setAttribute('role', 'dialog'); $('cartPanel').setAttribute('aria-modal', 'true'); $('cartTitle').focus({ preventScroll: true }); }
     else { $('cartPanel').removeAttribute('role'); $('cartPanel').removeAttribute('aria-modal'); if (!$('cartBar').hidden) $('cartBar').focus({ preventScroll: true }); }
-  }
-
-  // ---------- Position du client, seulement s'il appuie sur le bouton ----------
-  function renderPos(text) {
-    $('posBtn').disabled = false;
-    $('posBtn').querySelector('span').textContent = pos ? 'Actualiser ma position' : 'Utiliser ma position actuelle';
-    $('addrLabel').textContent = pos?.precise ? 'Précisions (immeuble, étage)' : 'Adresse de livraison *';
-    $('posInfo').hidden = !text && !pos;
-    $('posInfo').replaceChildren(...(pos ? [pos.precise ? 'Position ajoutée, à ' + pos.acc + ' m près. ' : 'Position peu précise (' + pos.acc + ' m) : écrivez aussi votre adresse. ', h('br'),
-      h('a', { href: `https://www.google.com/maps?q=${pos.lat},${pos.lng}`, target: '_blank', rel: 'noopener' }, 'Vérifier sur la carte'),
-      h('button', { type: 'button', onclick: () => { pos = null; renderPos(); $('posBtn').focus(); } }, 'Retirer')] : [text || '']));
-  }
-  function locate() {
-    if (!navigator.geolocation) return renderPos('Votre appareil ne donne pas sa position. Écrivez votre adresse.');
-    $('posBtn').disabled = true; $('posBtn').querySelector('span').textContent = 'Recherche de votre position…';
-    navigator.geolocation.getCurrentPosition(({ coords: c }) => {
-      const acc = Math.max(1, Math.round(c.accuracy));
-      pos = { lat: +c.latitude.toFixed(6), lng: +c.longitude.toFixed(6), acc, precise: acc <= 150 };
-      $('clientAddr').removeAttribute('aria-invalid'); $('clientAddrErr')?.remove();
-      renderPos();
-    }, e => { pos = null; renderPos(e.code === 1 ? 'Position refusée. Autorisez-la dans votre navigateur, ou écrivez votre adresse.' : 'Position introuvable. Activez la localisation, ou écrivez votre adresse.'); },
-    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
   }
 
   // ---------- Panier ----------
@@ -184,11 +162,11 @@
     v.tel = v.tel.replace(/[^\d+]/g, '').replace(/^(\+|00)2130?/, '0');
     if (v.prenom.length < 2) fieldError('clientPrenom', 'Indiquez votre prénom');
     if (!/^0[5-7]\d{8}$/.test(v.tel)) fieldError('clientTel', 'Numéro invalide : 10 chiffres, ex. 0770 00 00 00');
-    if (mode === 'livraison' && !pos?.precise && v.addr.length < 5) fieldError('clientAddr', 'Écrivez votre adresse, ou utilisez votre position');
+    if (mode === 'livraison' && v.addr.length < 5) fieldError('clientAddr', 'Écrivez votre adresse de livraison');
     if (!$('clientAccord').checked) fieldError('clientAccord', 'Cochez cette case pour envoyer votre demande');
     const bad = document.querySelector('[aria-invalid]');
     if (bad) return bad.focus();
-    const body = { ...v, mode, ...(mode === 'livraison' && zones() ? { zone } : {}), addr: mode === 'livraison' ? v.addr : '', ...(mode === 'livraison' && pos ? { lat: pos.lat, lng: pos.lng } : {}), items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
+    const body = { ...v, mode, ...(mode === 'livraison' && zones() ? { zone } : {}), addr: mode === 'livraison' ? v.addr : '', items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) };
     sending = true; renderCart();
     try {
       // Un prix ou une disponibilité a pu changer pendant que le client remplissait le formulaire.
@@ -236,7 +214,6 @@
   $('cartClose').addEventListener('click', () => sheet(false)); $('cartShade').addEventListener('click', () => sheet(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
   small.addEventListener('change', () => sheet(false));
-  $('posBtn').addEventListener('click', locate);
   const last = store.get('capri_suivi', null);
   if (last) { $('lastOrder').hidden = false; $('lastOrder').href = 'suivi.html#' + last; }
   load().catch(err => { $('closedBanner').textContent = err.message; $('closedBanner').hidden = false; $('items').replaceChildren(); });

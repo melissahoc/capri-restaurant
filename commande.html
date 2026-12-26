@@ -120,10 +120,7 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .closed-banner:empty{min-height:98px}@media(max-width:768px){.closed-banner:empty{min-height:123px}}@media(max-width:480px){.closed-banner:empty{min-height:180px}}@media(max-width:340px){.closed-banner:empty{min-height:205px}}
 .closed-banner strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;line-height:1.15}
 .closed-banner a{color:var(--or-light)}
-.btn-pos{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px;background:none;border:1px solid rgba(201,168,76,.45);color:var(--or-light);font:500 .95rem 'Jost',sans-serif;cursor:pointer}
-.btn-pos:disabled{opacity:.6;cursor:default}
-.pos-info{font-size:.9rem;line-height:1.5}
-.pos-info a,.pos-info button{color:var(--or-light);background:none;border:0;padding:6px 0;margin-right:14px;font:inherit;text-decoration:underline;cursor:pointer}
+
 .added{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:950;background:var(--cream);color:var(--noir);padding:11px 18px;font-weight:500;width:max-content;max-width:calc(100vw - 32px);animation:addedIn .25s ease-out}
 @keyframes addedIn{from{opacity:0;transform:translate(-50%,14px)}}
 @keyframes cartPop{35%{transform:scale(1.05)}65%{transform:scale(.985)}}
@@ -354,10 +351,8 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
           <input type="tel" id="clientTel" autocomplete="tel" placeholder="05 XX XX XX XX">
         </div>
         <div class="addr-group" id="addrGroup">
-          <label for="clientAddr" id="addrLabel">Adresse de livraison *</label>
-          <input type="text" id="clientAddr" autocomplete="street-address" maxlength="200" placeholder="Rue, quartier, Tizi Ouzou">
-          <button type="button" class="btn-pos" id="posBtn"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i><span>Utiliser ma position actuelle</span></button>
-          <p class="pos-info" id="posInfo" role="status" hidden></p>
+          <label for="clientAddr">Adresse de livraison *</label>
+          <input type="text" id="clientAddr" autocomplete="street-address" maxlength="200" placeholder="Quartier, rue, immeuble, étage">
         </div>
         <div class="form-group">
           <label for="clientNote">Instructions</label>
