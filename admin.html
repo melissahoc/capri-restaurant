@@ -13,17 +13,22 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--noir);color:var(--cream);font-family:'Jost',sans-serif;min-height:100vh}
 
-/* ---- PASSWORD SCREEN ---- */
-.lock-screen{position:fixed;inset:0;background:var(--noir);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px}
-.lock-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
-.lock-box{background:var(--noir2);border:1px solid rgba(201,168,76,.18);padding:40px 48px;width:360px;max-width:94vw;display:flex;flex-direction:column;gap:18px}
-.lock-box h2{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;text-align:center;letter-spacing:.1em}
-.lock-box label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.lock-input{width:100%;background:var(--noir);border:1px solid rgba(201,168,76,.22);color:var(--cream);padding:12px 16px;font-family:'Jost',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s}
-.lock-input:focus{border-color:var(--or)}
-.lock-btn{width:100%;background:var(--or);color:var(--noir);border:none;padding:14px;font-family:'Jost',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .2s}
-.lock-btn:hover{background:var(--or-light)}
-.lock-err{color:var(--red);font-size:.8rem;text-align:center;min-height:18px}
+/* ---- PIN SCREEN ---- */
+.pin-screen{position:fixed;inset:0;background:var(--noir);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px}
+.pin-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;letter-spacing:.35em;text-transform:uppercase;color:var(--or)}
+.pin-sub{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:-18px}
+.pin-dots{display:flex;gap:18px;margin:4px 0}
+.pin-dot{width:15px;height:15px;border-radius:50%;border:2px solid rgba(201,168,76,.35);transition:all .18s}
+.pin-dot.filled{background:var(--or);border-color:var(--or);transform:scale(1.1)}
+.pin-err{color:var(--red);font-size:.74rem;letter-spacing:.06em;min-height:16px;text-align:center}
+.pin-pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.pin-key{width:76px;height:76px;border-radius:50%;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.16);color:var(--cream);font-family:'Jost',sans-serif;font-size:1.4rem;font-weight:300;cursor:pointer;transition:background .12s,transform .1s;display:flex;align-items:center;justify-content:center;user-select:none}
+.pin-key:hover{background:rgba(201,168,76,.14);border-color:rgba(201,168,76,.35)}
+.pin-key:active{transform:scale(.88);background:rgba(201,168,76,.24)}
+.pin-key.del{font-size:1rem;color:var(--muted)}
+.pin-key.zero{grid-column:2}
+@keyframes pinShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-10px)}35%{transform:translateX(10px)}55%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pin-dots.shake{animation:pinShake .45s ease}
 
 /* ---- ADMIN SHELL ---- */
 #adminShell{display:none}
@@ -107,17 +112,29 @@ body{background:var(--noir);color:var(--cream);font-family:'Jost',sans-serif;min
 </head>
 <body>
 
-<!-- PASSWORD SCREEN -->
-<div class="lock-screen" id="lockScreen">
-  <div class="lock-logo">CAPRI</div>
-  <div class="lock-box">
-    <h2>Accès réservé</h2>
-    <div>
-      <label>Mot de passe</label>
-      <input type="password" class="lock-input" id="lockPwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPwd()">
-    </div>
-    <div class="lock-err" id="lockErr"></div>
-    <button class="lock-btn" onclick="checkPwd()">Accéder au tableau de bord</button>
+<!-- PIN SCREEN -->
+<div class="pin-screen" id="lockScreen">
+  <div class="pin-logo">CAPRI</div>
+  <div class="pin-sub">Accès réservé</div>
+  <div class="pin-dots" id="pinDots">
+    <div class="pin-dot" id="dot0"></div>
+    <div class="pin-dot" id="dot1"></div>
+    <div class="pin-dot" id="dot2"></div>
+    <div class="pin-dot" id="dot3"></div>
+  </div>
+  <div class="pin-err" id="pinErr"></div>
+  <div class="pin-pad">
+    <button class="pin-key" onclick="pinPress('1')">1</button>
+    <button class="pin-key" onclick="pinPress('2')">2</button>
+    <button class="pin-key" onclick="pinPress('3')">3</button>
+    <button class="pin-key" onclick="pinPress('4')">4</button>
+    <button class="pin-key" onclick="pinPress('5')">5</button>
+    <button class="pin-key" onclick="pinPress('6')">6</button>
+    <button class="pin-key" onclick="pinPress('7')">7</button>
+    <button class="pin-key" onclick="pinPress('8')">8</button>
+    <button class="pin-key" onclick="pinPress('9')">9</button>
+    <button class="pin-key zero" onclick="pinPress('0')">0</button>
+    <button class="pin-key del" onclick="pinDel()"><i class="fas fa-delete-left"></i></button>
   </div>
 </div>
 
@@ -145,34 +162,52 @@ body{background:var(--noir);color:var(--cream);font-family:'Jost',sans-serif;min
 </div>
 
 <script>
-const PWD='capri2024';
+const PIN='1212';
+let pinInput='';
 let currentFilter='all';
 
-function checkPwd(){
-  const v=document.getElementById('lockPwd').value;
-  if(v===PWD){
+function pinPress(d){
+  if(pinInput.length>=4) return;
+  document.getElementById('pinErr').textContent='';
+  pinInput+=d;
+  updateDots();
+  if(pinInput.length===4) setTimeout(checkPin,80);
+}
+function pinDel(){
+  pinInput=pinInput.slice(0,-1);
+  updateDots();
+  document.getElementById('pinErr').textContent='';
+}
+function updateDots(){
+  for(let i=0;i<4;i++) document.getElementById('dot'+i).classList.toggle('filled',i<pinInput.length);
+}
+function checkPin(){
+  if(pinInput===PIN){
     sessionStorage.setItem('capri_admin','1');
     document.getElementById('lockScreen').style.display='none';
     document.getElementById('adminShell').style.display='block';
     renderAll();
   } else {
-    document.getElementById('lockErr').textContent='Mot de passe incorrect';
-    document.getElementById('lockPwd').value='';
-    document.getElementById('lockPwd').focus();
+    const dots=document.getElementById('pinDots');
+    dots.classList.add('shake');
+    setTimeout(()=>{dots.classList.remove('shake');pinInput='';updateDots();document.getElementById('pinErr').textContent='Code incorrect';},450);
   }
 }
+// Keyboard support
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lockScreen').style.display==='none') return;
+  if(e.key>='0'&&e.key<='9') pinPress(e.key);
+  else if(e.key==='Backspace') pinDel();
+});
 function logout(){
   sessionStorage.removeItem('capri_admin');
   location.reload();
 }
 
-// Auto-login if still in session
 if(sessionStorage.getItem('capri_admin')==='1'){
   document.getElementById('lockScreen').style.display='none';
   document.getElementById('adminShell').style.display='block';
   setTimeout(renderAll,0);
-} else {
-  setTimeout(()=>document.getElementById('lockPwd').focus(),200);
 }
 
 function getOrders(){
