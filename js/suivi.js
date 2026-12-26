@@ -16,9 +16,9 @@
 
   function render(o) {
     const [title, text] = texts(o);
-    const steps = [['nouveau', 'Reçue'], ['en_preparation', 'En préparation'], ['prete', 'Prête'], ...(o.mode === 'livraison' ? [['en_livraison', 'En route']] : []),
+    const steps = [['nouveau', 'Reçue'], ['en_preparation', 'En préparation'],
       ['livree', o.mode === 'livraison' ? 'Livrée' : 'Récupérée']];
-    const at = steps.findIndex(s => s[0] === o.status);
+    const at = steps.findIndex(s => s[0] === (['prete', 'en_livraison'].includes(o.status) ? 'en_preparation' : o.status));
     document.title = title + ' — Commande n° ' + o.number;
     root.replaceChildren(
       h('p', { class: 'num' }, 'Commande n° ' + o.number), h('h1', {}, title), h('p', { class: 'lead' }, text),

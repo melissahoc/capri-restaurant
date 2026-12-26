@@ -97,15 +97,25 @@
   }
   const closeBtn = label => h('button', { type: 'button', class: 'btn', onclick: () => dlg.close() }, label);
 
-  function cancelDialog(o) {
-    const choose = reason => async e => {
-      const args = { p_id: o.id, p_from: o.status, p_to: 'annulee', p_reason: reason };
-      await act(e.currentTarget, 'admin_set_status', args, `Commande n° ${o.number} annulée`);
-      dlg.close();
-    };
-    openDialog(`Annuler la commande n° ${o.number} ?`, h('p', {}, 'Choisissez le motif. L\'annulation est définitive.'),
-      h('div', { class: 'stack' }, Object.entries(REASONS).map(([k, label]) => h('button', { type: 'button', class: 'btn danger', onclick: choose(k) }, label))),
-      h('div', { class: 'dlg-acts' }, closeBtn('Garder la commande')));
+  // « Supprimer » annule la commande : elle quitte l'écran mais reste dans l'historique.
+  function removeDialog(o) {
+    openDialog('Êtes-vous sûr de supprimer cette commande ?',
+      h('p', { class: 'sure' }, h('b', {}, `N° ${o.number}, ${`${o.prenom} ${o.nom}`.trim()}`), h('br'), `Total : ${da(o.total)}`, h('br'), 'Elle ne sera pas préparée.'),
+      h('div', { class: 'sure-acts' }, h('button', { type: 'button', class: 'btn', autofocus: true, onclick: () => dlg.close() }, 'Non, la garder'),
+        h('button', { type: 'button', class: 'btn yes', onclick: async e => {
+          await act(e.currentTarget, 'admin_set_status', { p_id: o.id, p_from: o.status, p_to: 'annulee', p_reason: o.missed_calls ? 'pas_de_reponse' : 'autre' }, `Commande n° ${o.number} supprimée`);
+          dlg.close(); } }, 'Oui, supprimer')));
+  }
+  // La base garde ses étapes (prête, en livraison) : un seul bouton les franchit dans l'ordre.
+  // Si le réseau coupe au milieu, la commande reste à l'écran et le même bouton reprend où il s'est arrêté.
+  async function finish(btn, o) {
+    const path = ['en_preparation', 'prete', ...(o.mode === 'livraison' ? ['en_livraison'] : []), 'livree'];
+    btn.disabled = true;
+    try {
+      for (let i = path.indexOf(o.status); i < path.length - 1; i++) await call('admin_set_status', { p_id: o.id, p_from: path[i], p_to: path[i + 1], p_reason: '' });
+      toast(`Commande n° ${o.number} terminée`);
+    } catch (e) { if (e.denied) leave(e.message); else toast(e.message); }
+    finally { btn.disabled = false; if (running) await refresh(); }
   }
 
   function editDialog(o) {
@@ -166,18 +176,21 @@
   // ---------- Affichage ----------
   function actions(o) {
     const b = (label, ic, fn, cls = '') => h('button', { type: 'button', class: 'btn ' + cls, onclick: fn }, icon(ic), label);
-    const cancel = b('Annuler', 'xmark', () => cancelDialog(o), 'danger'), edit = b('Modifier', 'pen', () => editDialog(o));
+    const remove = b('Supprimer', 'trash', () => removeDialog(o), 'wide del-big'), accept = b('Accepter', 'check', setStatus(o, 'en_preparation'), 'wide ok');
     switch (o.status) {
-      case 'nouveau': if (!o.tel) return [b('Client d\'accord, préparer', 'check', setStatus(o, 'en_preparation'), 'main wide'),
-        waiting().includes(o) && b('Vu, j\'attends son appel', 'bell-slash', () => { handled.add(o.id); renderLive(); }, 'wide'), edit, cancel];
-        return [callLink(o, 'main wide'), b('Client d\'accord, préparer', 'check', setStatus(o, 'en_preparation'), 'wide'), edit,
-        b('Pas de réponse', 'phone-slash', e => act(e.currentTarget, 'admin_missed_call', { p_id: o.id }, 'Appel sans réponse noté')), waLink(o), cancel];
-      case 'en_preparation': return [b('Commande prête', 'bell-concierge', setStatus(o, 'prete'), 'main wide'), edit, callLink(o, ''), cancel];
-      case 'prete': return [o.mode === 'livraison' ? b('Partie en livraison', 'motorcycle', setStatus(o, 'en_livraison'), 'main wide')
-        : b('Récupérée et payée', 'check', setStatus(o, 'livree'), 'main wide'), callLink(o, ''), cancel];
-      case 'en_livraison': return [b('Livrée et payée', 'check', setStatus(o, 'livree'), 'main wide'), callLink(o, ''), cancel];
+      case 'nouveau': return [o.tel ? callLink(o, 'main wide') : waiting().includes(o) && b('Vu, j\'attends son appel', 'bell-slash', () => { handled.add(o.id); renderLive(); }, 'wide'), accept, remove];
+      case 'en_preparation': case 'prete': case 'en_livraison':
+        return [b(o.mode === 'livraison' ? 'Livrée et payée' : 'Récupérée et payée', 'check', e => finish(e.currentTarget, o), 'wide ok')];
       default: return [callLink(o, ''), waLink(o)];
     }
+  }
+  // Le reste sert rarement : rangé sous « Autres actions » pour ne pas gêner.
+  function moreActions(o) {
+    const b = (label, ic, fn, cls = '') => h('button', { type: 'button', class: 'btn ' + cls, onclick: fn }, icon(ic), label);
+    const neu = o.status === 'nouveau';
+    return h('div', { class: 'btns' }, ['nouveau', 'en_preparation'].includes(o.status) && b('Modifier', 'pen', () => editDialog(o)),
+      neu && o.tel && b('Pas de réponse', 'phone-slash', e => act(e.currentTarget, 'admin_missed_call', { p_id: o.id }, 'Appel sans réponse noté')),
+      !neu && callLink(o, ''), waLink(o), !neu && b('Supprimer', 'trash', () => removeDialog(o), 'danger'));
   }
   function card(o, past) {
     const blocked = o.tel && state.blocked.includes(o.tel), s = n => n > 1 ? 's' : '';
@@ -187,7 +200,7 @@
     return h('article', { class: 'card' + (!past && waiting().includes(o) ? ' fresh' : ''), 'data-no': o.number },
       h('div', { class: 'top' }, o.tel ? [h('span', { class: 'no' }, 'n° ' + o.number), h('span', { class: 'name' }, `${o.prenom} ${o.nom}`.trim())] : h('span', { class: 'no big' }, 'n° ' + o.number), when),
       h('div', { class: 'meta' }, h('strong', {}, o.mode === 'livraison' ? 'Livraison' + ({ ville: ' en ville', alentours: ' aux alentours' }[o.zone] || '') : 'À emporter'), o.addr && ` : ${o.addr}`,
-        (past || o.status !== 'nouveau') && h('span', { class: 'soft' }, ` (${STATUS(o)}${o.cancel_reason ? ', ' + MOTIFS[o.cancel_reason].toLowerCase() : ''})`),
+        past && h('span', { class: 'soft' }, ` (${STATUS(o)}${o.cancel_reason ? ', ' + MOTIFS[o.cancel_reason].toLowerCase() : ''})`),
         !past && !o.tel && o.status === 'nouveau' && h('span', { class: 'soft' }, ` (s'annule seule à ${hour(+new Date(o.created_at) + 30 * 60000)} sans appel)`),
         o.missed_calls > 0 && o.status === 'nouveau' && h('span', { class: 'flag' }, `${o.missed_calls} appel${s(o.missed_calls)} sans réponse, dernier à ${hour(o.last_call_at)}`),
         o.bad_orders > 0 && h('span', { class: 'flag' }, `Attention : ${o.bad_orders} commande${s(o.bad_orders)} non confirmée${s(o.bad_orders)} auparavant avec ce numéro`)),
@@ -198,7 +211,7 @@
       o.delivery_fee > 0 && h('div', { class: 'row' }, h('span', {}, 'Livraison'), h('span', {}, da(o.delivery_fee))),
       h('div', { class: 'row total' }, h('span', {}, 'Total'), h('b', {}, da(o.total))),
       h('div', { class: 'acts' }, actions(o)),
-      h('details', {}, h('summary', {}, 'Détail des étapes'), (o.events || []).map(e => h('div', {}, hour(e.at) + ' : ' + e.label)),
+      h('details', { class: 'more' }, h('summary', {}, past ? 'Détail des étapes' : 'Autres actions'), !past && moreActions(o), (o.events || []).map(e => h('div', {}, hour(e.at) + ' : ' + e.label)),
         state.role === 'responsable' && o.tel && h('button', { type: 'button', class: 'btn danger', onclick: e => blockPhone(e.currentTarget, o.tel, !blocked) },
           blocked ? 'Débloquer ce numéro' : 'Bloquer ce numéro')),
       past && state.role === 'responsable' && h('button', { type: 'button', class: 'btn danger del', onclick: () => deleteDialog(o) }, icon('trash'), 'Supprimer'));
@@ -214,11 +227,10 @@
   function renderLive() {
     // La plus récente en haut de chaque colonne.
     const by = (...st) => orders.filter(o => st.includes(o.status)).sort((x, y) => y.number - x.number);
-    const neu = by('nouveau'), run = by('en_preparation'), ready = by('prete', 'en_livraison');
-    $('nNew').textContent = neu.length || ''; $('nRun').textContent = run.length || ''; $('nReady').textContent = ready.length || '';
-    fill($('listNew'), neu.map(o => card(o)), 'Aucune commande arrivée. Une sonnerie retentit dès qu\'il y en a une.');
-    fill($('listRun'), run.map(o => card(o)), 'Rien en préparation.');
-    fill($('listReady'), ready.map(o => card(o)), 'Aucune commande prête.');
+    const neu = by('nouveau'), run = by('en_preparation', 'prete', 'en_livraison');
+    $('nNew').textContent = neu.length || ''; $('nRun').textContent = run.length || '';
+    fill($('listNew'), neu.map(o => card(o)), 'Aucune nouvelle commande. Ça sonne dès qu\'il y en a une.');
+    fill($('listRun'), run.map(o => card(o)), 'Rien à préparer.');
     document.title = (neu.length ? `(${neu.length}) À appeler — ` : 'Commandes — ') + 'Capri';
   }
   function suspendDialog() {
@@ -385,7 +397,7 @@
     if (dlg.open) dlg.close();
     await client.auth.signOut({ scope: 'local' }).catch(() => {});
     orders = []; state = null; hist = null;
-    for (const id of ['listNew', 'listRun', 'listReady', 'listHist', 'stats', 'menuList', 'blockedBox']) $(id).replaceChildren();
+    for (const id of ['listNew', 'listRun', 'listHist', 'stats', 'menuList', 'blockedBox']) $(id).replaceChildren();
     document.title = 'Commandes — Capri';
     $('app').hidden = true; $('login').hidden = false; $('loginErr').textContent = msg;
   }

@@ -48,8 +48,8 @@ nav button[aria-current]{color:var(--or);border-color:var(--or)}
 .bar.alert{background:#6b1f18}
 .bar.warn{background:#4d3410}
 
-main{padding:22px 24px 90px;max-width:1560px;margin:0 auto}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+main{padding:22px 24px 90px;max-width:1280px;margin:0 auto}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 h2{font:500 1.7rem/1.2 'Cormorant Garamond',serif;margin-bottom:12px}
 h2 b{color:var(--or);font-weight:600}
 .panel h3{color:var(--or);font-weight:600;margin:22px 0 4px}
@@ -72,6 +72,20 @@ h2 b{color:var(--or);font-weight:600}
 .row.total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .acts .wide{grid-column:1/-1;min-height:54px;font-size:1.08rem}
+/* Commandes du jour : lisibles à un mètre, trois gestes seulement. */
+.board .card{padding:20px}
+.board .top{align-items:center}.board .top .no{font-size:1.25rem}.board .top .name{font:600 1.6rem/1.2 'Jost',sans-serif}.board .top .ago{font-size:1.05rem}
+.board .meta{font-size:1.25rem;line-height:1.35;margin:8px 0 12px}.board .flag{font-size:1.1rem}
+.board .note{font-size:1.2rem;padding:10px 14px}
+.board .place .row{font-size:1.25rem;padding:5px 0}.board .row{font-size:1.1rem}.board .row.total{font-size:1.5rem}
+.board .acts{gap:12px;margin-top:18px}.board .acts .btn{min-height:64px;font-size:1.3rem;font-weight:600}
+.btn.ok{background:#1f7a48;border-color:#1f7a48;color:#fff}.btn.ok:hover:not(:disabled){background:#268d55;border-color:#268d55}
+.btn.del-big{color:var(--red);border:2px solid rgba(255,156,148,.6)}
+.more .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.more .btns .btn{margin-top:8px}
+.sure{font-size:1.2rem;line-height:1.45}.sure b{color:var(--or-light)}
+.sure-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}.sure-acts .btn{min-height:60px;font-size:1.15rem}
+.btn.yes{background:#a3261c;border-color:#a3261c;color:#fff;font-weight:600}.btn.yes:hover:not(:disabled){background:#b83025}
+@media(max-width:400px){.board .acts .btn{font-size:1.15rem}.board .place .row{font-size:1.15rem}.sure-acts{grid-template-columns:minmax(0,1fr)}}
 details{margin-top:12px;color:var(--muted)}
 summary{cursor:pointer;padding:4px 0}
 details .btn{margin-top:10px}
@@ -175,9 +189,8 @@ dialog .field{margin:14px 0}
   <div class="bar warn" id="closedBar" hidden>Les commandes en ligne sont suspendues : les clients ne peuvent plus commander.</div>
   <main>
     <section id="live" class="board">
-      <div><h2>Arrivées <b id="nNew"></b></h2><div class="list" id="listNew"></div></div>
-      <div><h2>En préparation <b id="nRun"></b></h2><div class="list" id="listRun"></div></div>
-      <div><h2>Prêtes <b id="nReady"></b></h2><div class="list" id="listReady"></div></div>
+      <div><h2>Nouvelles commandes <b id="nNew"></b></h2><div class="list" id="listNew"></div></div>
+      <div><h2>À préparer <b id="nRun"></b></h2><div class="list" id="listRun"></div></div>
       <p class="ring-test"><button type="button" class="btn" id="ringTest"><i class="fa-solid fa-bell" aria-hidden="true"></i>Tester la sonnerie</button> Montez aussi le volume de l'appareil.</p>
     </section>
     <section id="history" class="panel" hidden>
@@ -226,6 +239,6 @@ dialog .field{margin:14px 0}
 <script src="js/horaires.js"></script>
 <script src="js/sonnerie.js"></script>
 <script src="js/commun.js"></script>
-<script src="js/admin.js"></script>
+<script src="js/admin.js?v=2"></script>
 </body>
 </html>
