@@ -148,6 +148,12 @@ button.delivery-opt{background:none;color:inherit;font-family:inherit}
 .cart-panel{background:var(--noir2);border:1px solid rgba(201,168,76,.12);padding:28px;position:sticky;top:100px}
 .cart-panel h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:6px}
 .cart-panel>p{font-size:.78rem;color:var(--muted);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(201,168,76,.1)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cart-cancel{min-height:44px;padding:0 16px;background:none;border:1px solid rgba(201,168,76,.4);color:var(--cream);font:inherit;font-size:.9rem;cursor:pointer}
+.cart-cancel:hover,.cart-cancel:focus-visible{border-color:var(--or);color:var(--or-light)}
+.cart-confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px;padding:14px;border:1px solid var(--or)}
+.cart-confirm span{flex:1 0 100%}#cancelYes{background:var(--or);border-color:var(--or);color:var(--noir)}
+.cart-cancel[hidden],.cart-confirm[hidden]{display:none}
 .cart-empty{text-align:center;padding:36px 0;color:var(--muted);font-size:.85rem}
 .cart-empty i{font-size:2rem;display:block;margin-bottom:12px;opacity:.4}
 .cart-items{min-height:60px}
@@ -214,6 +220,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   .cart-panel.open{transform:none;visibility:visible;transition:transform .28s ease-out}
   .cart-close{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:44px;height:44px;background:none;border:1px solid rgba(201,168,76,.3);color:var(--cream);font-size:1.1rem;cursor:pointer}
   .cart-shade{display:block;position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.7)}
+  .cart-head{padding-right:56px;min-height:44px;margin-top:-8px}
   .cart-panel h3{font-size:1.8rem}.cart-panel .qty-btn{width:38px;height:38px}.cart-item-name,.cart-item-price{font-size:.95rem}
 .order-section{padding:30px 30px 110px}.confirm-notice{margin:0 30px}}
 @media(max-width:768px){.navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}.order-section{padding:24px 16px 110px}.items-grid{grid-template-columns:1fr}.confirm-notice{margin:0 16px}.form-row{grid-template-columns:1fr}footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center}
@@ -312,7 +319,8 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
     <!-- CART -->
     <div class="cart-panel" id="cartPanel" aria-labelledby="cartTitle">
       <button type="button" class="cart-close" id="cartClose" aria-label="Fermer le panier"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-      <h3 id="cartTitle" tabindex="-1">Ma commande</h3>
+      <div class="cart-head"><h3 id="cartTitle" tabindex="-1">Ma commande</h3><button type="button" class="cart-cancel" id="cartCancel" hidden>Annuler</button></div>
+      <div class="cart-confirm" id="cartConfirm" role="group" aria-labelledby="cartConfirmText" hidden><span id="cartConfirmText">Annuler et vider le panier ?</span><button type="button" class="cart-cancel" id="cancelYes">Oui, annuler</button><button type="button" class="cart-cancel" id="cancelNo">Non, garder</button></div>
       <p>Confirmée par téléphone avant préparation</p>
       <div class="delivery-opts">
         <button type="button" class="delivery-opt" data-mode="livraison"><i class="fas fa-motorcycle" aria-hidden="true"></i>Livraison<br><small id="feeOption">dès 300 DA</small></button>

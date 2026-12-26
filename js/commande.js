@@ -108,6 +108,18 @@
     if (!cart[id]) delete cart[id];
     renderCart();
   }
+  // Annule avant l'envoi : rien n'est encore parti au restaurant.
+  function askCancel(open) {
+    $('cartConfirm').hidden = !open; $('cartCancel').hidden = open || sending || !Object.keys(cart).length;
+    (open ? $('cancelNo') : $('cartCancel').hidden ? $('cartTitle') : $('cartCancel')).focus({ preventScroll: true });
+  }
+  function cancelCart() {
+    if (sending) return;
+    cart = {}; $('clientNote').value = ''; store.del('capri_envoi');
+    clearErrors(); notice(''); renderCart();
+    if (!small.matches) $('cartTitle').focus({ preventScroll: true });
+    $('cartLive').textContent = 'Commande annulée, votre panier est vide.'; added('Commande annulée');
+  }
   function renderCart() {
     store.set('capri_panier', cart); store.set('capri_mode', mode); store.set('capri_zone', zone);
     const ls = lines(), sub = ls.reduce((s, l) => s + l.p.price * l.qty, 0), fee = mode !== 'livraison' ? 0 : zones() && zone === 'alentours' ? menu.delivery_fee_far : menu.delivery_fee;
@@ -136,6 +148,8 @@
     $('addrGroup').classList.toggle('show', mode === 'livraison');
     $('orderBtn').disabled = !n || sending || !canOrder();
     $('orderBtn').textContent = sending ? 'Envoi en cours…' : !menu.orders_open ? 'Commandes suspendues' : !menu.in_hours ? 'Fermé pour le moment' : 'Envoyer ma demande';
+    if (!n || sending) $('cartConfirm').hidden = true;
+    $('cartCancel').hidden = !n || sending || !$('cartConfirm').hidden;
     $('cartBar').hidden = !n;
     $('cartBarCount').textContent = n;
     if (!n) sheet(false);
@@ -217,6 +231,7 @@
   $('clientTel').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+ ]/g, '').slice(0, 17); });
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; if (menu) renderCart(); }));
   document.querySelectorAll('[data-zone]').forEach(b => b.addEventListener('click', () => { zone = b.dataset.zone; if (menu) renderCart(); }));
+  $('cartCancel').addEventListener('click', () => askCancel(true)); $('cancelNo').addEventListener('click', () => askCancel(false)); $('cancelYes').addEventListener('click', cancelCart);
   $('cartBar').addEventListener('click', () => sheet(true));
   $('cartClose').addEventListener('click', () => sheet(false)); $('cartShade').addEventListener('click', () => sheet(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
