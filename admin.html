@@ -19,25 +19,8 @@ button{cursor:pointer;touch-action:manipulation;font:inherit;color:inherit}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:2px solid var(--or-light);outline-offset:2px}
 
-/* PIN SCREEN */
-#pinScreen{position:fixed;inset:0;background:var(--noir);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px}
-.pin-logo{font:300 2rem/1 'Cormorant Garamond',serif;letter-spacing:.35em;text-transform:uppercase;color:var(--or)}
-.pin-sub{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:-16px}
-.pin-dots{display:flex;gap:16px;margin:4px 0}
-.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(201,168,76,.35);transition:all .18s}
-.pin-dot.filled{background:var(--or);border-color:var(--or);transform:scale(1.1)}
-.pin-err{color:var(--red);font-size:.72rem;letter-spacing:.06em;min-height:16px;text-align:center}
-.pin-pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
-.pin-key{width:72px;height:72px;border-radius:50%;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.16);color:var(--cream);font:300 1.35rem/1 'Jost',sans-serif;cursor:pointer;transition:background .12s,transform .1s;display:flex;align-items:center;justify-content:center;user-select:none}
-.pin-key:hover{background:rgba(201,168,76,.14);border-color:rgba(201,168,76,.35)}
-.pin-key:active{transform:scale(.88);background:rgba(201,168,76,.24)}
-.pin-key.del{font-size:.95rem;color:var(--muted)}
-.pin-key.zero{grid-column:2}
-@keyframes pinShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}35%{transform:translateX(9px)}55%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.pin-dots.shake{animation:pinShake .42s ease}
-
 /* ADMIN SHELL */
-#adminShell{display:none}
+#adminShell{display:block}
 header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--noir2)}
 .brand{font:500 1.5rem 'Cormorant Garamond',serif;letter-spacing:.12em;color:var(--or)}
 .header-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
@@ -110,39 +93,12 @@ main{padding:20px 24px 80px}
 </head>
 <body>
 
-<!-- PIN SCREEN -->
-<div id="pinScreen">
-  <div class="pin-logo">CAPRI</div>
-  <div class="pin-sub">Accès réservé</div>
-  <div class="pin-dots" id="pinDots">
-    <div class="pin-dot" id="dot0"></div>
-    <div class="pin-dot" id="dot1"></div>
-    <div class="pin-dot" id="dot2"></div>
-    <div class="pin-dot" id="dot3"></div>
-  </div>
-  <div class="pin-err" id="pinErr"></div>
-  <div class="pin-pad">
-    <button class="pin-key" onclick="pinPress('1')">1</button>
-    <button class="pin-key" onclick="pinPress('2')">2</button>
-    <button class="pin-key" onclick="pinPress('3')">3</button>
-    <button class="pin-key" onclick="pinPress('4')">4</button>
-    <button class="pin-key" onclick="pinPress('5')">5</button>
-    <button class="pin-key" onclick="pinPress('6')">6</button>
-    <button class="pin-key" onclick="pinPress('7')">7</button>
-    <button class="pin-key" onclick="pinPress('8')">8</button>
-    <button class="pin-key" onclick="pinPress('9')">9</button>
-    <button class="pin-key zero" onclick="pinPress('0')">0</button>
-    <button class="pin-key del" onclick="pinDel()">⌫</button>
-  </div>
-</div>
-
 <!-- ADMIN SHELL -->
 <div id="adminShell">
   <header>
     <div class="brand">CAPRI <span style="font:400 .75rem 'Jost',sans-serif;letter-spacing:.06em;color:var(--muted);margin-left:6px">Tableau de bord</span></div>
     <div class="header-actions">
       <button class="btn" onclick="clearDone()"><i class="fas fa-trash-can"></i> Effacer livrés</button>
-      <button class="btn danger" onclick="logout()"><i class="fas fa-lock"></i> Déconnexion</button>
     </div>
   </header>
   <main>
@@ -159,53 +115,7 @@ main{padding:20px 24px 80px}
 </div>
 
 <script>
-const PIN = '1212';
-let pinBuf = '';
 let currentFilter = 'all';
-
-/* ---- PIN ---- */
-function pinPress(d) {
-  if (pinBuf.length >= 4) return;
-  document.getElementById('pinErr').textContent = '';
-  pinBuf += d;
-  updateDots();
-  if (pinBuf.length === 4) setTimeout(checkPin, 80);
-}
-function pinDel() {
-  pinBuf = pinBuf.slice(0, -1);
-  updateDots();
-  document.getElementById('pinErr').textContent = '';
-}
-function updateDots() {
-  for (let i = 0; i < 4; i++)
-    document.getElementById('dot' + i).classList.toggle('filled', i < pinBuf.length);
-}
-function checkPin() {
-  if (pinBuf === PIN) {
-    sessionStorage.setItem('capri_admin', '1');
-    document.getElementById('pinScreen').style.display = 'none';
-    document.getElementById('adminShell').style.display = 'block';
-    renderAll();
-  } else {
-    const dots = document.getElementById('pinDots');
-    dots.classList.add('shake');
-    setTimeout(() => {
-      dots.classList.remove('shake');
-      pinBuf = '';
-      updateDots();
-      document.getElementById('pinErr').textContent = 'Code incorrect';
-    }, 420);
-  }
-}
-document.addEventListener('keydown', e => {
-  if (document.getElementById('pinScreen').style.display === 'none') return;
-  if (e.key >= '0' && e.key <= '9') pinPress(e.key);
-  else if (e.key === 'Backspace') pinDel();
-});
-function logout() {
-  sessionStorage.removeItem('capri_admin');
-  location.reload();
-}
 
 /* ---- Orders (localStorage) ---- */
 function getOrders() {
@@ -314,14 +224,10 @@ function renderOrders() {
 }
 
 /* Auto-refresh every 30s */
-setInterval(() => { if (sessionStorage.getItem('capri_admin') === '1') renderAll(); }, 30000);
+setInterval(renderAll, 30000);
 
 /* Init */
-if (sessionStorage.getItem('capri_admin') === '1') {
-  document.getElementById('pinScreen').style.display = 'none';
-  document.getElementById('adminShell').style.display = 'block';
-  renderAll();
-}
+renderAll();
 </script>
 </body>
 </html>
