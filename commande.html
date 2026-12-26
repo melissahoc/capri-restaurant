@@ -228,6 +228,8 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   .cart-head{padding-right:56px;min-height:44px;margin-top:-8px}
   .cart-panel h3{font-size:1.8rem}.cart-panel .qty-btn{width:38px;height:38px}.cart-item-name,.cart-item-price{font-size:.95rem}
 .order-section{padding:30px 30px 110px}.confirm-notice{margin:0 30px}}
+/* Téléphone : les plats d'abord, l'essentiel du mode d'emploi reste dans l'encadré et le panier. */
+@media(max-width:768px){.process-banner,.page-hero-eyebrow,.grand-ecran{display:none}.page-hero{min-height:0}.page-hero-content{padding:14px 20px}.page-hero h1{font-size:2rem}.confirm-notice{padding:10px 14px}.order-section{padding-top:16px!important}.places,.search{margin-bottom:12px}}
 @media(max-width:768px){.navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}.order-section{padding:24px 16px 110px}.items-grid{grid-template-columns:1fr}.confirm-notice{margin:0 16px}.form-row{grid-template-columns:1fr}footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center}
   .process-banner{padding:22px 12px}.process-steps{align-items:flex-start;gap:4px}.process-step{min-width:0}.process-arrow{display:none}.step-label{letter-spacing:.03em}}
 </style>
@@ -309,7 +311,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
 
 <div class="confirm-notice">
   <i class="fa-solid fa-phone" aria-hidden="true"></i>
-  <span>Envoyez votre demande : le restaurant <strong>vous appelle pour confirmer</strong> avant de préparer. Paiement à la livraison ou au retrait. Livraison à Tizi Ouzou ville (300 DA) et alentours (500 DA). <a id="lastOrder" href="suivi.html" hidden>Suivre ma dernière commande</a></span>
+  <span>Envoyez votre demande : le restaurant <strong>vous appelle pour confirmer</strong> avant de préparer. Paiement à la livraison ou au retrait. <span class="grand-ecran">Livraison à Tizi Ouzou ville (300 DA) et alentours (500 DA). </span><a id="lastOrder" href="suivi.html" hidden>Suivre ma dernière commande</a></span>
 </div>
 
 <section class="order-section">
