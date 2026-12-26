@@ -27,7 +27,7 @@
   function renderPlaces() {
     document.body.dataset.lieu = place;
     $('places').replaceChildren(...Object.entries(PLACES).map(([k, p]) => h('button', { type: 'button', class: 'place-btn place-' + k, 'aria-pressed': String(k === place),
-      onclick: () => { if (k !== place) { place = k; cat = Object.keys(p.cats)[0]; history.replaceState(null, '', '?lieu=' + k); renderPlaces(); renderNav(); renderItems(); $('places').querySelector('[aria-pressed=true]').focus(); } } },
+      onclick: () => { if (k !== place || $('search').value) { $('search').value = ''; place = k; cat = Object.keys(p.cats)[0]; history.replaceState(null, '', '?lieu=' + k); renderPlaces(); renderNav(); renderItems(); $('places').querySelector('[aria-pressed=true]').focus(); } } },
       icon(p.icon), h('strong', {}, p.name), h('span', {}, p.kind))));
   }
   function renderNav() {
@@ -35,12 +35,24 @@
       h('button', { type: 'button', class: 'menu-nav-btn' + (k === cat ? ' active' : ''), 'aria-pressed': String(k === cat),
         onclick: () => { cat = k; renderNav(); renderItems(); $('menuNav').querySelector('.active').focus(); } }, label)));
   }
+  // Recherche dans les deux cartes, sans tenir compte des accents ni des majuscules.
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('œ', 'oe');
+  function found() {
+    const words = plain($('search').value).split(/\s+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
+    if (!words.length) return null;
+    const inName = p => words.every(w => plain(p.name).includes(w));
+    return menu.products.filter(p => { const t = plain([p.name, PLACES[p.place].name, PLACES[p.place].cats[p.category][0]].join(' ')); return words.every(w => t.includes(w)); })
+      .sort((a, b) => inName(b) - inName(a) || (b.place === place) - (a.place === place));
+  }
   function renderItems() {
-    $('items').replaceChildren(...menu.products.filter(p => p.place === place && p.category === cat).map(p => {
+    const hits = found(), list = hits || menu.products.filter(p => p.place === place && p.category === cat);
+    $('menuNav').hidden = !!hits;
+    const info = hits && h('p', { class: 'search-info', role: 'status' }, hits.length ? `${hits.length} résultat${hits.length > 1 ? 's' : ''} chez Capri et Amarenas` : 'Aucun produit trouvé. Essayez un seul mot, par exemple « pizza ».');
+    $('items').replaceChildren(...(info ? [info] : []), ...list.map(p => {
       const glace = p.place === 'amarenas';
       // Toucher n'importe où sur le plat l'ajoute ; le bouton « + » sert au clavier et aux lecteurs d'écran.
       const card = h('div', { onclick: () => p.available && add(p, card), class: 'item-card' + (p.available ? ' can-add' : '') + (glace ? ' glace-card' : '') + (p.available ? '' : ' item-off') }, visual(p),
-        h('div', { class: 'item-card-body' }, h('div', { class: 'item-name' }, p.name),
+        h('div', { class: 'item-card-body' }, h('div', { class: 'item-name' }, p.name), hits && h('div', { class: 'item-place' }, PLACES[p.place].name),
           p.description && h('div', { class: 'item-desc' }, p.description),
           h('div', { class: 'item-footer' }, h('div', { class: 'item-price' + (glace ? ' item-price-glace' : '') }, p.available ? da(p.price) : 'Indisponible'),
             p.available && h('button', { type: 'button', class: 'btn-add' + (glace ? ' btn-add-glace' : ''), 'aria-label': 'Ajouter ' + p.name }, '+'))));
@@ -146,6 +158,18 @@
     el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id + 'Err');
     el.parentNode.append(h('span', { class: 'field-error', id: id + 'Err' }, msg));
   }
+  // Coordonnées gardées sur ce téléphone seulement, après une commande envoyée.
+  const COORD = ['clientPrenom', 'clientNom', 'clientTel', 'clientAddr'];
+  function fillSaved() {
+    const s = store.get('capri_client', null);
+    $('saved').hidden = !s;
+    if (s) COORD.forEach(id => { if (!$(id).value && typeof s[id] === 'string') $(id).value = s[id]; });
+  }
+  function saveClient() {
+    const old = store.get('capri_client', {});
+    // À emporter, l'adresse n'est pas demandée : on garde celle d'avant.
+    store.set('capri_client', Object.fromEntries(COORD.map(id => [id, id === 'clientAddr' && mode !== 'livraison' ? old.clientAddr || '' : $(id).value.trim()])));
+  }
   // La même demande garde la même clé : après une coupure réseau, la renvoyer ne crée pas de doublon.
   function clientKey(body) {
     const sig = JSON.stringify(body), prev = store.get('capri_envoi', null);
@@ -172,7 +196,7 @@
       // Un prix ou une disponibilité a pu changer pendant que le client remplissait le formulaire.
       if (await load()) { sending = false; renderCart(); $('orderNotice').focus(); return; }
       const o = await call('create_order_complete', { p: { ...body, client_key: clientKey(body) } });
-      store.del('capri_panier'); store.del('capri_envoi'); store.set('capri_suivi', o.id);
+      saveClient(); store.del('capri_panier'); store.del('capri_envoi'); store.set('capri_suivi', o.id);
       location.href = 'suivi.html#' + o.id;
     } catch (err) {
       sending = false; renderCart();
@@ -206,6 +230,11 @@
   const reload = () => { if (menu && !sending && !document.hidden) load().catch(() => {}); };
 
   $('customerForm').addEventListener('submit', send);
+  $('search').addEventListener('input', () => { if (menu) renderItems(); });
+  $('search').addEventListener('focus', () => { if (small.matches) $('search').parentNode.scrollIntoView({ block: 'start' }); });
+  $('search').addEventListener('keydown', e => { if (e.key === 'Enter') $('search').blur(); });
+  $('savedDel').addEventListener('click', () => { store.del('capri_client'); COORD.forEach(id => { $(id).value = ''; }); fillSaved(); $('clientPrenom').focus(); });
+  fillSaved();
   $('clientTel').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+ ]/g, '').slice(0, 17); });
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; if (menu) renderCart(); }));
   document.querySelectorAll('[data-zone]').forEach(b => b.addEventListener('click', () => { zone = b.dataset.zone; if (menu) renderCart(); }));

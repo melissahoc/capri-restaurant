@@ -93,6 +93,14 @@ body{font-family:'Jost',sans-serif;background:var(--noir);color:var(--cream)}
 .menu-nav-btn.active{color:var(--or);border-bottom-color:var(--or)}
 
 .items-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.search{position:relative;margin-bottom:18px;scroll-margin-top:96px}
+.search i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--or);pointer-events:none}
+.search input{width:100%;min-height:48px;padding:10px 14px 10px 44px;background:var(--noir2);border:1px solid rgba(201,168,76,.35);border-radius:0;color:var(--cream);font:400 16px 'Jost',sans-serif;color-scheme:dark}
+.search input::placeholder{color:#b3a893;opacity:1}
+.search-info{grid-column:1/-1;color:#b3a893;font-size:1rem;line-height:1.5}
+.item-place{font-size:.85rem;color:#b3a893}
+.saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:.9rem;line-height:1.4;color:#b3a893;margin-bottom:12px}
+.saved button{min-height:44px;padding:0;background:none;border:0;color:var(--or-light);font:inherit;text-decoration:underline;cursor:pointer}
 .item-card{background:var(--noir2);border:1px solid rgba(201,168,76,.1);padding:12px 14px;display:flex;flex-direction:row;align-items:flex-start;gap:12px;transition:border-color .3s}
 .item-card:hover{border-color:rgba(201,168,76,.3)}
 .item-card.glace-card{border-color:rgba(242,155,189,.1)}
@@ -308,6 +316,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
   <div class="order-inner">
     <div>
       <div class="places" id="places"></div>
+      <div class="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="search" aria-label="Chercher un plat ou une glace" placeholder="Chercher un plat ou une glace" autocomplete="off" enterkeyhint="search" maxlength="40"></div>
       <div class="menu-nav" id="menuNav"></div>
       <div class="items-grid" id="items"><p class="items-loading">Chargement de la carte…</p></div>
       <p class="photos-info">Photos d'illustration : la présentation peut varier.</p>
@@ -338,6 +347,7 @@ footer{background:var(--noir);padding:28px 60px;border-top:1px solid rgba(201,16
       </div>
       <form class="customer-form" id="customerForm" novalidate>
         <div class="customer-form-title"><i class="fas fa-user" style="color:var(--or)" aria-hidden="true"></i> Vos coordonnées</div>
+        <p class="saved" id="saved" hidden><span>Gardées sur ce téléphone depuis votre dernière commande.</span><button type="button" id="savedDel">Les effacer</button></p>
         <div class="form-group">
           <label for="clientPrenom">Prénom <span class="req">*</span></label>
           <input type="text" id="clientPrenom" autocomplete="given-name" maxlength="60" placeholder="Votre prénom">
