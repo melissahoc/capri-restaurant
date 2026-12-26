@@ -5,11 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0805">
-<link rel="manifest" href="gestion.webmanifest">
-<link rel="apple-touch-icon" href="img/gestion-180.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Capri Gestion">
 <meta name="robots" content="noindex">
 <title>Commandes — Capri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,29 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--noir:#0a0805;--noir2:#15130c;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#b3a893;--line:rgba(201,168,76,.22);--red:#ff9c94;--ama:#f29bbd;color-scheme:dark}
+:root{--noir:#0a0805;--noir2:#15130c;--or:#c9a84c;--or-light:#e8c96a;--cream:#f5efe6;--muted:#b3a893;--line:rgba(201,168,76,.22);--red:#ff9c94;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
 body{background:var(--noir);color:var(--cream);font:400 1rem/1.45 'Jost',sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation}
+button{cursor:pointer;touch-action:manipulation;font:inherit;color:inherit}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:2px solid var(--or-light);outline-offset:2px}
-input,select,textarea{width:100%;background:var(--noir);border:1px solid var(--line);padding:11px 12px}
-label{display:block;font-size:.95rem;color:var(--muted);margin-bottom:5px}
-.brand{font:500 1.5rem 'Cormorant Garamond',serif;letter-spacing:.12em;color:var(--or)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 14px;border:1px solid var(--line);background:none;color:var(--cream);text-decoration:none;font-weight:500;text-align:center}
-.btn:hover:not(:disabled){border-color:var(--or)}
-.btn.main{background:var(--or);border-color:var(--or);color:var(--noir);font-weight:600}
-.btn.main:hover:not(:disabled){background:var(--or-light)}
-.btn.danger{color:var(--red);border-color:rgba(255,156,148,.35)}
 
-#login{max-width:380px;margin:0 auto;padding:14vh 20px 40px}
-#login h1{font:500 2.2rem/1.1 'Cormorant Garamond',serif;margin:6px 0 24px}
-#login form>div{margin-bottom:16px}
-#loginBtn{width:100%}
-.err{color:var(--red);min-height:1.5em;margin-bottom:8px}
-
+/* PIN SCREEN */
 #pinScreen{position:fixed;inset:0;background:var(--noir);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px}
 .pin-logo{font:300 2rem/1 'Cormorant Garamond',serif;letter-spacing:.35em;text-transform:uppercase;color:var(--or)}
 .pin-sub{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:-16px}
@@ -56,113 +36,81 @@ label{display:block;font-size:.95rem;color:var(--muted);margin-bottom:5px}
 @keyframes pinShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}35%{transform:translateX(9px)}55%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .pin-dots.shake{animation:pinShake .42s ease}
 
+/* ADMIN SHELL */
+#adminShell{display:none}
 header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--noir2)}
-nav{display:flex;gap:4px;margin-right:auto}
-nav button{background:none;border:0;border-bottom:2px solid transparent;padding:11px 14px;color:var(--muted)}
-nav button[aria-current]{color:var(--or);border-color:var(--or)}
-.bar{padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.bar.alert{background:#6b1f18}
-.bar.warn{background:#4d3410}
+.brand{font:500 1.5rem 'Cormorant Garamond',serif;letter-spacing:.12em;color:var(--or)}
+.header-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px;border:1px solid var(--line);background:none;color:var(--cream);font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--or)}
+.btn.danger{color:var(--red);border-color:rgba(255,156,148,.35)}
 
-main{padding:22px 24px 90px;max-width:1560px;margin:0 auto}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
-h2{font:500 1.7rem/1.2 'Cormorant Garamond',serif;margin-bottom:12px}
-h2 b{color:var(--or);font-weight:600}
-.panel h3{color:var(--or);font-weight:600;margin:22px 0 4px}
-.list{display:grid;gap:14px}
-.empty{color:var(--muted);border:1px dashed var(--line);padding:26px 20px}
-.card{background:var(--noir2);border:1px solid var(--line);padding:18px;min-width:0}
-.card.fresh{border-color:var(--or);box-shadow:0 0 0 3px rgba(201,168,76,.2)}
-.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-.top .no{color:var(--or);font-weight:600}
-.top .big{font-size:1.9rem;line-height:1.1}
-.top .name{font:600 1.45rem 'Cormorant Garamond',serif;overflow-wrap:anywhere}
-.top .ago{margin-left:auto;color:var(--muted)}
-.meta{margin:4px 0 10px;overflow-wrap:anywhere}
-.meta .soft{color:var(--muted)}
-.flag{display:block;color:var(--red);margin-top:4px}
-.note{border-left:3px solid var(--or);padding:6px 12px;background:rgba(201,168,76,.08);margin:10px 0;overflow-wrap:anywhere}
-.row{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-variant-numeric:tabular-nums}
-.row>:last-child{white-space:nowrap}
-.row b{color:var(--or);font-weight:600}
-.row.total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600}
-.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.acts .wide{grid-column:1/-1;min-height:54px;font-size:1.08rem}
-details{margin-top:12px;color:var(--muted)}
-summary{cursor:pointer;padding:4px 0}
-details .btn{margin-top:10px}
+main{padding:20px 24px 80px}
 
-.btn.pos{width:100%;color:var(--or-light);border-color:rgba(201,168,76,.5);margin:4px 0}
-.del{margin-top:12px}
-.save{margin-bottom:44px}.save p{color:var(--muted);margin-bottom:10px;max-width:62ch}
-.month{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:14px}
-.month select{min-width:200px}
-.tiles{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px}
-.tile{background:var(--noir2);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
-.tile span,.tile small,.panel .soft,td small{color:var(--muted)}
-.tile small,td small{font-size:.9rem}
-.tile strong{font-size:1.7rem;font-weight:600;line-height:1.2}
-.tile:first-child strong{font-size:2.2rem;color:var(--or-light)}
-.stat-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin:10px 0 40px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{font-weight:400;color:var(--muted);text-align:left;font-size:.95rem}
-th,td{padding:8px 0;border-bottom:1px solid rgba(201,168,76,.1)}
-th+th,td+td{text-align:right;padding-left:14px;white-space:nowrap}
-.mbar{display:block;height:8px;margin-top:6px;background:var(--or);border-radius:0 4px 4px 0;min-width:2px}
-.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
-.filters>div{flex:1 1 150px;max-width:280px}
-.sum{margin-bottom:18px;font-size:1.1rem}
-.sum b{color:var(--or)}
-.place{border-left:3px solid var(--or);padding-left:12px;margin:10px 0}
-.place-amarenas{border-color:var(--ama)}
-.place-name{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--or)}
-.place-amarenas .place-name,.place-amarenas .row b{color:var(--ama)}
-.places{display:flex;gap:8px;margin:16px 0}
-.places .btn{flex:0 1 200px}
-.places .btn[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--noir)}
-.places .btn[data-place=amarenas][aria-pressed=true]{background:var(--ama);border-color:var(--ama)}
-.check{display:flex;align-items:center;gap:10px;min-height:46px;margin:0;color:var(--cream);cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--or);flex:none}
-#hoursForm{max-width:560px;margin-top:14px}
-.day{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-height:66px;padding:8px 0;border-bottom:1px solid rgba(201,168,76,.1)}
-.day .check{flex:1 1 130px}
-.times{display:flex;align-items:center;gap:10px}
-.times{min-width:0}
-.ring-test{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--muted)}
-.times input{width:118px;min-width:0;flex:0 1 118px;padding-left:8px;padding-right:8px}
-.times.closed{color:var(--muted)}
-.menu-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid rgba(201,168,76,.1)}
-.menu-row.off span{color:var(--muted);text-decoration:line-through}
-.menu-row>span:first-child{flex:1;min-width:0}
-.menu-row .btn{min-width:124px}
-.menu-row .price{min-width:112px;color:var(--or);white-space:nowrap}
-.menu-row span.price{text-align:right;text-decoration:none}
-#newPrice{font-size:1.4rem}
-@media(max-width:520px){.menu-row{flex-wrap:wrap;gap:8px}.menu-row>span:first-child{flex:1 0 100%}.menu-row .btn{flex:1}}
+/* Stats */
+.stats-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.stat-card{background:var(--noir2);border:1px solid var(--line);padding:12px 18px;min-width:110px}
+.stat-num{font:600 1.8rem/1 'Cormorant Garamond',serif;color:var(--or)}
+.stat-label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 
-dialog{margin:auto;background:var(--noir2);color:var(--cream);border:1px solid var(--or);padding:24px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgba(0,0,0,.75)}
-dialog .field{margin:14px 0}
-.stack{display:grid;gap:10px;margin-top:14px}
-.edit-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
-.qty{display:flex;align-items:center;gap:10px}
-.qty .btn{min-width:46px;padding:0}
-.dlg-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--cream);color:var(--noir);padding:13px 20px;width:max-content;max-width:calc(100vw - 32px);z-index:10}
+/* Filters */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter-btn{padding:6px 14px;border:1px solid var(--line);background:none;color:var(--muted);font-size:.82rem;letter-spacing:.06em}
+.filter-btn:hover{border-color:var(--or);color:var(--cream)}
+.filter-btn.active{background:var(--or);border-color:var(--or);color:var(--noir);font-weight:600}
 
-@media(max-width:820px){
-  .tiles{grid-template-columns:1fr 1fr}.tile:first-child{grid-column:1/-1}.stat-cols{grid-template-columns:minmax(0,1fr)}
-  .board{grid-template-columns:minmax(0,1fr)}
-  main{padding:18px 14px 90px}
-  header,.bar{padding-left:14px;padding-right:14px}
-  nav{order:3;width:100%;margin:0;flex-wrap:wrap}
-  nav button{flex:1;padding:11px 4px}
-  #logout{margin-left:auto}
+/* Order cards */
+.orders-list{display:grid;gap:14px}
+.order-card{background:var(--noir2);border:1px solid var(--line);overflow:hidden}
+.order-card.status-nouveau{border-color:rgba(201,168,76,.5);box-shadow:0 0 0 2px rgba(201,168,76,.12)}
+.order-card.status-en-preparation{border-color:rgba(234,179,8,.4)}
+.order-card.status-livre{border-color:rgba(74,222,128,.2);opacity:.7}
+.order-card.status-annule{opacity:.45}
+.order-header{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.order-id{font-size:.72rem;color:var(--muted);font-family:monospace}
+.order-name{font:600 1.1rem 'Cormorant Garamond',serif;flex:1}
+.order-date{font-size:.72rem;color:var(--muted)}
+.badge{padding:2px 8px;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.badge-livraison{background:rgba(201,168,76,.12);color:var(--or);border:1px solid rgba(201,168,76,.3)}
+.badge-emporter{background:rgba(99,102,241,.12);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
+.status-badge{padding:2px 8px;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sb-nouveau{background:rgba(201,168,76,.15);color:var(--or-light);border:1px solid rgba(201,168,76,.4)}
+.sb-en-preparation{background:rgba(234,179,8,.1);color:#fcd34d;border:1px solid rgba(234,179,8,.35)}
+.sb-livre{background:rgba(74,222,128,.1);color:#6ee7b7;border:1px solid rgba(74,222,128,.3)}
+.sb-annule{background:rgba(255,156,148,.08);color:var(--red);border:1px solid rgba(255,156,148,.25)}
+.order-body{padding:12px 14px;display:flex;gap:14px}
+.order-items{flex:1}
+.order-item-row{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid rgba(201,168,76,.06)}
+.item-qty{color:var(--or);font-weight:600;min-width:24px}
+.item-name{flex:1}
+.item-sub{color:var(--muted);white-space:nowrap}
+.order-total-row{display:flex;justify-content:space-between;padding-top:7px;margin-top:5px;border-top:1px solid var(--line);font-weight:600}
+.order-total-row span:last-child{color:var(--or)}
+.order-addr{font-size:.82rem;color:var(--muted);margin-top:7px;display:flex;gap:6px;align-items:flex-start}
+.order-actions{display:flex;flex-direction:column;gap:7px;min-width:130px}
+.action-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px;font-size:.8rem;font-weight:600;letter-spacing:.04em;border:1px solid transparent;text-decoration:none;white-space:nowrap}
+.btn-call{background:var(--or);color:var(--noir);border-color:var(--or)}
+.btn-wa{background:rgba(37,211,102,.12);color:#6ee7b7;border-color:rgba(37,211,102,.3)}
+.btn-prep{background:rgba(234,179,8,.1);color:#fcd34d;border-color:rgba(234,179,8,.35)}
+.btn-done{background:rgba(74,222,128,.1);color:#6ee7b7;border-color:rgba(74,222,128,.3)}
+.btn-cancel{background:rgba(255,156,148,.07);color:var(--red);border-color:rgba(255,156,148,.25)}
+
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state i{font-size:2.5rem;margin-bottom:14px;display:block;color:rgba(201,168,76,.2)}
+.empty-state h3{font:500 1.4rem 'Cormorant Garamond',serif;margin-bottom:8px;color:var(--cream)}
+
+@media(max-width:620px){
+  header{padding:10px 14px}
+  main{padding:14px 12px 80px}
+  .order-body{flex-direction:column}
+  .order-actions{flex-direction:row;flex-wrap:wrap;min-width:0}
+  .action-btn{flex:1}
 }
 </style>
 </head>
 <body>
 
+<!-- PIN SCREEN -->
 <div id="pinScreen">
   <div class="pin-logo">CAPRI</div>
   <div class="pin-sub">Accès réservé</div>
@@ -188,116 +136,192 @@ dialog .field{margin:14px 0}
   </div>
 </div>
 
-<section id="login" hidden>
-  <div class="brand">CAPRI</div>
-  <h1>Commandes du restaurant</h1>
-  <form id="loginForm">
-    <div><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
-    <div><label for="pwd">Mot de passe</label><input id="pwd" type="password" autocomplete="current-password" required></div>
-    <p class="err" id="loginErr" role="alert"></p>
-    <button class="btn main" id="loginBtn">Se connecter</button>
-  </form>
-</section>
-
-<div id="app" hidden>
+<!-- ADMIN SHELL -->
+<div id="adminShell">
   <header>
-    <div class="brand">CAPRI</div>
-    <nav aria-label="Sections">
-      <button type="button" data-view="live" aria-current="page">Commandes</button>
-      <button type="button" data-view="history" id="navHist" hidden>Historique</button>
-      <button type="button" data-view="menu">Carte</button>
-      <button type="button" data-view="hours">Horaires</button>
-    </nav>
-    <button type="button" class="btn" id="openBtn" hidden></button>
-    <button type="button" class="btn" id="logout">Déconnexion</button>
+    <div class="brand">CAPRI <span style="font:400 .75rem 'Jost',sans-serif;letter-spacing:.06em;color:var(--muted);margin-left:6px">Tableau de bord</span></div>
+    <div class="header-actions">
+      <button class="btn" onclick="clearDone()"><i class="fas fa-trash-can"></i> Effacer livrés</button>
+      <button class="btn danger" onclick="logout()"><i class="fas fa-lock"></i> Déconnexion</button>
+    </div>
   </header>
-  <div class="bar alert" id="net" role="alert" hidden>Connexion perdue : les nouvelles commandes n'arrivent plus. Vérifiez le réseau.</div>
-  <div class="bar warn" id="soundBar" hidden><span>Le son est coupé : vous n'entendrez pas les nouvelles commandes.</span><button type="button" class="btn main" id="soundBtn">Activer le son</button></div>
-  <div class="bar warn" id="backupBar" hidden><span>Pensez à sauvegarder les commandes, une fois par semaine.</span><button type="button" class="btn main" id="backupNow">Sauvegarder</button></div>
-  <div class="bar warn" id="closedBar" hidden>Les commandes en ligne sont suspendues : les clients ne peuvent plus commander.</div>
   <main>
-    <section id="live" class="board">
-      <div><h2>Arrivées <b id="nNew"></b></h2><div class="list" id="listNew"></div></div>
-      <div><h2>En préparation <b id="nRun"></b></h2><div class="list" id="listRun"></div></div>
-      <div><h2>Prêtes <b id="nReady"></b></h2><div class="list" id="listReady"></div></div>
-      <p class="ring-test"><button type="button" class="btn" id="ringTest"><i class="fa-solid fa-bell" aria-hidden="true"></i>Tester la sonnerie</button> Montez aussi le volume de l'appareil.</p>
-    </section>
-    <section id="history" class="panel" hidden>
-      <div class="month"><h2>Statistiques</h2><div><label for="month">Mois</label><select id="month"></select></div></div>
-      <div id="stats" aria-live="polite"></div>
-      <div class="save"><h2>Sauvegarde</h2><p id="backupInfo"></p>
-        <p>Télécharge une copie des commandes, de la carte et des réglages. Le fichier contient les coordonnées des clients : gardez-le pour vous, sur l'ordinateur et sur une clé USB.</p>
-        <button type="button" class="btn" id="backupBtn"><i class="fa-solid fa-download" aria-hidden="true"></i>Télécharger une sauvegarde</button></div>
-      <h2>Commandes passées</h2>
-      <form class="filters" id="filters">
-        <div><label for="from">Du</label><input type="date" id="from" required></div>
-        <div><label for="to">Au</label><input type="date" id="to" required></div>
-        <div><label for="fStatus">Statut</label><select id="fStatus"><option value="">Tous</option><option value="livree">Livrées ou récupérées</option><option value="annulee">Annulées</option><option value="cours">En cours</option></select></div>
-        <div><label for="q">Nom, téléphone ou numéro</label><input type="search" id="q" autocomplete="off"></div>
-      </form>
-      <p class="sum" id="sum"></p>
-      <div class="list" id="listHist"></div>
-    </section>
-    <section id="menu" class="panel" hidden>
-      <h2>Prix et disponibilité</h2>
-      <p>Touchez un prix pour le changer. Touchez « Disponible » quand un produit manque : il ne peut plus être commandé. Le site se met à jour tout seul en quelques secondes.</p>
-      <div class="places"><button type="button" class="btn" data-place="capri">Capri</button><button type="button" class="btn" data-place="amarenas">Amarenas</button></div>
-      <div class="filters">
-        <div><label for="menuQ">Chercher un produit</label><input type="search" id="menuQ" autocomplete="off"></div>
-        <label class="check" for="menuOff"><input type="checkbox" id="menuOff">Voir seulement les épuisés</label>
-      </div>
-      <div id="menuList"></div>
-      <div id="blockedBox"></div>
-    </section>
-    <section id="hours" class="panel" hidden>
-      <h2>Horaires</h2>
-      <p>Valables pour Capri et Amarenas. Le site affiche ces horaires et refuse les commandes en dehors.</p>
-      <form id="hoursForm">
-        <div id="hoursList"></div>
-        <p class="err" id="hoursErr" role="alert"></p>
-        <button class="btn main" id="hoursSave">Enregistrer les horaires</button>
-      </form>
-    </section>
+    <div class="stats-bar" id="statsBar"></div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('all',this)">Toutes</button>
+      <button class="filter-btn" onclick="setFilter('nouveau',this)">Nouvelles</button>
+      <button class="filter-btn" onclick="setFilter('en-preparation',this)">En préparation</button>
+      <button class="filter-btn" onclick="setFilter('livre',this)">Livrées</button>
+      <button class="filter-btn" onclick="setFilter('annule',this)">Annulées</button>
+    </div>
+    <div class="orders-list" id="ordersList"></div>
   </main>
 </div>
-<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
-<div id="toast" role="status" hidden></div>
 
 <script>
-(function(){
-  const PIN='1212';
-  let buf='';
-  function dots(){for(let i=0;i<4;i++)document.getElementById('dot'+i).classList.toggle('filled',i<buf.length);}
-  window.pinPress=function(d){
-    if(buf.length>=4)return;
-    document.getElementById('pinErr').textContent='';
-    buf+=d;dots();
-    if(buf.length===4)setTimeout(unlock,80);
-  };
-  window.pinDel=function(){buf=buf.slice(0,-1);dots();document.getElementById('pinErr').textContent='';};
-  function unlock(){
-    if(buf===PIN){
-      sessionStorage.setItem('capri_pin','1');
-      document.getElementById('pinScreen').hidden=true;
-    } else {
-      const el=document.getElementById('pinDots');
-      el.classList.add('shake');
-      setTimeout(()=>{el.classList.remove('shake');buf='';dots();document.getElementById('pinErr').textContent='Code incorrect';},420);
-    }
+const PIN = '1212';
+let pinBuf = '';
+let currentFilter = 'all';
+
+/* ---- PIN ---- */
+function pinPress(d) {
+  if (pinBuf.length >= 4) return;
+  document.getElementById('pinErr').textContent = '';
+  pinBuf += d;
+  updateDots();
+  if (pinBuf.length === 4) setTimeout(checkPin, 80);
+}
+function pinDel() {
+  pinBuf = pinBuf.slice(0, -1);
+  updateDots();
+  document.getElementById('pinErr').textContent = '';
+}
+function updateDots() {
+  for (let i = 0; i < 4; i++)
+    document.getElementById('dot' + i).classList.toggle('filled', i < pinBuf.length);
+}
+function checkPin() {
+  if (pinBuf === PIN) {
+    sessionStorage.setItem('capri_admin', '1');
+    document.getElementById('pinScreen').style.display = 'none';
+    document.getElementById('adminShell').style.display = 'block';
+    renderAll();
+  } else {
+    const dots = document.getElementById('pinDots');
+    dots.classList.add('shake');
+    setTimeout(() => {
+      dots.classList.remove('shake');
+      pinBuf = '';
+      updateDots();
+      document.getElementById('pinErr').textContent = 'Code incorrect';
+    }, 420);
   }
-  document.addEventListener('keydown',e=>{
-    if(!document.getElementById('pinScreen').hidden)return;
-    if(e.key>='0'&&e.key<='9')pinPress(e.key);
-    else if(e.key==='Backspace')pinDel();
+}
+document.addEventListener('keydown', e => {
+  if (document.getElementById('pinScreen').style.display === 'none') return;
+  if (e.key >= '0' && e.key <= '9') pinPress(e.key);
+  else if (e.key === 'Backspace') pinDel();
+});
+function logout() {
+  sessionStorage.removeItem('capri_admin');
+  location.reload();
+}
+
+/* ---- Orders (localStorage) ---- */
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem('capri_orders') || '[]'); } catch { return []; }
+}
+function saveOrders(orders) {
+  localStorage.setItem('capri_orders', JSON.stringify(orders));
+}
+function setStatus(id, status) {
+  const orders = getOrders();
+  const o = orders.find(x => x.id === id);
+  if (o) o.status = status;
+  saveOrders(orders);
+  renderAll();
+}
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderOrders();
+}
+function clearDone() {
+  if (!confirm('Supprimer toutes les commandes livrées et annulées ?')) return;
+  saveOrders(getOrders().filter(o => o.status !== 'livre' && o.status !== 'annule'));
+  renderAll();
+}
+
+function renderAll() {
+  renderStats();
+  renderOrders();
+}
+
+function renderStats() {
+  const orders = getOrders();
+  const c = { total: orders.length, nouveau: 0, 'en-preparation': 0, livre: 0, annule: 0, ca: 0 };
+  orders.forEach(o => {
+    if (c[o.status] !== undefined) c[o.status]++;
+    if (o.status !== 'annule') c.ca += o.total || 0;
   });
-  if(sessionStorage.getItem('capri_pin')==='1')document.getElementById('pinScreen').hidden=true;
-})();
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${c.total}</div><div class="stat-label">Total</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#93c5fd">${c.nouveau}</div><div class="stat-label">Nouvelles</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#fcd34d">${c['en-preparation']}</div><div class="stat-label">En préparation</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#6ee7b7">${c.livre}</div><div class="stat-label">Livrées</div></div>
+    <div class="stat-card"><div class="stat-num">${c.ca.toLocaleString()} DA</div><div class="stat-label">Chiffre d'affaires</div></div>`;
+}
+
+function statusLabel(s) {
+  return { nouveau: 'Nouveau', 'en-preparation': 'En préparation', livre: 'Livré', annule: 'Annulé' }[s] || s;
+}
+
+function buildWaLink(o) {
+  const lines = ['🍽️ COMMANDE Capri & Amarenas — #' + String(o.id).slice(-4), ''];
+  lines.push('👤 ' + (o.prenom || '') + ' ' + (o.nom || '') + ' — ' + o.tel);
+  if (o.mode === 'livraison') lines.push('📍 ' + o.addr + ' (+300 DA livraison)');
+  else lines.push('🛍️ À emporter');
+  lines.push('');
+  (o.items || []).forEach(i => lines.push('• ' + i.name + ' ×' + i.qty + ' — ' + (i.price * i.qty).toLocaleString() + ' DA'));
+  lines.push('');
+  lines.push('Total : ' + (o.total || 0).toLocaleString() + ' DA');
+  return 'https://wa.me/213773191233?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+function renderOrders() {
+  const all = getOrders();
+  const orders = currentFilter === 'all' ? all : all.filter(o => o.status === currentFilter);
+  const list = document.getElementById('ordersList');
+  if (!orders.length) {
+    list.innerHTML = '<div class="empty-state"><i class="fas fa-receipt"></i><h3>Aucune commande</h3><p>Les commandes passées sur le site apparaîtront ici.</p></div>';
+    return;
+  }
+  list.innerHTML = orders.map(o => {
+    const itemsHtml = (o.items || []).map(i => `
+      <div class="order-item-row">
+        <span class="item-qty">${i.qty}×</span>
+        <span class="item-name">${i.name}</span>
+        <span class="item-sub">${(i.price * i.qty).toLocaleString()} DA</span>
+      </div>`).join('');
+    const addrLine = o.mode === 'livraison' && o.addr
+      ? `<div class="order-addr"><i class="fas fa-location-dot"></i>${o.addr}</div>` : '';
+    const acts = [];
+    if (o.status === 'nouveau') acts.push(`<button class="action-btn btn-prep" onclick="setStatus(${o.id},'en-preparation')"><i class="fas fa-fire-burner"></i> En préparation</button>`);
+    if (o.status === 'en-preparation') acts.push(`<button class="action-btn btn-done" onclick="setStatus(${o.id},'livre')"><i class="fas fa-circle-check"></i> Livré</button>`);
+    if (o.status !== 'annule' && o.status !== 'livre') acts.push(`<button class="action-btn btn-cancel" onclick="if(confirm('Annuler ?'))setStatus(${o.id},'annule')"><i class="fas fa-xmark"></i> Annuler</button>`);
+    return `<div class="order-card status-${o.status}">
+      <div class="order-header">
+        <span class="order-id">#${String(o.id).slice(-6)}</span>
+        <span class="order-name">${o.prenom || ''} ${o.nom || ''}</span>
+        <span class="badge ${o.mode === 'livraison' ? 'badge-livraison' : 'badge-emporter'}">${o.mode === 'livraison' ? 'Livraison' : 'Emporter'}</span>
+        <span class="status-badge sb-${o.status}">${statusLabel(o.status)}</span>
+        <span class="order-date">${o.date || ''}</span>
+      </div>
+      <div class="order-body">
+        <div class="order-items">${itemsHtml}
+          <div class="order-total-row"><span>Total</span><span>${(o.total || 0).toLocaleString()} DA</span></div>
+          ${addrLine}
+        </div>
+        <div class="order-actions">
+          <a class="action-btn btn-call" href="tel:+213${o.tel ? o.tel.slice(1) : ''}"><i class="fas fa-phone"></i> Appeler</a>
+          <a class="action-btn btn-wa" href="${buildWaLink(o)}" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          ${acts.join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* Auto-refresh every 30s */
+setInterval(() => { if (sessionStorage.getItem('capri_admin') === '1') renderAll(); }, 30000);
+
+/* Init */
+if (sessionStorage.getItem('capri_admin') === '1') {
+  document.getElementById('pinScreen').style.display = 'none';
+  document.getElementById('adminShell').style.display = 'block';
+  renderAll();
+}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
-<script src="js/config.js"></script>
-<script src="js/horaires.js"></script>
-<script src="js/sonnerie.js"></script>
-<script src="js/commun.js"></script>
-<script src="js/admin.js"></script>
 </body>
 </html>
